@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深房有道 — 深圳买房参谋</title>
+<meta name="description" content="怕买贵、怕买错、算不清账？先找我算三笔账。《深圳买房完全指南》、三笔账自查表、四大率学校学区小区对照表免费看。">
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; color: #1a1a1a; background: #fafafa; }
+  .hero { position: relative; height: clamp(240px, 38vh, 400px); overflow: hidden; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; display: block; }
+  .hero .shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,24,48,.72) 0%, rgba(6,24,48,.25) 45%, rgba(6,24,48,0) 70%); }
+  .hero .title { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 20px 26px; color: #fff; }
+  .hero .title .inner { max-width: 720px; margin: 0 auto; }
+  .hero h1 { font-size: clamp(30px, 5vw, 44px); margin: 0 0 6px; letter-spacing: .06em; }
+  .hero .slogan { font-size: clamp(15px, 2.4vw, 18px); margin: 0; line-height: 1.6; color: #eaf1fb; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 28px 20px 64px; }
+  .card { display: block; background: #fff; border: 1px solid #e5e5e5; border-radius: 14px; padding: 22px 24px; margin-bottom: 16px; text-decoration: none; color: inherit; }
+  .card:hover { border-color: #0b5cad; }
+  .card h2 { margin: 0 0 6px; font-size: 20px; color: #0b5cad; }
+  .card p { margin: 0; color: #555; line-height: 1.6; }
+  .cta { margin-top: 40px; padding: 24px; background: #f0f6ff; border-radius: 14px; text-align: center; line-height: 1.8; }
+  .cta strong { font-size: 18px; }
+  footer { margin-top: 36px; text-align: center; color: #999; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <img src="/hero.jpg" alt="深圳天际线 · 平安金融中心与深圳湾">
+  <div class="shade"></div>
+  <div class="title"><div class="inner">
+    <h1>深房有道</h1>
+    <p class="slogan">深圳买房参谋——怕买贵、怕买错、算不清账？先找我算“三笔账”：买入账、持有账、退出账。</p>
+  </div></div>
+</div>
+<div class="wrap">
+  <a class="card" href="/guide.html">
+    <h2>《深圳买房完全指南》</h2>
+    <p>15 章完整版：预算、贷款、税费、学区、谈判、过户全流程，买房前先看一遍，少踩坑。</p>
+  </a>
+
+  <a class="card" href="/sanbizhang-zicha.pdf">
+    <h2>买房三笔账自查表（PDF）</h2>
+    <p>一张表算清买入、持有、退出三笔账，看房前打印出来逐项打勾。</p>
+  </a>
+
+  <a class="card" href="/pinggu.html">
+    <h2>购房决策评价工具（三笔账2.0）</h2>
+    <p>填入总价、首付、月租，自动算年均真实成本、保本涨幅与三档情景，红线筛查+五维评分+压力测试，一页给出明确结论。</p>
+  </a>
+
+  <a class="card" href="/xuequ.html">
+    <h2>四大率学校学区小区对照表</h2>
+    <p>龙岗 / 龙华 / 光明 20 所学校，按 2026 年各区教育局官方学区划分整理，附官方原文边界说明。</p>
+  </a>
+
+  <div class="cta">
+    <strong>想让我帮你算一笔具体的账？</strong><br>
+    欢迎一对一咨询，+V：wkcffdc
+  </div>
+
+  <footer>深房有道 · 内容仅供参考，购房决策请以官方政策与合同为准</footer>
+</div>
+<button id="share-btn" type="button" aria-label="转发本页">↗ 转发</button>
+<style>
+#share-btn{position:fixed;top:14px;right:14px;z-index:9999;background:#0b5cad;color:#fff;border:none;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+#share-btn:active{opacity:.85}
+#share-toast{position:fixed;top:58px;right:14px;z-index:9999;background:rgba(0,0,0,.8);color:#fff;border-radius:8px;padding:6px 12px;font-size:13px;display:none}
+</style>
+<div id="share-toast">链接已复制，去粘贴转发吧</div>
+<script>
+document.getElementById('share-btn').addEventListener('click', async function(){
+  var data={title:document.title, text:document.title, url:location.href};
+  if(navigator.share){ try{ await navigator.share(data); }catch(e){} }
+  else{
+    try{ await navigator.clipboard.writeText(location.href); }catch(e){
+      var t=document.createElement('textarea');t.value=location.href;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();
+    }
+    var toast=document.getElementById('share-toast');toast.style.display='block';setTimeout(function(){toast.style.display='none'},2000);
+  }
+});
+</script>
+</body>
+</html>

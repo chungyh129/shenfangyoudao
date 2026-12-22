@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深房有道购房测算</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F4F6FA;color:#1c2733;font-size:14px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.page{max-width:560px;margin:0 auto;padding:12px 12px 90px}.hidden{display:none!important}
+.hero,.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 6px rgba(31,56,100,.08)}
+.hero{background:#1F3864;color:#fff}.brandrow{display:flex;justify-content:space-between;align-items:center}
+.brandname{font-size:17px;font-weight:800}.brandtag{font-size:12px;opacity:.8}
+.maintitle{font-size:26px;font-weight:800;margin:18px 0 8px}.mainsub{line-height:1.6;opacity:.9;margin-bottom:18px}
+.lastcard{background:rgba(255,255,255,.14);border-radius:7px;padding:9px 11px;font-weight:700;margin-bottom:10px;cursor:pointer}
+.mainbtn{background:#2e9e5b;color:#fff;font-size:18px;font-weight:800;text-align:center;padding:14px 6px;border-radius:999px;cursor:pointer;border:0;width:100%}
+.mainbtnsub{font-size:12px;font-weight:400;opacity:.9}
+.linkrow{display:flex;justify-content:center;align-items:center;padding:5px 0 2px}
+.exlink{background:none;border:0;color:#9ecbff;font-size:14px;padding:9px 12px;cursor:pointer}.linkdot{color:#9ecbff}
+.h{font-size:17px;font-weight:700;color:#1F3864;margin-bottom:8px}.sub{font-weight:700;margin:12px 0 4px;color:#1F3864}
+.fourgrid{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.four{width:calc(50% - 4px);background:#F4F6FA;border-radius:7px;padding:10px}
+.fourt{font-size:15px;font-weight:800;color:#1F3864}.fourd{font-size:12.5px;color:#44546a;line-height:1.5;margin-top:4px}
+.reportvalue{font-size:16px;font-weight:800;color:#1F3864;margin-top:4px}
+.trustline{font-size:14.5px;font-weight:700;color:#1F3864;margin:10px 0 2px}
+.trustbar{background:#e8f1fc;color:#1F3864;border-radius:7px;padding:9px 11px;font-size:13px;line-height:1.6;text-align:center;margin:8px 0}
+.footer{text-align:center;margin:4px 0 12px}.footlink{background:none;border:0;color:#3a7bd5;font-size:13.5px;padding:9px 12px;cursor:pointer}
+.footslogan{font-size:12px;color:#7a8794;margin-top:6px}
+.note,.hint{font-size:12px;color:#7a8794;line-height:1.5;margin:5px 0}
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.homebtn{background:#1F3864;color:#fff;font-weight:700;padding:7px 15px;border-radius:999px;border:0;cursor:pointer}
+.toptitle{font-size:16px;font-weight:800;color:#1F3864}
+.progress{margin:0 2px 12px}.pbar{height:6px;background:#e3e8ef;border-radius:999px;overflow:hidden}
+.pfill{height:100%;background:#2e9e5b;border-radius:999px;transition:width .3s}.ptext{font-size:13px;color:#1F3864;font-weight:700;margin-top:6px}
+.fillnote{font-size:13px;line-height:1.6;color:#44546a;margin:0 0 2px}.fillnote .g{color:#2e9e5b;font-weight:700}.fillnote .b{color:#3a7bd5;font-weight:700}
+.reqtag{color:#d64545;font-weight:700}
+.field{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #eef1f5}
+.field input,.field select{text-align:right;border:1.5px solid;border-radius:6px;padding:5px 8px;max-width:150px;background:#fff;font-size:14px}
+.field input.green{border-color:#2e9e5b}.field input.blue,.field select.blue{border-color:#3a7bd5}
+.warnline{background:#fff3e0;color:#b26a00;border-radius:6px;padding:7px 9px;margin-top:6px;font-size:13px}
+.clearbtn{border:1px solid #d5dce5;color:#44546a;background:#fff;border-radius:999px;padding:5px 14px;font-size:13px;cursor:pointer}
+.btnrow{display:flex;gap:10px;margin:4px 0 12px}
+.backbtn{flex:1;background:#1F3864;color:#fff;border:0;border-radius:999px;text-align:center;padding:11px 0;font-size:15px;font-weight:700;cursor:pointer}
+.backbtn.alt{background:#fff;color:#1F3864;border:1px solid #1F3864}
+.grouph{font-size:18px;font-weight:800;color:#1F3864;margin:18px 2px 10px}
+.p{line-height:1.6;margin-bottom:4px}.li{line-height:1.65;padding-left:12px;text-indent:-8px;margin:3px 0}.li::before{content:"· "}
+.sign{text-align:right;color:#1F3864;font-weight:700;margin-top:10px}.b{font-weight:700;color:#1F3864}
+.row{display:flex;justify-content:space-between;padding:5px 0}.row.total{font-weight:800;border-top:1px solid #e3e8ef}
+.big{font-size:24px;font-weight:800;text-align:center;color:#1F3864;margin:10px 0 2px}.center{text-align:center}
+.sum{background:#F4F6FA;border-radius:6px;padding:9px;line-height:1.55;margin-top:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{border:1px solid #d5dce5;background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.seg button.on{background:#1F3864;color:#fff}
+.dim{margin:6px 0}.dimopts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.dimopt{padding:7px 11px;border-radius:999px;border:1px solid #d5dce5;color:#44546a;font-size:13px;cursor:pointer;background:#fff}
+.dimopt.on{background:#1F3864;color:#fff;border-color:#1F3864;font-weight:700}
+.redbtns{display:flex;gap:6px}.redbtn{padding:6px 11px;border-radius:999px;border:1px solid #d5dce5;color:#7a8794;cursor:pointer;background:#fff;font-size:13px}
+.redbtn.on.pass{background:#2e9e5b;color:#fff;border-color:#2e9e5b}.redbtn.on.wait{background:#e8a13a;color:#fff;border-color:#e8a13a}.redbtn.on.fail{background:#d64545;color:#fff;border-color:#d64545}
+.q{display:inline-block;width:16px;height:16px;line-height:16px;text-align:center;border-radius:50%;background:#eef1f5;color:#1F3864;font-size:11px;margin-left:3px;cursor:pointer}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.key{width:calc(50% - 4px);background:#F4F6FA;border-radius:7px;padding:8px}
+.key .k{font-size:12px;opacity:.8}.key .v{font-size:17px;font-weight:700;margin-top:3px}
+.fin-safe{color:#2e9e5b}.fin-tight{color:#e8a13a}.fin-danger{color:#d64545}.fin-unknown{color:#7a8794}
+.verdictlabel2{font-size:13.5px;color:#44546a;margin-top:8px}
+.verdict{font-size:22px;font-weight:800;margin:6px 0}.verdict.good{color:#2e9e5b}.verdict.warn{color:#e8a13a}.verdict.bad{color:#d64545}
+.exbadge{background:#e8a13a;color:#fff;font-size:11px;padding:2px 7px;border-radius:999px;margin-left:6px;font-weight:700}
+.repsec{margin:10px 0}.reptitle{font-size:15px;font-weight:800;color:#1F3864;margin-bottom:5px}
+.reppara{line-height:1.65;color:#26313d;margin-bottom:5px}.repli{line-height:1.65;color:#26313d;margin-bottom:4px}
+.reviewbtn{background:#2e9e5b;color:#fff;font-size:17px;font-weight:800;text-align:center;padding:13px 0;border-radius:999px;margin:12px 0 8px;border:0;width:100%;cursor:pointer}
+.actbtn{display:block;width:100%;padding:10px 0;margin:6px 0;border:1px solid #d5dce5;background:#fff;border-radius:8px;font-size:14px;cursor:pointer}
+.actbtn.primary{background:#2e9e5b;color:#fff;border-color:#2e9e5b;font-weight:700}
+.contact{text-align:center;color:#1F3864;font-weight:700;margin:12px 0;cursor:pointer}
+.savedrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #eef1f5}
+.savedname{font-weight:700;color:#1F3864}.delbtn{color:#d64545;border:1px solid #f0c9c9;background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.floatbar{position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:536px;bottom:12px;z-index:20;background:#1F3864;color:#fff;border-radius:999px;padding:10px 16px;display:flex;justify-content:space-between;font-size:13px;font-weight:700;box-shadow:0 3px 12px rgba(31,56,100,.35)}
+.navrow{display:flex;gap:10px;margin:4px 0 12px}
+.navbtn{flex:1;text-align:center;background:#1F3864;color:#fff;font-weight:700;padding:12px 0;border-radius:999px;border:0;cursor:pointer;font-size:14px}
+.navbtn.ghost{background:#fff;color:#1F3864;border:1px solid #1F3864;flex:0 0 30%}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;align-items:center;justify-content:center}
+.modal.show{display:flex}.modalbox{background:#fff;border-radius:10px;max-width:420px;width:calc(100% - 48px);padding:18px}
+.modaltitle{font-size:16px;font-weight:800;color:#1F3864;margin-bottom:8px}.modalcontent{line-height:1.65}
+.modalbtn{margin-top:14px;width:100%;background:#1F3864;color:#fff;border:0;border-radius:999px;padding:10px 0;font-weight:700;cursor:pointer}
+.toast{display:none;position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);background:rgba(0,0,0,.75);color:#fff;padding:10px 18px;border-radius:8px;z-index:60}
+.toast.show{display:block}
+</style>
+</head>
+<body>
+
+<div class="page" id="view-home">
+  <div class="hero">
+    <div class="brandrow"><span class="brandname">深房有道</span><span class="brandtag">购房决策工具</span></div>
+    <div class="maintitle">买房之前，先算清楚。</div>
+    <div class="mainsub">不只计算月供，更帮你看清购房成本、持有风险和未来退出压力。</div>
+    <div class="lastcard hidden" id="lastCard" onclick="continueLast()"></div>
+    <button class="mainbtn" onclick="startCalc()">开始购房决策评估 →<span class="mainbtnsub">（约1分钟，生成专属购房报告）</span></button>
+    <div class="linkrow"><button class="exlink" onclick="loadExample()">先看示例报告</button><span class="linkdot">·</span><button class="exlink" onclick="showView('help')">测算说明</button></div>
+  </div>
+  <div class="card">
+    <div class="h">我们帮你算清楚四件事</div>
+    <div class="fourgrid">
+      <div class="four"><div class="fourt">🧾 买房成本</div><div class="fourd">首付、月供、税费及持有支出</div></div>
+      <div class="four"><div class="fourt">🛡 财务安全</div><div class="fourd">家庭负担、现金流与风险</div></div>
+      <div class="four"><div class="fourt">📈 资产表现</div><div class="fourd">持有成本、保本价格及涨幅要求</div></div>
+      <div class="four"><div class="fourt">⚖ 买房评价</div><div class="fourd">房屋价值与综合决策评分</div></div>
+    </div>
+    <div class="reportvalue">你将获得一份购房决策报告</div>
+    <div class="hint">包含测算结果、风险提示、关键指标和决策建议。</div>
+    <div class="trustline">深房有道 · 先看风险，再谈价值</div>
+    <div class="trustbar"><div>不联网 · 不收集个人信息 · 数据仅存本机</div><div>内置深圳税费口径与公积金组合贷测算</div></div>
+    <div class="hint">测算结果基于用户输入和模型假设，不构成房价预测或投资收益保证。</div>
+  </div>
+  <div class="footer"><button class="footlink" onclick="showView('guide')">使用说明</button><div class="footslogan">怕买贵、怕买错？先算三笔账：买入账、持有账、退出账</div></div>
+</div>
+
+
+<div class="page hidden" id="view-calc">
+  <div class="topbar"><button class="homebtn" onclick="showView('home')">‹ 回首页</button><div class="toptitle">购房决策评估</div></div>
+  <div class="progress"><div class="pbar"><div class="pfill" id="pfill" style="width:25%"></div></div><div class="ptext" id="ptext"></div></div>
+  <div class="card stepcard" id="step1">
+    <div class="h">① 房源与贷款信息</div>
+    <div class="fillnote"><span class="g">绿框必填4项</span>，<span class="b">蓝框选填有默认值</span>，填完自动出结论，信息越全面，结论越准确。</div>
+    <div class="sub">先填这4个（必填）</div>
+    <div id="reqFields"></div>
+    <div class="sub">有默认值，可按实际改（选填）</div>
+    <div id="optFields"></div>
+    <div class="note" id="note"></div>
+    <div class="warnline hidden" id="warnLine"></div>
+    <div class="btnrow"><button class="clearbtn" onclick="clearAll()">清空重填</button></div>
+  </div>
+  <div class="card stepcard hidden" id="step2a"><div class="h">② 红线筛查（一票否决）</div><div id="redlines"></div><div class="sum" id="redSum"></div></div>
+  <div class="card stepcard hidden" id="step2b"><div class="h">④ 五维评分</div><div class="seg" id="personas"></div><div class="hint" id="weightsText"></div><div id="dims"></div><div class="big" id="scoreBig"></div><div class="hint center" id="scoreGrade"></div></div>
+  <div class="card stepcard hidden" id="step3a">
+    <div class="h">③ 三笔账</div>
+    <div class="sub">买入账（含机会成本）</div>
+    <div class="row"><span>首付</span><span data-r="down"></span></div>
+    <div class="row"><span>贷款额</span><span data-r="loan"></span></div>
+    <div class="row fundrow hidden"><span>其中公积金贷款（<span data-r="fundRateText"></span>）</span><span data-r="fundLoan"></span></div>
+    <div class="row fundrow hidden"><span>其中商业贷款</span><span data-r="commLoan"></span></div>
+    <div class="row"><span>契税</span><span data-r="deed"></span></div>
+    <div class="row"><span>增值税</span><span data-r="vat"></span></div>
+    <div class="row"><span>个人所得税</span><span data-r="incomeTax"></span></div>
+    <div class="row"><span>中介费</span><span data-r="agent"></span></div>
+    <div class="row total"><span>首付及税费合计</span><span data-r="upfront"></span></div>
+    <div class="row"><span>机会成本（<span class="hy"></span>年）<span class="q" onclick="tip('opp')">?</span></span><span data-r="opp"></span></div>
+    <div class="sub">持有账（含租买对比）</div>
+    <div class="row"><span>月供</span><span data-r="monthly"></span></div>
+    <div class="row fundrow hidden"><span>月供拆分（公积金+商贷）</span><span><span data-r="fundMonthly"></span> + <span data-r="commMonthly"></span></span></div>
+    <div class="row"><span><span class="hy"></span>年贷款利息</span><span data-r="interest10"></span></div>
+    <div class="row"><span><span class="hy"></span>年物业费</span><span data-r="prop10"></span></div>
+    <div class="row"><span>同等房租<span class="hy"></span>年</span><span>− <span data-r="rent10"></span></span></div>
+    <div class="big" data-r="annualCost"></div>
+    <div class="hint center">年均真实成本 <span data-r="annualMonth"></span>（相对租房，每年实际多花的钱）</div>
+    <div class="sub">退出账（三档情景+保本线）</div>
+    <div class="row"><span><span class="hy"></span>年已还本金</span><span data-r="principalPaid"></span></div>
+    <div class="row"><span><span class="hy"></span>年后剩余贷款</span><span data-r="balance10"></span></div>
+    <div class="row"><span>跌10% 净盈亏</span><span data-r="scen0"></span></div>
+    <div class="row"><span>持平 净盈亏<span class="q" onclick="tip('flat')">?</span></span><span data-r="scen1"></span></div>
+    <div class="row"><span>涨20% 净盈亏</span><span data-r="scen2"></span></div>
+    <div class="sum">保本线：<span class="hy"></span>年后卖到 <span data-r="breakeven"></span> 不亏，年均涨 <span data-r="breakevenGrowth"></span>。不预测涨跌，只算底线。</div>
+  </div>
+  <div class="card stepcard hidden" id="step3b">
+    <div class="h">⑤ 压力测试</div>
+    <div class="row"><span>月供占家庭收入<span class="q" onclick="tip('incomeRatio')">?</span></span><span data-r="incomeRatio"></span></div>
+    <div class="row"><span>收入降30%后占比<span class="q" onclick="tip('incomeDown')">?</span></span><span data-r="incomeRatioDown"></span></div>
+    <div class="row"><span>利率+50BP后月供<span class="q" onclick="tip('rateUp')">?</span></span><span data-r="monthlyUp"></span></div>
+    <div class="row"><span>房价跌10%后净资产<span class="q" onclick="tip('netAsset')">?</span></span><span data-r="netAssetDrop"></span></div>
+    <div class="hint hidden" id="incomeMissing">未填家庭月收入：月供占比与财务安全待评估，回第1步补填即可显示。</div>
+    <div class="hint">跌幅梯度净资产：跌5% <span data-r="drop5"></span> · 跌10% <span data-r="drop10"></span> · 跌15% <span data-r="drop15"></span> · 跌20% <span data-r="drop20"></span></div>
+  </div>
+  <div class="card stepcard hidden" id="step4">
+    <div class="h">⑥ 结论与报告<span class="exbadge hidden" id="exBadge">示例数据</span></div>
+    <div class="hint hidden" id="exHint"></div>
+    <div class="keys">
+      <div class="key"><div class="k">月供</div><div class="v" data-r="monthly"></div></div>
+      <div class="key"><div class="k">年均真实成本</div><div class="v" data-r="annualCost"></div></div>
+      <div class="key"><div class="k">保本年均涨幅</div><div class="v" data-r="breakevenGrowth"></div></div>
+      <div class="key"><div class="k">五维评分</div><div class="v"><span data-r="score"></span> / 100</div></div>
+      <div class="key"><div class="k">财务安全 <span class="q" onclick="tip('finSafety')">?</span></div><div class="v" id="finSafetyVal"></div></div>
+    </div>
+    <div class="verdictlabel2">是否值得购买：</div>
+    <div class="verdict" id="finalVerdict"></div>
+    <div id="reportSecs"></div>
+    <button class="reviewbtn" onclick="reviewReport()">让顾问帮我复核这份报告</button>
+    <button class="actbtn primary" onclick="copyReport()">复制文本报告</button>
+    <button class="actbtn" onclick="saveResult()">保存这套（可存3套对比）</button>
+    <button class="actbtn" onclick="genReportImage()">生成报告图片（下载PNG）</button>
+    <canvas id="reportCanvas" width="1200" height="1600" style="display:none"></canvas>
+    <div class="contact" onclick="copyWechat()">一对一复核微信：wkcffdc（点按复制）</div>
+    <div class="hint">深房有道 · MBA，专注深圳楼市10余年——先看风险，再谈价值。本工具为假设测算，不构成投资建议；税费、贷款以官方口径及银行审批为准，三档情景非房价预测。</div>
+  </div>
+  <div class="card hidden" id="savedCard"><div class="h" id="savedTitle"></div><div class="sum hidden" id="pkText"></div><div id="savedList"></div></div>
+  <div class="floatbar hidden" id="floatbar"><span>评价 <span id="floatVerdict"></span></span><span>月供 <span id="floatMonthly"></span></span><span>保本价 <span id="floatBreakeven"></span></span></div>
+  <div class="navrow">
+    <button class="navbtn ghost hidden" id="prevBtn" onclick="prevStep()">上一步</button>
+    <button class="navbtn" id="nextBtn" onclick="nextStep()"></button>
+  </div>
+</div>
+
+<div class="page hidden" id="view-guide"><div class="page">
+  <div class="btnrow"><button class="backbtn" onclick="showView('home')">回首页</button><button class="backbtn alt" onclick="showView('help')">测算说明</button></div>
+
+  <div class="card">
+    <div class="h">使用说明</div>
+    <div class="p"><span class="b">这个工具做什么？</span></div>
+    <div class="p">帮你算清一套房值不值得买：要掏多少钱、每月还多少、持有成本多高、涨多少才保本，最后给出明确结论。</div>
+    <div class="p"><span class="b">怎么用？三步，约1分钟</span></div>
+    <div class="p">1. 点「开始购房决策评估」，填4个必填数：总价、面积、物业费、同地段月租。其他有默认值，知道多少填多少。</div>
+    <div class="p">2. 回答红线和五维选择题（通勤、学区、产品、价格、流动性）。</div>
+    <div class="p">3. 看结论：首选推荐、谨慎考虑或不建议买入，附月供、年均真实成本、保本涨幅和财务安全评级。</div>
+    <div class="p"><span class="b">算完能做什么？</span></div>
+    <div class="p">保存最多3套房对比PK；生成报告图片发给家人商量；点「让顾问帮我复核这份报告」，复制微信号和报告发给我，我帮你复核。</div>
+    <div class="p"><span class="b">放心填</span></div>
+    <div class="p">不联网、不注册、不收集个人信息，数据只存在你的浏览器里。术语不懂点「?」，算法细节看「测算说明」。</div>
+    <div class="sign">——深房有道</div>
+  </div>
+
+  <div class="btnrow"><button class="backbtn" onclick="showView('home')">回首页</button><button class="backbtn alt" onclick="showView('help')">测算说明</button></div>
+</div>
+</div>
+<div class="page hidden" id="view-help"><div class="page">
+  <div class="btnrow"><button class="backbtn" onclick="showView('home')">回首页</button><button class="backbtn alt" onclick="showView('guide')">使用说明</button></div>
+
+  <div class="grouph">结论与评分</div>
+
+  <div class="card">
+    <div class="h">1. 三个结论的标准是什么？</div>
+    <div class="sub">首选推荐（四条全满足）</div>
+    <div class="li">五维≥75分</div>
+    <div class="li">红线全通过</div>
+    <div class="li">月供占收入≤40%</div>
+    <div class="li">保本年均涨幅≤2%</div>
+    <div class="sub">不建议买入（任一触发）</div>
+    <div class="li">红线任一不通过</div>
+    <div class="li">五维＜55分</div>
+    <div class="li">月供占收入＞55%</div>
+    <div class="li">保本年均涨幅＞3.5%</div>
+    <div class="sub">谨慎考虑</div>
+    <div class="li">不满足首选全部条件，也未触发不建议</div>
+    <div class="sub">信息不全</div>
+    <div class="li">必填未填完，不出结论</div>
+  </div>
+
+  <div class="card">
+    <div class="h">2. 五维评分怎么打？</div>
+    <div class="p">每项0-20分，对照锚点打分，总分按客户画像权重换算。</div>
+    <div class="sub">地段通勤</div>
+    <div class="li">17-20分：通勤≤30分钟，地铁步行≤8分钟</div>
+    <div class="li">13-16分：通勤30-45分钟，地铁步行8-15分钟</div>
+    <div class="li">9-12分：通勤45-60分钟，或地铁步行＞15分钟</div>
+    <div class="li">0-8分：通勤＞60分钟，无地铁</div>
+    <div class="sub">学区配套</div>
+    <div class="li">17-20分：区内头部学校，学位未锁定，配套齐全</div>
+    <div class="li">13-16分：中上学校或名校分校，配套成熟</div>
+    <div class="li">9-12分：普通学校，配套基本满足</div>
+    <div class="li">0-8分：学校弱或学位锁定，配套缺失</div>
+    <div class="sub">产品本身</div>
+    <div class="li">17-20分：楼龄≤10年，户型方正，南向/南北通透，车位充足</div>
+    <div class="li">13-16分：楼龄10-15年，户型无硬伤</div>
+    <div class="li">9-12分：楼龄15-20年，或朝向楼层有短板</div>
+    <div class="li">0-8分：楼龄＞20年，户型差，无车位</div>
+    <div class="sub">价格性价比（与同小区近3月真实成交价比）</div>
+    <div class="li">17-20分：低于成交均价5%以上</div>
+    <div class="li">13-16分：与成交均价持平±5%</div>
+    <div class="li">9-12分：高于成交均价5%-10%</div>
+    <div class="li">0-8分：高于成交均价10%以上</div>
+    <div class="sub">流动性</div>
+    <div class="li">17-20分：小区近12个月成交≥30套</div>
+    <div class="li">13-16分：年成交15-30套</div>
+    <div class="li">9-12分：年成交5-15套</div>
+    <div class="li">0-8分：年成交＜5套，或周边新盘竞品多</div>
+    <div class="sub">画像权重</div>
+    <div class="li">刚需首套：通勤+价格占60%</div>
+    <div class="li">学区家庭：学区占40%</div>
+    <div class="li">改善置换：产品+流动性占50%</div>
+    <div class="li">投资：流动性+价格占60%</div>
+  </div>
+
+  <div class="card">
+    <div class="h">3. 红线筛查是什么？</div>
+    <div class="li">购房资格、产权抵押、学位时间、流动性四项</div>
+    <div class="li">任一不通过，直接不建议买入</div>
+    <div class="li">先解决红线，再谈价格</div>
+  </div>
+
+  <div class="card">
+    <div class="h">4. 财务安全评级怎么定？</div>
+    <div class="p">由三项合成，看买房会不会把家庭现金流压垮。</div>
+    <div class="sub">看哪三项</div>
+    <div class="li">月供占家庭月收入</div>
+    <div class="li">收入降30%后月供占比</div>
+    <div class="li">房价跌10%后净资产，相对首付还剩多少</div>
+    <div class="sub">安全</div>
+    <div class="li">月供占比≤40%，且收入降30%后占比≤55%</div>
+    <div class="li">且跌10%后净资产≥首付的一半</div>
+    <div class="sub">危险（任一触发）</div>
+    <div class="li">月供占比＞55%</div>
+    <div class="li">或收入降30%后占比＞70%</div>
+    <div class="li">或跌10%后净资产为负（卖掉不够还贷款）</div>
+    <div class="sub">偏紧</div>
+    <div class="li">不满足安全全部条件，也未触发危险</div>
+    <div class="li">建议留足6个月月供现金储备再下手</div>
+  </div>
+
+  <div class="grouph">三笔账怎么算</div>
+
+  <div class="card">
+    <div class="h">5. 年均真实成本为什么比月供少？</div>
+    <div class="li">它算的是相对租房每年多消耗多少，不是每月掏多少钱</div>
+    <div class="li">公式：（持有期利息+持有期物业+首付机会成本−持有期租金）÷持有年限</div>
+    <div class="li">还的本金变成房产净值，不算消耗</div>
+    <div class="li">月供看现金流，年均真实成本看净消耗，两个一起看</div>
+  </div>
+
+  <div class="card">
+    <div class="h">6. 保本年均涨幅怎么理解？</div>
+    <div class="li">房价每年至少涨这个幅度，持有期满卖出才与租房+理财打平</div>
+    <div class="li">≤2%较稳健</div>
+    <div class="li">＞3.5%要靠房价大涨才不亏</div>
+  </div>
+
+  <div class="card">
+    <div class="h">7. 持平净盈亏是什么意思？</div>
+    <div class="li">假设持有期满后房价不涨、原价卖出</div>
+    <div class="li">相对「租房+首付理财」，净亏或净赚多少</div>
+    <div class="li">负数说明房价不涨时买房不如租房+理财</div>
+    <div class="li">涨到保本卖价才打平</div>
+  </div>
+
+  <div class="card">
+    <div class="h">8. 首付机会成本是什么？</div>
+    <div class="li">首付及税费不买房、放理财的收益</div>
+    <div class="li">默认年化3%，按所选持有年限计算</div>
+    <div class="li">买房放弃了这笔收益，计入成本</div>
+    <div class="li">年化假设可调</div>
+  </div>
+
+  <div class="card">
+    <div class="h">9. 税费怎么算？</div>
+    <div class="li">契税：首套≤140㎡收1%，＞140㎡收1.5%；二套≤140㎡收1%，＞140㎡收2%</div>
+    <div class="li">增值税：不满2年按总价÷1.03×3%，满2年免</div>
+    <div class="li">个税：不满五唯一收1%，满五唯一免</div>
+    <div class="li">以官方最新口径为准</div>
+  </div>
+
+  <div class="card">
+    <div class="h">10. 公积金组合贷怎么算？</div>
+    <div class="sub">深圳现行口径（深建字〔2026〕86号，2026-04-30起）</div>
+    <div class="li">基础额度：个人70万、家庭130万</div>
+    <div class="li">首套上浮60%，家庭首套最高可贷208万</div>
+    <div class="li">首套公积金利率2.6%（工具默认值，可调）</div>
+    <div class="sub">工具怎么测算</div>
+    <div class="li">选填区填「公积金可贷额度」，工具拆公积金+商贷两部分</div>
+    <div class="li">两部分分别算月供、利息、剩余本金，再汇总进三笔账</div>
+    <div class="li">填0即纯商贷；额度超过贷款总额时按贷款总额封顶</div>
+    <div class="li">工具只做拆分测算，不做额度判定；实际可贷额度以公积金中心核定为准</div>
+  </div>
+
+  <div class="card">
+    <div class="h">11. 卖出费用2.5%指什么？</div>
+    <div class="li">持有期满卖房的交易成本</div>
+    <div class="li">中介费约1.5% + 不满五唯一所得税1%</div>
+    <div class="li">为保守假设，工具里可调</div>
+    <div class="li">满五唯一可改1%-1.5%</div>
+  </div>
+
+  <div class="card">
+    <div class="h">12. 持有年限怎么选？</div>
+    <div class="li">可选5年、10年、15年、20年，默认10年</div>
+    <div class="li">打算5年左右换房，选5年；长期自住，选15-20年</div>
+    <div class="li">机会成本、利息、物业、租金、三档净盈亏、保本卖价都按所选年限重算</div>
+    <div class="li">持有越久，交易成本摊得越薄，保本年均涨幅要求越低</div>
+    <div class="li">持有年限是测算假设，不是建议你必须住满</div>
+  </div>
+
+  <div class="grouph">风险与使用</div>
+
+  <div class="card">
+    <div class="h">13. 压力测试四项怎么看？</div>
+    <div class="sub">月供占家庭收入</div>
+    <div class="li">月供÷家庭月收入，≤40%较舒适，＞55%压力过大</div>
+    <div class="sub">收入降30%后占比</div>
+    <div class="li">假设收入下降30%、月供不变，看占比升到多少</div>
+    <div class="sub">利率+50BP后月供</div>
+    <div class="li">假设利率上升0.5个百分点，看每月多还多少</div>
+    <div class="sub">房价跌10%后净资产</div>
+    <div class="li">总价×90%−贷款额，即跌后市值减去还欠银行的钱</div>
+    <div class="li">为负数说明卖掉也不够还贷款；测的不是会不会跌，而是跌了扛不扛得住</div>
+  </div>
+
+  <div class="card">
+    <div class="h">14. 保存对比与报告图片怎么用？</div>
+    <div class="sub">保存对比（两套PK）</div>
+    <div class="li">结论页点「保存这套」，最多存3套，只存本机浏览器</div>
+    <div class="li">存满2套自动生成PK：月供、年均真实成本、保本涨幅、五维分的差额</div>
+    <div class="li">PK只说明各适合什么家庭，不简单断言哪套更好</div>
+    <div class="sub">报告图片</div>
+    <div class="li">结论页点「生成报告图片」，下载PNG图片到本机</div>
+    <div class="li">可发给家人商量</div>
+    <div class="li">图片含结论、五维分、财务安全、月供、年均真实成本、保本卖价</div>
+  </div>
+
+  <div class="card">
+    <div class="h">15. 测算结果能直接当决策依据吗？</div>
+    <div class="li">不能，这是假设测算，不是预测</div>
+    <div class="li">利率、租金、理财收益都是输入假设</div>
+    <div class="li">帮你看清成本结构和底线</div>
+    <div class="li">最终决策结合实地看房、学位核实与一对一咨询</div>
+  </div>
+
+  <div class="btnrow"><button class="backbtn" onclick="showView('home')">回首页</button><button class="backbtn alt" onclick="showView('guide')">使用说明</button></div>
+</div>
+</div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="modaltitle" id="modalTitle"></div><div class="modalcontent" id="modalContent"></div><button class="modalbtn" onclick="closeModal()">知道了</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+// 年均真实成本=(持有期利息+持有期物业+首付机会成本-持有期同等租金)/持有年限，默认持有10年
+// 三档净盈亏=相对「租房+首付理财」的持有期结果，计已还本金、利息、物业、机会成本、租金节省。
+var PERSONAS = [
+  { key: 'gangxu', label: '刚需首套', weights: [30, 10, 15, 30, 15], note: '通勤+价格占60%' },
+  { key: 'xuequ', label: '学区家庭', weights: [20, 40, 15, 15, 10], note: '学区占40%' },
+  { key: 'gaishan', label: '改善置换', weights: [20, 10, 25, 20, 25], note: '产品+流动性占50%' },
+  { key: 'touzi', label: '投资', weights: [20, 5, 15, 25, 35], note: '流动性+价格占60%' }
+];
+var DIMS = [
+  { name: '地段通勤', hint: '到核心就业区时间、地铁实测步行距离、板块能级' },
+  { name: '学区配套', hint: '学位等级与锁定情况、商业/医疗/公园' },
+  { name: '产品本身', hint: '户型、朝向、楼层、楼龄、梯户比、车位比' },
+  { name: '价格性价比', hint: '与同小区近3月真实成交价比，只认成交价不认挂牌价' },
+  { name: '流动性', hint: '成交周期、接盘人群、未来竞品供应' }
+];
+var REDLINES = [
+  { key: 'qual', name: '购房资格/社保', desc: '购房资格、社保年限、贷款主体年龄+年限是否超限' },
+  { key: 'title', name: '产权/抵押查封', desc: '产权年限、抵押或查封、共有产权人是否齐全' },
+  { key: 'school', name: '学位时间节点', desc: '学位申请硬截止（如入学前一年4月30日）是否赶得上' },
+  { key: 'liquid', name: '流动性', desc: '同小区近12个月成交套数、户型是否主流' }
+];
+function n(v) { var x = parseFloat(v); return isFinite(x) ? x : NaN; }
+function monthlyPayment(loanWan, annualRate, years) {
+  var months = Math.round(years * 12);
+  if (!(loanWan > 0) || !(months > 0)) return 0;
+  var r = annualRate / 12;
+  if (r === 0) return loanWan * 10000 / months;
+  var f = Math.pow(1 + r, months);
+  return loanWan * 10000 * r * f / (f - 1);
+}
+// input: 见 pages/index/index.js 的 form；personaIdx, dimScores[5], reds[4]('wait'|'pass'|'fail')
+function calc(form, personaIdx, dimScores, reds) {
+  var price = n(form.price), area = n(form.area);
+  var downPct = n(form.downPct), years = n(form.years), ratePct = n(form.rate);
+  var agentPct = n(form.agentPct), investPct = n(form.investPct), sellPct = n(form.sellPct);
+  var propFee = n(form.propFee), rent = n(form.rent), income = n(form.income);
+  var deals = n(form.deals);
+  var holdYears = [5, 10, 15, 20].indexOf(n(form.holdYears)) >= 0 ? n(form.holdYears) : 10;
+  var valid = isFinite(price) && price > 0;
+  var down = valid && isFinite(downPct) ? price * downPct / 100 : NaN;
+  var loan = valid && isFinite(down) ? price - down : NaN;
+  var deedRate = NaN;
+  if (isFinite(area) && area > 0) {
+    deedRate = form.suite === 'first' ? (area <= 140 ? 0.01 : 0.015) : (area <= 140 ? 0.01 : 0.02);
+  }
+  var deed = valid && isFinite(deedRate) ? price * deedRate : NaN;
+  var vat = valid ? (form.vat === 'under2' ? price / 1.03 * 0.03 : 0) : NaN;
+  var incomeTax = valid ? (form.incomeTax === 'taxed' ? price * 0.01 : 0) : NaN;
+  var agent = valid && isFinite(agentPct) ? price * agentPct / 100 : NaN;
+  var upfront = [down, deed, vat, incomeTax, agent].every(isFinite)
+    ? down + deed + vat + incomeTax + agent : NaN;
+  var opp = isFinite(upfront) && isFinite(investPct)
+    ? upfront * (Math.pow(1 + investPct / 100, holdYears) - 1) : NaN;
+  var rate = isFinite(ratePct) ? ratePct / 100 : NaN;
+  var yrs = isFinite(years) && years > 0 ? years : NaN;
+  // 公积金组合贷拆分测算：额度用户自填（万），只拆分不判定额度；超贷款额按贷款额封顶
+  var fundWan = n(form.fundLoan), fundRatePct = n(form.fundRate);
+  var fundRate = isFinite(fundRatePct) ? fundRatePct / 100 : 0.026;
+  var fundLoan = isFinite(loan) ? Math.min(Math.max(isFinite(fundWan) ? fundWan : 0, 0), Math.max(loan, 0)) : NaN;
+  var commLoan = isFinite(loan) && isFinite(fundLoan) ? loan - fundLoan : NaN;
+  var fundMonthly = isFinite(fundLoan) && isFinite(yrs) ? monthlyPayment(fundLoan, fundRate, yrs) : NaN;
+  var commMonthly = isFinite(commLoan) && isFinite(rate) && isFinite(yrs) ? monthlyPayment(commLoan, rate, yrs) : NaN;
+  var monthly = isFinite(fundMonthly) && isFinite(commMonthly) ? fundMonthly + commMonthly : NaN;
+  var months10 = isFinite(yrs) ? Math.min(holdYears * 12, Math.round(yrs * 12)) : NaN;
+  var paid10 = isFinite(monthly) && isFinite(months10) ? monthly * months10 / 10000 : NaN;
+  function balanceOf(partLoan, partRate, partMonthly) {
+    if (![partLoan, partRate, partMonthly].every(isFinite) || !isFinite(yrs)) return NaN;
+    if (months10 >= Math.round(yrs * 12)) return 0;
+    if (partRate === 0) return partLoan - partMonthly * months10 / 10000;
+    var r = partRate / 12, f = Math.pow(1 + r, months10);
+    var b = partLoan * f - (partMonthly / 10000) * (f - 1) / r;
+    return (b < 0 && b > -0.01) ? 0 : b;
+  }
+  var fundBalance = balanceOf(fundLoan, fundRate, fundMonthly);
+  var commBalance = balanceOf(commLoan, rate, commMonthly);
+  var balance10 = isFinite(fundBalance) && isFinite(commBalance) ? fundBalance + commBalance : NaN;
+  var principalPaid = isFinite(loan) && isFinite(balance10) ? loan - balance10 : NaN;
+  var interest10 = isFinite(paid10) && isFinite(principalPaid) ? paid10 - principalPaid : NaN;
+  var prop10 = isFinite(propFee) && isFinite(area) && area > 0 ? propFee * area * 12 * holdYears / 10000 : NaN;
+  var rent10 = isFinite(rent) ? rent * 12 * holdYears / 10000 : NaN;
+  var annualCost = [interest10, prop10, opp, rent10].every(isFinite)
+    ? (interest10 + prop10 + opp - rent10) / holdYears : NaN;
+  var sellRate = isFinite(sellPct) ? sellPct / 100 : NaN;
+  function scenario(factor) {
+    if (!valid || ![sellRate, balance10, upfront, paid10, prop10, opp, rent10].every(isFinite)) return NaN;
+    return price * factor * (1 - sellRate) - balance10 - upfront - paid10 - prop10 - opp + rent10;
+  }
+  var scen = [scenario(0.9), scenario(1), scenario(1.2)];
+  var breakeven = [upfront, paid10, prop10, opp, rent10, balance10, sellRate].every(isFinite) && sellRate < 1
+    ? (upfront + paid10 + prop10 + opp - rent10 + balance10) / (1 - sellRate) : NaN;
+  var breakevenGrowth = valid && isFinite(breakeven) && breakeven > 0
+    ? Math.pow(breakeven / price, 1 / holdYears) - 1 : NaN;
+  var weights = PERSONAS[personaIdx].weights;
+  var score = 0;
+  dimScores.forEach(function (s, i) { score += s / 20 * weights[i]; });
+  var redFail = reds.filter(function (v) { return v === 'fail'; }).length;
+  var redWait = reds.filter(function (v) { return v === 'wait'; }).length;
+  var incomeRatio = isFinite(monthly) && isFinite(income) && income > 0 ? monthly / income : NaN;
+  var missing = [];
+  if (!valid) missing.push('总价');
+  if (!(isFinite(area) && area > 0)) missing.push('面积');
+  if (!isFinite(propFee)) missing.push('物业费');
+  if (!isFinite(rent)) missing.push('同地段月租');
+  // 家庭月收入选填：不填结论照常出，财务安全待评估，判定跳过月供占比
+  var netAssetDrop = valid && isFinite(loan) ? price * 0.9 - loan : NaN;
+  var incomeRatioDown = isFinite(incomeRatio) ? incomeRatio / 0.7 : NaN;
+  var finSafety = { key: 'unknown', label: '待评估' };
+  if (isFinite(incomeRatio) && isFinite(netAssetDrop) && isFinite(down) && down > 0) {
+    if (incomeRatio > 0.55 || incomeRatioDown > 0.70 || netAssetDrop < 0)
+      finSafety = { key: 'danger', label: '危险' };
+    else if (incomeRatio <= 0.40 && incomeRatioDown <= 0.55 && netAssetDrop >= down * 0.5)
+      finSafety = { key: 'safe', label: '安全' };
+    else finSafety = { key: 'tight', label: '偏紧' };
+  }
+  return {
+    holdYears: holdYears, finSafety: finSafety,
+    valid: valid, missing: missing, price: price, area: area, down: down, loan: loan,
+    deedRate: deedRate, deed: deed, vat: vat, incomeTax: incomeTax, agent: agent,
+    upfront: upfront, opp: opp, monthly: monthly, paid10: paid10, balance10: balance10,
+    principalPaid: principalPaid, interest10: interest10, prop10: prop10, rent10: rent10,
+    annualCost: annualCost, scen: scen, breakeven: breakeven, breakevenGrowth: breakevenGrowth,
+    score: score, weights: weights, redFail: redFail, redWait: redWait,
+    incomeRatio: incomeRatio, incomeRatioDown: incomeRatioDown,
+    monthlyUp: isFinite(commLoan) && isFinite(rate) && isFinite(yrs) && isFinite(fundMonthly) ? fundMonthly + monthlyPayment(commLoan, rate + 0.005, yrs) : NaN,
+    fundLoan: fundLoan, commLoan: commLoan, fundMonthly: fundMonthly, commMonthly: commMonthly, fundRatePct: fundRate * 100,
+    netAssetDrop: netAssetDrop,
+    deals: deals, downPct: downPct, years: years
+  };
+}
+function verdictOf(c) {
+  if (c.redFail > 0) return { key: 'bad', label: '不建议买入' };
+  if (c.missing.length) return { key: 'warn', label: '信息不全' };
+  if (c.score < 55 || (isFinite(c.incomeRatio) && c.incomeRatio > 0.55) ||
+      (isFinite(c.breakevenGrowth) && c.breakevenGrowth > 0.035))
+    return { key: 'bad', label: '不建议买入' };
+  if (c.score >= 75 && c.redWait === 0 &&
+      (!isFinite(c.incomeRatio) || c.incomeRatio <= 0.40) &&
+      (!isFinite(c.breakevenGrowth) || c.breakevenGrowth <= 0.02))
+    return { key: 'good', label: '首选推荐' };
+  return { key: 'warn', label: '谨慎考虑' };
+}
+
+function wan(x) { return isFinite(x) ? x.toFixed(2) + ' 万' : '—'; }
+function yuan(x) { return isFinite(x) ? Math.round(x).toLocaleString('zh-CN') + ' 元' : '—'; }
+function pct(x, d) { return isFinite(x) ? (x * 100).toFixed(d == null ? 1 : d) + '%' : '—'; }
+function numOf(v) { var x = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isFinite(x) ? x : NaN; }
+function savedNums(s) {
+  return {
+    name: s.name || '未命名房源',
+    monthly: isFinite(s.monthlyNum) ? s.monthlyNum : numOf(s.monthly),
+    annual: isFinite(s.annualNum) ? s.annualNum : numOf(s.annualCost),
+    growth: isFinite(s.growthNum) ? s.growthNum : numOf(s.breakevenGrowth),
+    score: numOf(s.score)
+  };
+}
+function pkText(saved) {
+  if (!saved || saved.length < 2) return '';
+  var a = savedNums(saved[0]), b = savedNums(saved[1]);
+  var parts = [];
+  if (isFinite(a.monthly) && isFinite(b.monthly) && a.monthly !== b.monthly) {
+    var low = a.monthly < b.monthly ? a : b;
+    parts.push(low.name + '月供低' + Math.abs(Math.round(a.monthly - b.monthly)).toLocaleString('zh-CN') + '元');
+  }
+  if (isFinite(a.annual) && isFinite(b.annual) && a.annual !== b.annual) {
+    var la = a.annual < b.annual ? a : b;
+    parts.push(la.name + '年均真实成本低' + Math.abs(a.annual - b.annual).toFixed(2) + '万/年');
+  }
+  if (isFinite(a.growth) && isFinite(b.growth) && a.growth !== b.growth) {
+    var lg = a.growth < b.growth ? a : b;
+    parts.push(lg.name + '保本年均涨幅要求低' + Math.abs(a.growth - b.growth).toFixed(2) + '个百分点');
+  }
+  if (isFinite(a.score) && isFinite(b.score) && a.score !== b.score) {
+    var hs = a.score > b.score ? a : b;
+    parts.push(hs.name + '五维高' + Math.abs(a.score - b.score) + '分');
+  }
+  if (!parts.length) return '两套关键数接近，结合实地看房与红线核实再定。';
+  var cheap = (isFinite(a.monthly) && isFinite(b.monthly)) ? (a.monthly <= b.monthly ? a : b) : a;
+  var quality = (isFinite(a.score) && isFinite(b.score)) ? (a.score >= b.score ? a : b) : b;
+  var tail = cheap.name === quality.name
+    ? '。' + cheap.name + '在成本与评分上都占优，仍建议核实红线后再定。'
+    : '。' + cheap.name + '适合预算紧、求现金流稳的家庭；' + quality.name + '适合更看重居住品质与学区地段的家庭。不简单断言哪套更好，看你家更看重什么。';
+  var head = saved.length > 2 ? '前两套PK：' : '两套PK：';
+  return head + parts.join('；') + tail;
+}
+// 结论四段动态说明：为什么是这个结论 / 主要风险 / 升级或核实条件 / 下一步建议
+function trimNum(x, d) {
+  if (!isFinite(x)) return '—';
+  var s = x.toFixed(d == null ? 2 : d);
+  if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+  return s;
+}
+function buildReport(c, v, d) {
+  var dimIdx = d.dimScores.map(function (s, i) { return { s: s, i: i, name: DIMS[i].name }; });
+  var lowDims = dimIdx.filter(function (x) { return x.s <= 10; }).sort(function (a, b) { return a.s - b.s; });
+  var highDims = dimIdx.filter(function (x) { return x.s >= 14; }).sort(function (a, b) { return b.s - a.s; });
+  var grade = c.score >= 75 ? '优秀' : c.score >= 60 ? '中规中矩' : c.score >= 55 ? '偏弱' : '硬伤明显';
+  var redFailNames = REDLINES.filter(function (r, i) { return d.reds[i] === 'fail'; }).map(function (r) { return r.name; });
+  var redWaitNames = REDLINES.filter(function (r, i) { return d.reds[i] === 'wait'; }).map(function (r) { return r.name; });
+  var triggers = [];
+  if (redFailNames.length) triggers.push('红线未通过（' + redFailNames.join('、') + '，一票否决）');
+  if (c.score < 55) triggers.push('五维评分只有 ' + Math.round(c.score) + ' 分，低于55分底线');
+  if (isFinite(c.incomeRatio) && c.incomeRatio > 0.55) triggers.push('月供占家庭收入 ' + pct(c.incomeRatio, 0) + '，超过55%压力线');
+  if (isFinite(c.breakevenGrowth) && c.breakevenGrowth > 0.035) triggers.push('保本年均涨幅要 ' + pct(c.breakevenGrowth, 2) + '，超过3.5%，要靠房价大涨才不亏');
+  var flat = c.scen[1];
+  var flatText = !isFinite(flat) ? '' : flat < -0.005
+    ? '如果房价持平，' + c.holdYears + '年比租房+首付理财多亏约 ' + Math.abs(flat).toFixed(2) + ' 万元'
+    : flat > 0.005
+      ? '即使房价持平，' + c.holdYears + '年比租房+首付理财还多赚约 ' + flat.toFixed(2) + ' 万元'
+      : '房价持平的话，' + c.holdYears + '年与租房+首付理财基本打平';
+  var cashText = '月供 ' + yuan(c.monthly) + (isFinite(c.incomeRatio)
+    ? '，占家庭月收入约 ' + pct(c.incomeRatio, 0) + (c.incomeRatio <= 0.4 ? '，在40%舒适线内' : c.incomeRatio <= 0.55 ? '，高于40%舒适线' : '，已超过55%压力线')
+    : '（未填家庭月收入，月供占比待评估）');
+  var finText = c.finSafety.key === 'safe' ? '财务安全评级「安全」，收入降30%或房价跌10%都不至于伤筋动骨'
+    : c.finSafety.key === 'tight' ? '财务安全评级「偏紧」，收入或房价一有风吹草动，现金流就会吃紧'
+    : c.finSafety.key === 'danger' ? '财务安全评级「危险」，月供压力或跌价后的净资产已经亮红灯'
+    : '财务安全待评估（补填家庭月收入后显示）';
+  var scoreText = '五维评分 ' + Math.round(c.score) + ' 分（' + grade + '）' + (lowDims.length
+    ? '，' + lowDims.slice(0, 2).map(function (x) { return x.name; }).join('和') + '拉低了总分'
+    : highDims.length ? '，' + highDims.slice(0, 2).map(function (x) { return x.name; }).join('和') + '是明显长板，各维度无明显短板' : '');
+  var costText = '按' + c.holdYears + '年持有算，年均真实成本 ' + (isFinite(c.annualCost) ? c.annualCost.toFixed(2) : '—') + ' 万元，房价要涨到 ' + (isFinite(c.breakeven) ? c.breakeven.toFixed(2) : '—') + ' 万元、年均涨 ' + pct(c.breakevenGrowth, 2) + ' 才保本；' + flatText + '。';
+  var why = [];
+  if (c.missing.length && !redFailNames.length) {
+    why.push('信息还不全：还差' + c.missing.join('、') + '，填完自动出明确结论。先按现有数字看，' + cashText + '；' + scoreText + '。');
+    why.push('补齐必填项后，结论、保本线和财务安全评级会一次算清，再决定要不要继续谈。');
+  } else if (v.key === 'good') {
+    why.push('这套房总价 ' + trimNum(c.price) + ' 万元、' + trimNum(c.area, 0) + '㎡，' + cashText + '；' + finText + '。');
+    why.push(scoreText + '。' + costText + '保本门槛不高、现金流稳、房子本身过关，这是它能进首选的原因。');
+  } else if (v.key === 'bad') {
+    why.push('先说否决项：' + triggers.join('；') + '。触发任意一项，结论就是不建议买入，价格再便宜也要先解决这一项。');
+    why.push('这套房总价 ' + trimNum(c.price) + ' 万元、' + trimNum(c.area, 0) + '㎡，' + cashText + '；' + finText + '。' + scoreText + '。' + costText);
+  } else {
+    why.push('这套房总价 ' + trimNum(c.price) + ' 万元、' + trimNum(c.area, 0) + '㎡，' + cashText + '；' + finText + '。');
+    var drag = lowDims.length ? '但' + scoreText + '。' : '但' + scoreText + '，离首选的75分还有距离。';
+    why.push(drag + costText + '也就是说，这套房能买，但买入价和房子本身还没有留出足够的安全边际。');
+  }
+  var DIM_RISK = [
+    '地段通勤偏弱：通勤时间和地铁距离不占优，每天的时间成本、未来转手的接盘人群都会打折。',
+    '学区配套偏弱：学位等级一般或锁定情况不明，孩子入学和未来转手买家都会打折，务必核实学位锁定与入学时间节点。',
+    '产品本身有短板：楼龄、户型或楼层朝向存在硬伤，居住体验和保值能力都要打折。',
+    '价格不占便宜：与近3月同小区真实成交价相比没有明显折让，谈价空间要自己争取，别按挂牌价接盘。',
+    '流动性偏弱：同小区成交不活跃或未来竞品多，急卖时大概率要让价，持有周期要预留更长。'
+  ];
+  var riskPool = [];
+  redFailNames.forEach(function (n) { riskPool.push({ p: 0, t: '红线「' + n + '」未通过：一票否决项没解决前，不要交定金、不要签约。' }); });
+  lowDims.forEach(function (x) { riskPool.push({ p: 1, t: DIM_RISK[x.i] }); });
+  if (c.finSafety.key === 'danger') riskPool.push({ p: 1, t: '财务安全危险：月供占比 ' + pct(c.incomeRatio, 0) + '，收入降30%后升至 ' + pct(c.incomeRatioDown, 0) + '，房价跌10%后净资产 ' + trimNum(c.netAssetDrop) + ' 万元，抗风险余量不足。' });
+  else if (c.finSafety.key === 'tight') riskPool.push({ p: 2, t: '财务安全偏紧：月供占比 ' + pct(c.incomeRatio, 0) + '，收入降30%后升至 ' + pct(c.incomeRatioDown, 0) + '，建议留足6个月以上月供的现金储备。' });
+  else if (isFinite(c.incomeRatio) && c.incomeRatio > 0.4) riskPool.push({ p: 2, t: '月供占比 ' + pct(c.incomeRatio, 0) + ' 高于40%舒适线，日常开支和应急储备会被压缩。' });
+  if (isFinite(c.breakevenGrowth) && c.breakevenGrowth > 0.02) riskPool.push({ p: 2, t: '保本门槛不低：年均涨 ' + pct(c.breakevenGrowth, 2) + ' 才不亏，不能把上涨当必然，买入价要留安全边际。' });
+  else if (isFinite(c.breakevenGrowth) && c.breakevenGrowth > 0.015 && v.key !== 'good') riskPool.push({ p: 3, t: '保本门槛不低：年均涨 ' + pct(c.breakevenGrowth, 2) + ' 才不亏，深圳二手房价格刚企稳，不能把上涨当必然。' });
+  if (redWaitNames.length) riskPool.push({ p: 2, t: '还有红线待核实（' + redWaitNames.join('、') + '）：核实前不要交定金，核实结果可能直接改变结论。' });
+  if (isFinite(c.deals) && c.deals < 6) riskPool.push({ p: 3, t: '同小区近一年仅成交 ' + trimNum(c.deals, 0) + ' 套，流动性偏弱，急卖大概率要让价。' });
+  riskPool.sort(function (a, b) { return a.p - b.p; });
+  var risks = riskPool.slice(0, 3).map(function (x) { return x.t; });
+  if (!risks.length) risks = [
+    '暂无明显硬伤，但下单前仍要核实学位锁定、产权抵押和近3月同户型真实成交价。',
+    '贷款审批额度与利率以银行为准，签约前把加点（BP）写进合同看清楚。'
+  ];
+  var cut = isFinite(c.price) ? Math.max(5, Math.round(c.price * 0.04 / 5) * 5) : 0;
+  var condTitle, condItems = [];
+  if (v.key === 'good') {
+    condTitle = '下单前最后核实清单';
+    condItems = [
+      '学位是否锁定、入学时间节点是否赶得上（学区房尤其要查）。',
+      '产权年限、抵押查封、共有产权人是否齐全。',
+      '近3月同小区同户型真实成交价，确认没有买贵。',
+      '贷款额度、利率加点和放款时间，以银行审批为准。'
+    ];
+  } else if (v.key === 'bad') {
+    condTitle = '什么变化才值得重新考虑';
+    if (redFailNames.length) condItems.push('红线「' + redFailNames.join('、') + '」彻底解决并书面核实后，再重新测算。');
+    if (c.score < 55) condItems.push('五维硬伤（' + (lowDims.map(function (x) { return x.name; }).join('、') || '低分维度') + '）有实质改善，或换一套评分更高的房源。');
+    if (isFinite(c.incomeRatio) && c.incomeRatio > 0.55) condItems.push('提高首付或拉长贷款年限，把月供占比降到40%以内。');
+    if (isFinite(c.breakevenGrowth) && c.breakevenGrowth > 0.035) condItems.push('总价谈下足够多（至少约 ' + cut + ' 万元量级）后重新测算，保本年均涨幅降到2%以内再谈。');
+    if (!condItems.length) condItems.push('否决项消除后重新测算，结论升级再继续。');
+  } else {
+    condTitle = '什么情况下可以升级为首选';
+    if (isFinite(c.price)) condItems.push('谈下 ' + cut + ' 万元以上（总价 ' + trimNum(c.price - cut) + ' 万元以内），买入价留出安全边际，保本门槛随之降低。');
+    if (lowDims.length) condItems.push('核实' + lowDims.slice(0, 2).map(function (x) { return x.name; }).join('和') + '的真实情况（如学位锁定无误、通勤实测达标、成交价确有折让），评分上调后重新测算。');
+    if (redWaitNames.length) condItems.push('把待核实红线（' + redWaitNames.join('、') + '）全部核实通过。');
+    if (!isFinite(c.incomeRatio)) condItems.push('补填家庭月收入，确认月供占比在40%以内、财务安全评级达标。');
+    if (c.missing.length) condItems.push('补齐必填项（' + c.missing.join('、') + '）后看完整结论。');
+    if (!condItems.length) condItems.push('价格或评分有实质改善后重新测算。');
+  }
+  var next = v.key === 'good'
+    ? '按核实清单逐项确认无误后，可以进入谈价签约；谈价时守住成交价底线。这一项建议和顾问确认，我帮你复核成交价、学位和合同条款。'
+    : v.key === 'bad'
+      ? '先别交定金。把否决项逐个解决或换一套房源，重新测算结论升级后再谈。这一项建议和顾问确认，我帮你判断是解决、谈价还是直接放弃。'
+      : '先核实' + (lowDims.length ? lowDims.slice(0, 2).map(function (x) { return x.name; }).join('和') : '学位与成交价') + '，再谈价；谈不下来，优先看同预算下学区或价格更占优的房源对比。这一项建议和顾问确认，我帮你复核成交价和学位。';
+  var summary = v.key === 'good'
+    ? '五维 ' + Math.round(c.score) + ' 分' + (isFinite(c.incomeRatio) ? '、月供占比 ' + pct(c.incomeRatio, 0) : '') + '、保本年均涨 ' + pct(c.breakevenGrowth, 2) + '，现金流稳、保本门槛不高，核实清单无误可进入谈价。'
+    : v.key === 'bad'
+      ? '触发否决项：' + triggers.join('；') + '。先解决再谈价格，不要交定金。'
+      : '五维 ' + Math.round(c.score) + ' 分（' + grade + '）' + (lowDims.length ? '，' + lowDims.slice(0, 2).map(function (x) { return x.name; }).join('和') + '拉低总分' : '') + '；年均真实成本 ' + (isFinite(c.annualCost) ? c.annualCost.toFixed(2) : '—') + ' 万，保本年均涨 ' + pct(c.breakevenGrowth, 2) + '，能买但安全边际不足。';
+  return { why: why, risks: risks, condTitle: condTitle, condItems: condItems, next: next, summary: summary };
+}
+
+
+var EXAMPLE = { name:'万科城（示例）', layout:'三房两卫', area:'89', price:'380', deals:'24', propFee:'3.9', rent:'5500', income:'30000', downPct:'30', years:'30', rate:'3.05', agentPct:'2.5', investPct:'3', sellPct:'2.5', fundLoan:'0', fundRate:'2.6' };
+var EMPTY = { name:'', layout:'', area:'', price:'', deals:'', propFee:'', rent:'', income:'', downPct:'30', years:'30', rate:'3.05', agentPct:'2.5', investPct:'3', sellPct:'2.5', fundLoan:'0', fundRate:'2.6' };
+var DIM_OPTIONS = [
+  [{label:'通勤≤30分钟，地铁步行≤8分钟',score:18},{label:'通勤30-45分钟',score:14},{label:'通勤45-60分钟',score:10},{label:'通勤>60分钟，无地铁',score:5}],
+  [{label:'头部学校，学位未锁定',score:18},{label:'中上学校/名校分校',score:14},{label:'普通学校',score:10},{label:'学校弱/学位锁定',score:5}],
+  [{label:'楼龄≤10年，户型好',score:18},{label:'楼龄10-15年，无硬伤',score:14},{label:'楼龄15-20年/有短板',score:10},{label:'楼龄>20年，户型差',score:5}],
+  [{label:'低于成交均价5%以上',score:18},{label:'与成交均价持平',score:14},{label:'高于成交均价5%-10%',score:10},{label:'高于成交均价10%以上',score:5}],
+  [{label:'年成交≥30套',score:18},{label:'年成交15-30套',score:14},{label:'年成交5-15套',score:10},{label:'年成交<5套',score:5}]
+];
+var REQ = [['price','总价（万元）','如 380'],['area','面积（㎡）','如 89'],['propFee','物业费（元/㎡/月）','如 3.9'],['rent','同地段月租（元）','如 5500']];
+var OPT = [['income','家庭月收入（元）','选填，如 30000'],['name','小区名称','如 万科城'],['layout','户型','三房两卫'],['deals','同小区近一年成交（套）',''],['downPct','首付比例（%）',''],['years','贷款年限',''],['rate','房贷利率（%）',''],['fundLoan','公积金可贷额度（万）','无公积金填0'],['fundRate','公积金利率（%）','']];
+var OPT2 = [['agentPct','中介费（%）'],['investPct','首付理财年化（%）'],['sellPct','卖出费用（%）']];
+var state = { form:Object.assign({},EXAMPLE), personaIdx:0, dimScores:[14,10,14,10,14], dimChoice:[1,2,1,2,1],
+  reds:['pass','pass','pass','pass'], suiteIdx:0, vatIdx:0, taxIdx:0, holdYears:10, step:1, isExample:true,
+  note:'当前为示例数据（万科城380万），改任意数字即实时重算；不联网、不保存、不收集个人信息。', saved:[] };
+var _c=null,_v=null,_r={},_report=null;
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function lsGet(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
+function saveDraft(){lsSet('draftForm',{form:state.form,personaIdx:state.personaIdx,dimScores:state.dimScores,dimChoice:state.dimChoice,reds:state.reds,suiteIdx:state.suiteIdx,vatIdx:state.vatIdx,taxIdx:state.taxIdx,holdYears:state.holdYears});}
+function fieldHtml(f,req){return '<div class="field"><label>'+f[1]+(req?'<span class="reqtag">（必填）</span>':'')+'</label><input class="'+(req?'green':'blue')+'" inputmode="decimal" data-key="'+f[0]+'" placeholder="'+(f[2]||'')+'" value="'+esc(state.form[f[0]])+'"></div>';}
+function buildFields(){
+  document.getElementById('reqFields').innerHTML = REQ.map(function(f){return fieldHtml(f,true);}).join('');
+  var h = OPT.map(function(f){return fieldHtml(f,false);}).join('');
+  h += '<div class="hint">收入选填：不填结论照常出，财务安全评级显示待评估；填了能算月供占比与现金流压力。</div>';
+  h += '<div class="hint">有公积金的填可贷额度，工具自动拆公积金+商贷测算；额度以公积金中心核定为准，工具只做拆分测算。深圳首套家庭最高可贷208万。</div>';
+  h += '<div class="field"><label>首套/二套</label><select class="blue" id="suiteSel"><option value="0">首套</option><option value="1">二套</option></select></div>';
+  h += '<div class="field"><label>增值税（满2年？）</label><select class="blue" id="vatSel"><option value="0">满2年（免征）</option><option value="1">不满2年（3%）</option></select></div>';
+  h += '<div class="field"><label>个税（满五唯一？）</label><select class="blue" id="taxSel"><option value="0">满五唯一（免征）</option><option value="1">不满五唯一（1%）</option></select></div>';
+  h += OPT2.map(function(f){return fieldHtml(f,false);}).join('');
+  h += '<div class="field"><label>持有年限</label><div class="redbtns" id="holdBtns"></div></div>';
+  h += '<div class="hint">默认持有10年测算；打算5年左右换房选5年，长期自住选15-20年。持有越久，保本年均涨幅要求越低。</div>';
+  document.getElementById('optFields').innerHTML = h;
+  document.querySelectorAll('input[data-key]').forEach(function(el){el.addEventListener('input',function(){state.form[el.dataset.key]=el.value;state.isExample=false;refresh();saveDraft();});});
+  [['suiteSel','suiteIdx'],['vatSel','vatIdx'],['taxSel','taxIdx']].forEach(function(p){
+    var el=document.getElementById(p[0]); el.value=String(state[p[1]]);
+    el.addEventListener('change',function(){state[p[1]]=Number(el.value);refresh();saveDraft();});
+  });
+}
+function syncInputs(){document.querySelectorAll('input[data-key]').forEach(function(el){el.value=state.form[el.dataset.key]||'';});
+  document.getElementById('suiteSel').value=String(state.suiteIdx);document.getElementById('vatSel').value=String(state.vatIdx);document.getElementById('taxSel').value=String(state.taxIdx);}
+function refresh(){
+  var form=Object.assign({},state.form,{suite:state.suiteIdx===0?'first':'second',vat:state.vatIdx===1?'under2':'over2',incomeTax:state.taxIdx===1?'taxed':'exempt',holdYears:state.holdYears});
+  var c=calc(form,state.personaIdx,state.dimScores,state.reds), v=verdictOf(c);
+  var rep=buildReport(c,v,state);
+  _c=c;_v=v;_report=rep;
+  _r={ verdict:v.label, verdictKey:v.key, complete:c.missing.length===0, report:rep,
+    monthly:yuan(c.monthly), annualCost:isFinite(c.annualCost)?c.annualCost.toFixed(2)+' 万/年':'—',
+    annualMonth:isFinite(c.annualCost)?'≈ 每月 '+yuan(c.annualCost*10000/12):'',
+    breakeven:wan(c.breakeven), breakevenGrowth:pct(c.breakevenGrowth,2), score:Math.round(c.score),
+    finSafety:c.finSafety.label, finSafetyKey:c.finSafety.key,
+    weightsText:DIMS.map(function(dim,i){return dim.name+' '+c.weights[i]+'%';}).join(' · '),
+    down:wan(c.down),loan:wan(c.loan),deed:wan(c.deed),vat:wan(c.vat),incomeTax:wan(c.incomeTax),agent:wan(c.agent),
+    upfront:wan(c.upfront),opp:wan(c.opp),interest10:wan(c.interest10),prop10:wan(c.prop10),rent10:wan(c.rent10),
+    principalPaid:wan(c.principalPaid),balance10:wan(c.balance10),
+    scen0:scenText(c.scen[0]),scen1:scenText(c.scen[1]),scen2:scenText(c.scen[2]),
+    scen:c.scen.map(scenText),
+    incomeRatio:pct(c.incomeRatio),incomeRatioDown:pct(c.incomeRatioDown),monthlyUp:yuan(c.monthlyUp),netAssetDrop:wan(c.netAssetDrop),
+    scoreGrade:(c.score>=75?'优秀':c.score>=60?'中规中矩':c.score>=55?'偏弱':'硬伤明显')+(function(){var idx=state.dimScores.map(function(s,i){return[s,i];}).sort(function(a,b){return a[0]-b[0];}).slice(0,2).filter(function(x){return x[0]<=10;}).map(function(x){return DIMS[x[1]].name;});return idx.length?' · '+idx.join('、')+'拉低总分，这一项建议和顾问确认':' · 各维度无明显短板';})(),
+    drop5:wan(isFinite(c.price)&&isFinite(c.loan)?c.price*0.95-c.loan:NaN),drop10:wan(c.netAssetDrop),
+    drop15:wan(isFinite(c.price)&&isFinite(c.loan)?c.price*0.85-c.loan:NaN),drop20:wan(isFinite(c.price)&&isFinite(c.loan)?c.price*0.80-c.loan:NaN),
+    warn:(function(){var f=state.form;
+      if(parseFloat(f.price)>10000)return '提醒：总价单位是万元，如380万填380，请检查是否填成了元。';
+      if(parseFloat(f.rent)>50000)return '提醒：月租单位是元，如5500，请检查。';
+      if(parseFloat(f.income)>0&&parseFloat(f.income)<1000)return '提醒：家庭月收入单位是元，如30000，请检查是否填成了万元。';
+      if(parseFloat(f.fundLoan)>0&&parseFloat(f.price)>0&&parseFloat(f.fundLoan)>parseFloat(f.price)*(1-(parseFloat(f.downPct)||0)/100))return '提醒：公积金可贷额度超过贷款总额，已按贷款总额封顶测算，请按公积金中心核定额度填写。';
+      if(parseFloat(f.area)>1000)return '提醒：面积单位是㎡，请检查。';
+      return '';})(),
+    hasFund:isFinite(c.fundLoan)&&c.fundLoan>0, fundLoan:wan(c.fundLoan),commLoan:wan(c.commLoan),
+    fundMonthly:yuan(c.fundMonthly),commMonthly:yuan(c.commMonthly),
+    fundRateText:isFinite(c.fundRatePct)?c.fundRatePct.toFixed(2).replace(/0+$/,'').replace(/\.$/,'')+'%':'—',
+    incomeMissing:!(parseFloat(state.form.income)>0),
+    floatVerdict:c.missing.length?'待填写':v.label, floatMonthly:c.missing.length?'待填写':yuan(c.monthly),
+    floatBreakeven:c.missing.length?'待填写':wan(c.breakeven),
+    redSum:c.redFail>0?'✕ 红线未通过（一票否决）':c.redWait>0?'△ 还有 '+c.redWait+' 项待核实':'✓ 四项红线全部通过' };
+  render();
+}
+function scenText(x){return isFinite(x)?(x>0?'+':'')+x.toFixed(2)+' 万':'—';}
+function render(){
+  document.querySelectorAll('[data-r]').forEach(function(el){el.textContent=_r[el.dataset.r]!=null?_r[el.dataset.r]:'';});
+  document.querySelectorAll('.hy').forEach(function(el){el.textContent=state.holdYears;});
+  document.querySelectorAll('.fundrow').forEach(function(el){el.classList.toggle('hidden',!_r.hasFund);});
+  document.getElementById('note').textContent=state.note;
+  var w=document.getElementById('warnLine'); w.textContent=_r.warn; w.classList.toggle('hidden',!_r.warn);
+  document.getElementById('redSum').textContent=_r.redSum;
+  document.getElementById('weightsText').textContent=_r.weightsText;
+  document.getElementById('scoreBig').textContent=_r.score+' 分';
+  document.getElementById('scoreGrade').textContent=_r.scoreGrade;
+  document.getElementById('incomeMissing').classList.toggle('hidden',!_r.incomeMissing);
+  document.getElementById('exBadge').classList.toggle('hidden',!state.isExample);
+  var eh=document.getElementById('exHint'); eh.classList.toggle('hidden',!state.isExample);
+  eh.textContent='示例数据（'+state.form.name+' · 总价'+state.form.price+'万），填写后生成你的结果。';
+  var fv=document.getElementById('finalVerdict'); fv.textContent=_r.verdict; fv.className='verdict '+_r.verdictKey;
+  var fs=document.getElementById('finSafetyVal'); fs.textContent=_r.finSafety; fs.className='v fin-'+_r.finSafetyKey;
+  var rep=_report;
+  document.getElementById('reportSecs').innerHTML =
+    '<div class="repsec"><div class="reptitle">为什么是这个结论</div>'+rep.why.map(function(t){return '<div class="reppara">'+esc(t)+'</div>';}).join('')+'</div>'+
+    '<div class="repsec"><div class="reptitle">主要风险</div>'+rep.risks.map(function(t,i){return '<div class="repli">'+(i+1)+'. '+esc(t)+'</div>';}).join('')+'</div>'+
+    '<div class="repsec"><div class="reptitle">'+esc(rep.condTitle)+'</div>'+rep.condItems.map(function(t){return '<div class="repli">· '+esc(t)+'</div>';}).join('')+'</div>'+
+    '<div class="repsec"><div class="reptitle">下一步建议</div><div class="reppara">'+esc(rep.next)+'</div></div>';
+  document.getElementById('floatVerdict').textContent=_r.floatVerdict;
+  document.getElementById('floatMonthly').textContent=_r.floatMonthly;
+  document.getElementById('floatBreakeven').textContent=_r.floatBreakeven;
+  document.getElementById('holdBtns').innerHTML=[5,10,15,20].map(function(y){return '<button class="redbtn '+(state.holdYears===y?'on pass':'')+'" onclick="onHoldYears('+y+')">'+y+'年</button>';}).join('');
+  renderReds();renderDims();renderPersonas();renderSaved();renderStep();renderLast();
+}
+function renderStep(){
+  var names=['填房源信息','红线与五维评分','看三笔账','结论与报告'];
+  document.getElementById('pfill').style.width=(state.step*25)+'%';
+  document.getElementById('ptext').textContent='第'+state.step+'步 / 共4步 · '+names[state.step-1];
+  var show={1:['step1'],2:['step2a','step2b'],3:['step3a','step3b'],4:['step4']}[state.step];
+  ['step1','step2a','step2b','step3a','step3b','step4'].forEach(function(id){document.getElementById(id).classList.toggle('hidden',show.indexOf(id)<0);});
+  document.getElementById('prevBtn').classList.toggle('hidden',state.step<=1);
+  document.getElementById('nextBtn').textContent=state.step===1?'下一步：红线与评分':state.step===2?'下一步：看三笔账':state.step===3?'下一步：看结论':'重新测算';
+  document.getElementById('floatbar').classList.toggle('hidden',state.step===4||document.getElementById('view-calc').classList.contains('hidden'));
+}
+function renderReds(){
+  var opts=[['pass','通过'],['wait','不确定'],['fail','不通过']];
+  document.getElementById('redlines').innerHTML=REDLINES.map(function(item,i){
+    var btns=opts.map(function(o){return '<button class="redbtn '+(state.reds[i]===o[0]?'on '+o[0]:'')+'" onclick="onRedBtn('+i+',\''+o[0]+'\')">'+o[1]+'</button>';}).join('');
+    return '<div class="field"><div><div>'+item.name+'</div><div class="hint">'+item.desc+'</div></div><div class="redbtns">'+btns+'</div></div>';
+  }).join('');
+}
+function renderDims(){
+  document.getElementById('dims').innerHTML=DIMS.map(function(item,i){
+    var opts=DIM_OPTIONS[i].map(function(opt,oi){return '<button class="dimopt '+(state.dimChoice[i]===oi?'on':'')+'" onclick="onDimOpt('+i+','+oi+')">'+opt.label+'</button>';}).join('');
+    return '<div class="dim"><div class="row"><span>'+item.name+'</span><span>'+state.dimScores[i]+' / 20</span></div><div class="hint">'+item.hint+'</div><div class="dimopts">'+opts+'</div></div>';
+  }).join('');
+}
+function renderPersonas(){
+  document.getElementById('personas').innerHTML=PERSONAS.map(function(p,i){return '<button class="'+(state.personaIdx===i?'on':'')+'" onclick="onPersona('+i+')">'+p.label+'</button>';}).join('');
+}
+function renderSaved(){
+  var saved=state.saved;
+  document.getElementById('savedCard').classList.toggle('hidden',!saved.length);
+  document.getElementById('savedTitle').textContent='已保存对比（'+saved.length+' / 3）';
+  var pk=pkText(saved), pkEl=document.getElementById('pkText');
+  pkEl.textContent=pk; pkEl.classList.toggle('hidden',!pk);
+  document.getElementById('savedList').innerHTML=saved.map(function(item){
+    return '<div class="savedrow"><div><div class="savedname">'+esc(item.name)+'</div><div class="hint">'+esc(item.verdict)+' · 五维'+item.score+'分 · 月供'+esc(item.monthly)+' · 年均真实成本'+esc(item.annualCost)+' · 保本年均涨'+esc(item.breakevenGrowth)+'</div></div><button class="delbtn" onclick="delSaved('+item.id+')">删除</button></div>';
+  }).join('');
+}
+function renderLast(){
+  var last='', draft=lsGet('draftForm'), saved=lsGet('savedResults')||[];
+  if(draft&&draft.form&&parseFloat(draft.form.price)>0){
+    var form=Object.assign({},draft.form,{suite:draft.suiteIdx===1?'second':'first',vat:draft.vatIdx===1?'under2':'over2',incomeTax:draft.taxIdx===1?'taxed':'exempt',holdYears:draft.holdYears||10});
+    var c=calc(form,draft.personaIdx||0,draft.dimScores||[14,10,14,10,14],draft.reds||['pass','pass','pass','pass']);
+    last='上次测算：总价'+draft.form.price+'万 · '+verdictOf(c).label+' · 继续查看 ›';
+  } else if(saved.length){ var ls=saved[saved.length-1]; last='上次测算：'+ls.name+' · '+ls.verdict+' · 继续查看 ›'; }
+  var el=document.getElementById('lastCard'); el.textContent=last; el.classList.toggle('hidden',!last);
+}
+function showView(name){
+  ['home','calc','guide','help'].forEach(function(n){document.getElementById('view-'+n).classList.toggle('hidden',n!==name);});
+  if(name==='home')renderLast();
+  renderStep(); window.scrollTo(0,0);
+}
+function startCalc(){showView('calc');}
+function loadExample(){
+  Object.assign(state,{form:Object.assign({},EXAMPLE),personaIdx:0,dimScores:[14,10,14,10,14],dimChoice:[1,2,1,2,1],step:4,
+    reds:['pass','pass','pass','pass'],suiteIdx:0,vatIdx:0,taxIdx:0,holdYears:10,isExample:true,
+    note:'当前为示例数据（万科城380万），改任意数字即实时重算。'});
+  syncInputs();refresh();showView('calc');
+}
+function continueLast(){
+  var draft=lsGet('draftForm');
+  showView('calc');
+  if(draft&&draft.form){state.step=4;renderStep();window.scrollTo(0,0);}
+  else{var el=document.getElementById('savedCard');if(el)el.scrollIntoView();}
+}
+function clearAll(){
+  Object.assign(state,{form:Object.assign({},EMPTY),dimScores:[10,10,10,10,10],dimChoice:[2,2,2,2,2],step:1,
+    reds:['wait','wait','wait','wait'],suiteIdx:0,vatIdx:0,taxIdx:0,holdYears:10,isExample:false,
+    note:'已清空：填入房源信息即可实时测算。'});
+  lsDel('draftForm');syncInputs();refresh();window.scrollTo(0,0);
+}
+function nextStep(){
+  if(state.step>=4){state.step=1;renderStep();window.scrollTo(0,0);return;}
+  state.step++;renderStep();
+  if(state.step===4)window.scrollTo(0,0);
+  else{var el=document.getElementById('step'+state.step+(state.step===2?'a':state.step===3?'a':''));if(el)el.scrollIntoView();}
+}
+function prevStep(){if(state.step>1){state.step--;renderStep();window.scrollTo(0,0);}}
+function onRedBtn(i,v){state.reds[i]=v;refresh();saveDraft();}
+function onDimOpt(di,oi){state.dimScores[di]=DIM_OPTIONS[di][oi].score;state.dimChoice[di]=oi;refresh();saveDraft();}
+function onPersona(i){state.personaIdx=i;refresh();saveDraft();}
+function onHoldYears(y){state.holdYears=y;state.isExample=false;refresh();saveDraft();}
+function tip(k){
+  var hy=state.holdYears;
+  var T={
+    opp:['机会成本','首付及税费不买房、放理财（默认年化3%）'+hy+'年能赚的收益，买房放弃了这笔钱。'],
+    flat:['持平净盈亏','假设'+hy+'年后房价不涨、原价卖出，相对租房+首付理财净亏或净赚多少。'],
+    finSafety:['财务安全评级','由三项合成：月供占收入、收入降30%后占比、房价跌10%后净资产相对首付。安全：占比≤40%、降收后≤55%、跌后净资产≥首付一半；危险：占比>55%或降收后>70%或跌后净资产为负；其余为偏紧。'],
+    incomeRatio:['月供占家庭收入','月供÷家庭月收入。≤40%较舒适；>55%压力过大，是结论判为不建议买入的触发条件之一。'],
+    incomeDown:['收入降30%后占比','假设家庭月收入下降30%，月供不变，月供占收入的比例。测收入变差时还扛不扛得住。'],
+    rateUp:['利率+50BP后月供','假设房贷利率上升0.5个百分点（50BP）后的月供。测利率上行时每月多还多少。'],
+    netAsset:['房价跌10%后净资产','假设房价立刻跌10%：总价×90%−贷款额。就是跌后房子市值减去还欠银行的钱；为负数说明卖掉也不够还贷款。测的不是会不会跌，而是跌了扛不扛得住。']
+  };
+  var t=T[k]; if(t)showModal(t[0],t[1]);
+}
+function showModal(title,content){document.getElementById('modalTitle').textContent=title;document.getElementById('modalContent').textContent=content;document.getElementById('modal').classList.add('show');}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+var toastTimer=null;
+function toast(msg){var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},1800);}
+function copyText(text,okMsg){
+  function done(){toast(okMsg);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('复制失败，请长按手动复制');}document.body.removeChild(ta);}
+}
+function reportText(){
+  var c=_c,L=[];
+  L.push((state.form.name||'（未填小区）')+(state.form.layout?' · '+state.form.layout:'')+(c.valid?' · '+c.price.toFixed(2)+'万':''));
+  L.push('结论：'+_v.label+'（'+PERSONAS[state.personaIdx].label+'画像，五维 '+Math.round(c.score)+' 分，财务安全 '+c.finSafety.label+'）');
+  var rep=_report||buildReport(c,_v,state);
+  L.push('【为什么是这个结论】');rep.why.forEach(function(t){L.push(t);});
+  L.push('【主要风险】');rep.risks.forEach(function(t,i){L.push((i+1)+'. '+t);});
+  L.push('【'+rep.condTitle+'】');rep.condItems.forEach(function(t){L.push('· '+t);});
+  L.push('【下一步建议】');L.push(rep.next);
+  L.push('持有'+c.holdYears+'年测算。月供 '+yuan(c.monthly)+'，首付及税费 '+wan(c.upfront)+'，机会成本（'+c.holdYears+'年）'+wan(c.opp));
+  if(isFinite(c.fundLoan)&&c.fundLoan>0)
+    L.push('组合贷拆分：公积金 '+wan(c.fundLoan)+'（利率 '+_r.fundRateText+'，月供 '+yuan(c.fundMonthly)+'）+ 商贷 '+wan(c.commLoan)+'（月供 '+yuan(c.commMonthly)+'）；公积金额度以公积金中心核定为准。');
+  L.push('年均真实成本 '+(isFinite(c.annualCost)?c.annualCost.toFixed(2)+' 万/年':'—')+'（相对租房每年实际多花的钱）');
+  L.push('退出账三档净盈亏（相对租房+首付理财）：跌10% '+_r.scen[0]+' / 持平 '+_r.scen[1]+' / 涨20% '+_r.scen[2]);
+  L.push('保本线：'+c.holdYears+'年后卖到 '+wan(c.breakeven)+'，年均涨 '+pct(c.breakevenGrowth,2));
+  if(!(parseFloat(state.form.income)>0))L.push('（未填家庭月收入：月供占比与财务安全待评估，补填后更准确。）');
+  L.push('——深房有道 · 三笔账测算（假设测算，非房价预测；税费贷款以官方及银行审批为准）');
+  return L.join('\n');
+}
+function copyReport(){copyText(reportText(),'报告已复制');}
+function reviewReport(){copyText('顾问微信：wkcffdc\n'+reportText(),'已复制微信号+报告');showModal('已复制微信号+报告','加微信 wkcffdc 后，把刚复制的内容粘贴发送，顾问帮你复核这份报告。');}
+function copyWechat(){copyText('wkcffdc','微信号已复制');}
+function saveResult(){
+  if(state.saved.length>=3){toast('最多存3套，先删一套');return;}
+  var c=_c||{};
+  state.saved.push({id:Date.now(),name:(state.form.name||'未命名房源')+' '+(state.form.price||'')+'万',
+    verdict:_r.verdict,score:_r.score,monthly:_r.monthly,annualCost:_r.annualCost,breakevenGrowth:_r.breakevenGrowth,
+    monthlyNum:isFinite(c.monthly)?Math.round(c.monthly):null,
+    annualNum:isFinite(c.annualCost)?Number(c.annualCost.toFixed(2)):null,
+    growthNum:isFinite(c.breakevenGrowth)?Number((c.breakevenGrowth*100).toFixed(2)):null,
+    priceNum:isFinite(c.price)?c.price:null,holdYears:state.holdYears,finSafety:_r.finSafety});
+  lsSet('savedResults',state.saved);renderSaved();toast('已保存');
+}
+function delSaved(id){state.saved=state.saved.filter(function(x){return x.id!==id;});lsSet('savedResults',state.saved);renderSaved();}
+function genReportImage(){
+  if(!_c||!_r.complete){toast('先填完必填项再生成');return;}
+  var canvas=document.getElementById('reportCanvas'),ctx=canvas.getContext('2d');
+  var W=600,H=800;ctx.setTransform(2,0,0,2,0,0);
+  ctx.fillStyle='#1F3864';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#ffffff';ctx.fillRect(24,24,W-48,H-48);
+  ctx.fillStyle='#1F3864';ctx.font='bold 34px sans-serif';
+  ctx.fillText('深房有道 · 购房决策报告',48,84);
+  ctx.font='24px sans-serif';ctx.fillStyle='#44546a';
+  ctx.fillText((state.form.name||'未命名房源')+' · 总价 '+(state.form.price||'—')+' 万 · 持有 '+state.holdYears+' 年',48,126);
+  ctx.fillStyle=_r.verdictKey==='good'?'#2e9e5b':_r.verdictKey==='bad'?'#d64545':'#e8a13a';
+  ctx.font='bold 56px sans-serif';ctx.fillText(_r.verdict,48,200);
+  ctx.fillStyle='#1F3864';
+  var lines=['五维评分：'+_r.score+' / 100','财务安全：'+_r.finSafety,'每月月供：'+_r.monthly,'年均真实成本：'+_r.annualCost,'保本卖价：'+_r.breakeven+'（年均涨 '+_r.breakevenGrowth+'）'];
+  if(_r.hasFund)lines.push('组合贷：公积金 '+_r.fundLoan+'（月供 '+_r.fundMonthly+'）+ 商贷 '+_r.commLoan+'（月供 '+_r.commMonthly+'）');
+  ctx.font='25px sans-serif';
+  lines.forEach(function(t,i){ctx.fillText(t,48,256+i*46);});
+  var sumY=256+lines.length*46+8;
+  ctx.fillStyle='#1F3864';ctx.font='bold 26px sans-serif';ctx.fillText('结论说明',48,sumY);
+  ctx.fillStyle='#44546a';ctx.font='22px sans-serif';
+  var sumText=(_report&&_report.summary)||'',sumLines=[],cur='';
+  for(var si=0;si<sumText.length&&sumLines.length<3;si++){
+    if(ctx.measureText(cur+sumText[si]).width>W-96&&cur){sumLines.push(cur);cur=sumText[si];}
+    else cur+=sumText[si];
+  }
+  if(cur&&sumLines.length<3)sumLines.push(cur);
+  sumLines.forEach(function(t,i){ctx.fillText(t,48,sumY+38+i*34);});
+  ctx.fillStyle='#1F3864';ctx.font='bold 28px sans-serif';
+  ctx.fillText('深房有道 · 先看风险，再谈价值',48,688);
+  ctx.fillStyle='#7a8794';ctx.font='20px sans-serif';
+  ctx.fillText('假设测算，非房价预测；税费贷款以官方及银行审批为准。',48,724);
+  ctx.fillText('一对一复核微信：wkcffdc',48,756);
+  var a=document.createElement('a');a.download='深房有道购房决策报告.png';a.href=canvas.toDataURL('image/png');a.click();
+  toast('报告图片已下载');
+}
+(function init(){
+  state.saved=lsGet('savedResults')||[];
+  var draft=lsGet('draftForm');
+  if(draft&&draft.form){Object.assign(state,draft,{isExample:false,note:'已恢复上次填写（仅存本机），改任意数字即实时重算。'});}
+  buildFields();syncInputs();refresh();
+})();
+
+</script>
+</body>
+</html>
