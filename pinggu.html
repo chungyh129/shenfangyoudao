@@ -25,8 +25,9 @@
 .footer{text-align:center;margin:4px 0 12px}.footlink{background:none;border:0;color:#3a7bd5;font-size:13.5px;padding:9px 12px;cursor:pointer}
 .footslogan{font-size:12px;color:#7a8794;margin-top:6px}
 .note,.hint{font-size:12px;color:#7a8794;line-height:1.5;margin:5px 0}
-.topbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.homebtn{background:#1F3864;color:#fff;font-weight:700;padding:7px 15px;border-radius:999px;border:0;cursor:pointer}
+input::placeholder{color:#9AA5B5}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.homebtn{background:#E8EDF5;color:#1F3864;font-weight:700;padding:9px 20px;font-size:15px;border-radius:999px;border:0;cursor:pointer}
 .toptitle{font-size:16px;font-weight:800;color:#1F3864}
 .progress{margin:0 2px 12px}.pbar{height:6px;background:#e3e8ef;border-radius:999px;overflow:hidden}
 .pfill{height:100%;background:#2e9e5b;border-radius:999px;transition:width .3s}.ptext{font-size:13px;color:#1F3864;font-weight:700;margin-top:6px}
@@ -110,7 +111,7 @@
 
 
 <div class="page hidden" id="view-calc">
-  <div class="topbar"><button class="homebtn" onclick="showView('home')">‹ 回首页</button><div class="toptitle">购房决策评估</div></div>
+  <div class="topbar"><div class="toptitle">购房决策评估</div><button class="homebtn" onclick="showView('home')">回首页</button></div>
   <div class="progress"><div class="pbar"><div class="pfill" id="pfill" style="width:25%"></div></div><div class="ptext" id="ptext"></div></div>
   <div class="card stepcard" id="step1">
     <div class="h">① 房源与贷款信息</div>
@@ -193,7 +194,7 @@
 </div>
 
 <div class="page hidden" id="view-guide"><div class="page">
-  <div class="btnrow"><button class="backbtn" onclick="showView('home')">回首页</button><button class="backbtn alt" onclick="showView('help')">测算说明</button></div>
+  <div class="btnrow"><button class="backbtn alt" onclick="showView('help')">测算说明</button><button class="backbtn" onclick="showView('home')">回首页</button></div>
 
   <div class="card">
     <div class="h">使用说明</div>
@@ -210,11 +211,11 @@
     <div class="sign">——深房有道</div>
   </div>
 
-  <div class="btnrow"><button class="backbtn" onclick="showView('home')">回首页</button><button class="backbtn alt" onclick="showView('help')">测算说明</button></div>
+  <div class="btnrow"><button class="backbtn alt" onclick="showView('help')">测算说明</button><button class="backbtn" onclick="showView('home')">回首页</button></div>
 </div>
 </div>
 <div class="page hidden" id="view-help"><div class="page">
-  <div class="btnrow"><button class="backbtn" onclick="showView('home')">回首页</button><button class="backbtn alt" onclick="showView('guide')">使用说明</button></div>
+  <div class="btnrow"><button class="backbtn alt" onclick="showView('guide')">使用说明</button><button class="backbtn" onclick="showView('home')">回首页</button></div>
 
   <div class="grouph">结论与评分</div>
 
@@ -403,7 +404,7 @@
     <div class="li">最终决策结合实地看房、学位核实与一对一咨询</div>
   </div>
 
-  <div class="btnrow"><button class="backbtn" onclick="showView('home')">回首页</button><button class="backbtn alt" onclick="showView('guide')">使用说明</button></div>
+  <div class="btnrow"><button class="backbtn alt" onclick="showView('guide')">使用说明</button><button class="backbtn" onclick="showView('home')">回首页</button></div>
 </div>
 </div>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="modaltitle" id="modalTitle"></div><div class="modalcontent" id="modalContent"></div><button class="modalbtn" onclick="closeModal()">知道了</button></div></div>
@@ -716,12 +717,13 @@ var DIM_OPTIONS = [
   [{label:'低于成交均价5%以上',score:18},{label:'与成交均价持平',score:14},{label:'高于成交均价5%-10%',score:10},{label:'高于成交均价10%以上',score:5}],
   [{label:'年成交≥30套',score:18},{label:'年成交15-30套',score:14},{label:'年成交5-15套',score:10},{label:'年成交<5套',score:5}]
 ];
-var REQ = [['price','总价（万元）','如 380'],['area','面积（㎡）','如 89'],['propFee','物业费（元/㎡/月）','如 3.9'],['rent','同地段月租（元）','如 5500']];
-var OPT = [['income','家庭月收入（元）','选填，如 30000'],['name','小区名称','如 万科城'],['layout','户型','三房两卫'],['deals','同小区近一年成交（套）',''],['downPct','首付比例（%）',''],['years','贷款年限',''],['rate','房贷利率（%）',''],['fundLoan','公积金可贷额度（万）','无公积金填0'],['fundRate','公积金利率（%）','']];
+var REQ = [['price','总价（万元）','示例 380'],['area','面积（㎡）','示例 89'],['propFee','物业费（元/㎡/月）','示例 3.9'],['rent','同地段月租（元）','示例 5500']];
+var OPT = [['income','家庭月收入（元）','选填，示例 30000'],['name','小区名称','示例 万科城'],['layout','户型','示例 三房两卫'],['deals','同小区近一年成交（套）',''],['downPct','首付比例（%）',''],['years','贷款年限',''],['rate','房贷利率（%）',''],['fundLoan','公积金可贷额度（万）','无公积金填0'],['fundRate','公积金利率（%）','']];
 var OPT2 = [['agentPct','中介费（%）'],['investPct','首付理财年化（%）'],['sellPct','卖出费用（%）']];
-var state = { form:Object.assign({},EXAMPLE), personaIdx:0, dimScores:[14,10,14,10,14], dimChoice:[1,2,1,2,1],
-  reds:['pass','pass','pass','pass'], suiteIdx:0, vatIdx:0, taxIdx:0, holdYears:10, step:1, isExample:true,
-  note:'当前为示例数据（万科城380万），改任意数字即实时重算；不联网、不保存、不收集个人信息。', saved:[] };
+var EMPTY = { name:'', layout:'', area:'', price:'', deals:'', propFee:'', rent:'', income:'', downPct:'30', years:'30', rate:'3.05', agentPct:'2.5', investPct:'3', sellPct:'2.5', fundLoan:'0', fundRate:'2.6' };
+var state = { form:Object.assign({},EMPTY), personaIdx:0, dimScores:[14,10,14,10,14], dimChoice:[1,2,1,2,1],
+  reds:['pass','pass','pass','pass'], suiteIdx:0, vatIdx:0, taxIdx:0, holdYears:10, step:1, isExample:false,
+  note:'灰色数字是示例，点框直接填你自己的；填完必填4项自动出结论。不联网、不收集个人信息。', saved:[] };
 var _c=null,_v=null,_r={},_report=null;
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function lsGet(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
