@@ -3,19 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>深房有道购房测算</title>
+<title>有房有道购房测算</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#F4F6FA;color:#1c2733;font-size:14px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
 .page{max-width:560px;margin:0 auto;padding:12px 12px 90px}.hidden{display:none!important}
 .hero,.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 6px rgba(31,56,100,.08)}
 .hero{background:#1F3864;color:#fff}.brandrow{display:flex;justify-content:space-between;align-items:center}
 .brandname{font-size:17px;font-weight:800}.brandtag{font-size:12px;opacity:.8}
-.maintitle{font-size:26px;font-weight:800;margin:18px 0 8px}.mainsub{line-height:1.6;opacity:.9;margin-bottom:18px}
-.lastcard{background:rgba(255,255,255,.14);border-radius:7px;padding:9px 11px;font-weight:700;margin-bottom:10px;cursor:pointer}
+.maintitle{font-size:26px;font-weight:800;margin:18px 0 8px}.mainsub{line-height:1.6;opacity:.9;margin-bottom:4px}
+.lastcard{background:#E8EDF5;color:#1F3864;border-radius:7px;padding:9px 11px;font-weight:700;margin-bottom:10px;cursor:pointer}
 .mainbtn{background:#2e9e5b;color:#fff;font-size:18px;font-weight:800;text-align:center;padding:14px 6px;border-radius:999px;cursor:pointer;border:0;width:100%}
-.mainbtnsub{font-size:12px;font-weight:400;opacity:.9}
+.mainbtnsub{display:block;font-size:12px;font-weight:400;opacity:.9;margin-top:3px}
+.privacyline{text-align:center;color:#44546a;font-size:12.5px;margin-top:8px}
+.actioncard{margin-top:-6px}
+.verdictnote{color:#44546a;font-size:14px;margin:-2px 0 8px}
+.opcard{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #d5dce5;border-radius:10px;padding:13px 15px;margin:8px 0;cursor:pointer}
+.opcard:active{background:#E8EDF5;border-color:#1F3864}
+.opcard .opt{font-size:16px;font-weight:800;color:#1F3864}
+.opcard .ops{font-size:12.5px;color:#7a8794;margin-top:3px}
+.brandline{font-weight:700;color:#1F3864;margin:14px 0 4px}
 .linkrow{display:flex;justify-content:center;align-items:center;padding:5px 0 2px}
-.exlink{background:none;border:0;color:#9ecbff;font-size:14px;padding:9px 12px;cursor:pointer}.linkdot{color:#9ecbff}
+.exlink{background:none;border:0;color:#3a7bd5;font-size:14px;padding:9px 12px;cursor:pointer}.linkdot{color:#3a7bd5}
 .h{font-size:17px;font-weight:700;color:#1F3864;margin-bottom:8px}.sub{font-weight:700;margin:12px 0 4px;color:#1F3864}
 .fourgrid{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.four{width:calc(50% - 4px);background:#F4F6FA;border-radius:7px;padding:10px}
 .fourt{font-size:15px;font-weight:800;color:#1F3864}.fourd{font-size:12.5px;color:#44546a;line-height:1.5;margin-top:4px}
@@ -85,28 +93,28 @@ input::placeholder{color:#9AA5B5}
 
 <div class="page" id="view-home">
   <div class="hero">
-    <div class="brandrow"><span class="brandname">深房有道</span><span class="brandtag">购房决策工具</span></div>
+    <div class="brandrow"><span class="brandname">有房有道</span><span class="brandtag">购房决策工具</span></div>
     <div class="maintitle">买房之前，先算清楚。</div>
     <div class="mainsub">不只计算月供，更帮你看清购房成本、持有风险和未来退出压力。</div>
+  </div>
+  <div class="card actioncard">
     <div class="lastcard hidden" id="lastCard" onclick="continueLast()"></div>
-    <button class="mainbtn" onclick="startCalc()">开始购房决策评估 →<span class="mainbtnsub">（约1分钟，生成专属购房报告）</span></button>
+    <button class="mainbtn" onclick="startCalc()">开始购房决策评估 →<span class="mainbtnsub">（约3分钟｜填写房源与贷款信息，生成专属报告）</span></button>
     <div class="linkrow"><button class="exlink" onclick="loadExample()">先看示例报告</button><span class="linkdot">·</span><button class="exlink" onclick="showView('help')">测算说明</button></div>
+    <div class="privacyline">不用登录 · 不留手机号 · 数据只存在你手机里</div>
   </div>
   <div class="card">
     <div class="h">我们帮你算清楚四件事</div>
     <div class="fourgrid">
       <div class="four"><div class="fourt">🧾 买房成本</div><div class="fourd">首付、月供、税费及持有支出</div></div>
       <div class="four"><div class="fourt">🛡 财务安全</div><div class="fourd">家庭负担、现金流与风险</div></div>
-      <div class="four"><div class="fourt">📈 资产表现</div><div class="fourd">持有成本、保本价格及涨幅要求</div></div>
+      <div class="four"><div class="fourt">📈 资产表现</div><div class="fourd">持有成本、成本覆盖价及涨幅要求</div></div>
       <div class="four"><div class="fourt">⚖ 买房评价</div><div class="fourd">房屋价值与综合决策评分</div></div>
     </div>
     <div class="reportvalue">你将获得一份购房决策报告</div>
     <div class="hint">包含测算结果、风险提示、关键指标和决策建议。</div>
-    <div class="trustline">深房有道 · 先看风险，再谈价值</div>
-    <div class="trustbar"><div>不联网 · 不收集个人信息 · 数据仅存本机</div><div>内置深圳税费口径与公积金组合贷测算</div></div>
-    <div class="hint">测算结果基于用户输入和模型假设，不构成房价预测或投资收益保证。</div>
   </div>
-  <div class="footer"><button class="footlink" onclick="showView('guide')">使用说明</button><div class="footslogan">怕买贵、怕买错？先算三笔账：买入账、持有账、退出账</div></div>
+  <div class="footer"><div class="trustline">有房有道｜深圳购房决策研究　先谈风险，再谈价值</div><div class="hint">内置深圳税费口径与公积金组合贷测算</div><div class="hint">测算结果基于用户输入和模型假设，不构成房价预测或投资收益保证。</div><button class="footlink" onclick="showView('guide')">使用说明</button><div class="footslogan">怕买贵、怕买错？先算三笔账：买入账、持有账、退出账</div></div>
 </div>
 
 
@@ -147,13 +155,13 @@ input::placeholder{color:#9AA5B5}
     <div class="row"><span>同等房租<span class="hy"></span>年</span><span>− <span data-r="rent10"></span></span></div>
     <div class="big" data-r="annualCost"></div>
     <div class="hint center">年均真实成本 <span data-r="annualMonth"></span>（相对租房，每年实际多花的钱）</div>
-    <div class="sub">退出账（三档情景+保本线）</div>
+    <div class="sub">退出账（三档情景+成本覆盖线）</div>
     <div class="row"><span><span class="hy"></span>年已还本金</span><span data-r="principalPaid"></span></div>
     <div class="row"><span><span class="hy"></span>年后剩余贷款</span><span data-r="balance10"></span></div>
     <div class="row"><span>跌10% 净盈亏</span><span data-r="scen0"></span></div>
     <div class="row"><span>持平 净盈亏<span class="q" onclick="tip('flat')">?</span></span><span data-r="scen1"></span></div>
     <div class="row"><span>涨20% 净盈亏</span><span data-r="scen2"></span></div>
-    <div class="sum">保本线：<span class="hy"></span>年后卖到 <span data-r="breakeven"></span> 不亏，年均涨 <span data-r="breakevenGrowth"></span>。不预测涨跌，只算底线。</div>
+    <div class="sum">成本覆盖线：<span class="hy"></span>年后卖到 <span data-r="breakeven"></span> 不亏，年均涨 <span data-r="breakevenGrowth"></span>。不预测涨跌，只算底线。</div>
   </div>
   <div class="card stepcard hidden" id="step3b">
     <div class="h">⑤ 压力测试</div>
@@ -170,23 +178,23 @@ input::placeholder{color:#9AA5B5}
     <div class="keys">
       <div class="key"><div class="k">月供</div><div class="v" data-r="monthly"></div></div>
       <div class="key"><div class="k">年均真实成本</div><div class="v" data-r="annualCost"></div></div>
-      <div class="key"><div class="k">保本年均涨幅</div><div class="v" data-r="breakevenGrowth"></div></div>
+      <div class="key"><div class="k">成本覆盖所需涨幅</div><div class="v" data-r="breakevenGrowth"></div></div>
       <div class="key"><div class="k">五维评分</div><div class="v"><span data-r="score"></span> / 100</div></div>
       <div class="key"><div class="k">财务安全 <span class="q" onclick="tip('finSafety')">?</span></div><div class="v" id="finSafetyVal"></div></div>
     </div>
     <div class="verdictlabel2">是否值得购买：</div>
     <div class="verdict" id="finalVerdict"></div>
+    <div class="verdictnote" id="verdictNote"></div>
     <div id="reportSecs"></div>
-    <button class="reviewbtn" onclick="reviewReport()">让顾问帮我复核这份报告</button>
-    <button class="actbtn primary" onclick="copyReport()">复制文本报告</button>
-    <button class="actbtn" onclick="saveResult()">保存这套（可存3套对比）</button>
-    <button class="actbtn" onclick="genReportImage()">生成报告图片（下载PNG）</button>
+    <button class="opcard" onclick="saveResult()"><span class="opt">保存本次测算</span><div class="ops">加入房源对比，最多保存3套。</div></button>
+    <button class="opcard" onclick="genReportImage()"><span class="opt">生成报告长图</span><div class="ops">保存完整测算结果到相册。</div></button>
+    <button class="reviewbtn" onclick="copyReport()">复制报告摘要</button>
     <canvas id="reportCanvas" width="1200" height="1600" style="display:none"></canvas>
-    <div class="contact" onclick="copyWechat()">一对一复核微信：wkcffdc（点按复制）</div>
-    <div class="hint">深房有道 · MBA，专注深圳楼市10余年——先看风险，再谈价值。本工具为假设测算，不构成投资建议；税费、贷款以官方口径及银行审批为准，三档情景非房价预测。</div>
+    <div class="brandline">有房有道｜深圳购房决策研究　先谈风险，再谈价值</div>
+    <div class="hint">本报告根据用户填写的信息及当前测算参数生成，不构成房价预测、收益保证或交易建议。实际交易条件以核验结果为准。</div>
   </div>
   <div class="card hidden" id="savedCard"><div class="h" id="savedTitle"></div><div class="sum hidden" id="pkText"></div><div id="savedList"></div></div>
-  <div class="floatbar hidden" id="floatbar"><span>评价 <span id="floatVerdict"></span></span><span>月供 <span id="floatMonthly"></span></span><span>保本价 <span id="floatBreakeven"></span></span></div>
+  <div class="floatbar hidden" id="floatbar"><span>评价 <span id="floatVerdict"></span></span><span>月供 <span id="floatMonthly"></span></span><span>成本覆盖价 <span id="floatBreakeven"></span></span></div>
   <div class="navrow">
     <button class="navbtn ghost hidden" id="prevBtn" onclick="prevStep()">上一步</button>
     <button class="navbtn" id="nextBtn" onclick="nextStep()"></button>
@@ -199,16 +207,18 @@ input::placeholder{color:#9AA5B5}
   <div class="card">
     <div class="h">使用说明</div>
     <div class="p"><span class="b">这个工具做什么？</span></div>
-    <div class="p">帮你算清一套房值不值得买：要掏多少钱、每月还多少、持有成本多高、涨多少才保本，最后给出明确结论。</div>
-    <div class="p"><span class="b">怎么用？三步，约1分钟</span></div>
+    <div class="p">帮你算清一套房值不值得买：要掏多少钱、每月还多少、持有成本多高、涨多少才覆盖成本，最后给出明确结论。</div>
+    <div class="p"><span class="b">怎么用？三步，约3分钟</span></div>
     <div class="p">1. 点「开始购房决策评估」，填4个必填数：总价、面积、物业费、同地段月租。其他有默认值，知道多少填多少。</div>
     <div class="p">2. 回答红线和五维选择题（通勤、学区、产品、价格、流动性）。</div>
-    <div class="p">3. 看结论：首选推荐、谨慎考虑或不建议买入，附月供、年均真实成本、保本涨幅和财务安全评级。</div>
+    <div class="p">3. 看结论：值得优先考虑、谨慎，先核实风险或不建议考虑，附月供、年均真实成本、成本覆盖所需涨幅和财务安全评级。</div>
     <div class="p"><span class="b">算完能做什么？</span></div>
-    <div class="p">保存最多3套房对比PK；生成报告图片发给家人商量；点「让顾问帮我复核这份报告」，复制微信号和报告发给我，我帮你复核。</div>
+    <div class="p">保存本次测算，最多3套房对比PK；生成报告长图发给家人商量；点「复制报告摘要」复制测算结果。</div>
     <div class="p"><span class="b">放心填</span></div>
-    <div class="p">不联网、不注册、不收集个人信息，数据只存在你的浏览器里。术语不懂点「?」，算法细节看「测算说明」。</div>
-    <div class="sign">——深房有道</div>
+    <div class="p">不用登录、不留手机号，数据只存在你的浏览器里。术语不懂点「?」，算法细节看「测算说明」。</div>
+    <div class="p"><span class="b">隐私与数据说明</span></div>
+    <div class="p">你填写的数据只在你的浏览器本机处理和保存，不上传服务器。复制功能只在你点复制按钮时把内容写入剪贴板；报告长图只在你主动生成时下载到本机。清除浏览器缓存会丢失草稿和已保存的对比记录。</div>
+    <div class="sign">——有房有道</div>
   </div>
 
   <div class="btnrow"><button class="backbtn alt" onclick="showView('help')">测算说明</button><button class="backbtn" onclick="showView('home')">回首页</button></div>
@@ -221,17 +231,17 @@ input::placeholder{color:#9AA5B5}
 
   <div class="card">
     <div class="h">1. 三个结论的标准是什么？</div>
-    <div class="sub">首选推荐（四条全满足）</div>
+    <div class="sub">值得优先考虑（四条全满足）</div>
     <div class="li">五维≥75分</div>
     <div class="li">红线全通过</div>
     <div class="li">月供占收入≤40%</div>
-    <div class="li">保本年均涨幅≤2%</div>
-    <div class="sub">不建议买入（任一触发）</div>
+    <div class="li">成本覆盖所需涨幅≤2%</div>
+    <div class="sub">不建议考虑（任一触发）</div>
     <div class="li">红线任一不通过</div>
     <div class="li">五维＜55分</div>
     <div class="li">月供占收入＞55%</div>
-    <div class="li">保本年均涨幅＞3.5%</div>
-    <div class="sub">谨慎考虑</div>
+    <div class="li">成本覆盖所需涨幅＞3.5%</div>
+    <div class="sub">谨慎，先核实风险</div>
     <div class="li">不满足首选全部条件，也未触发不建议</div>
     <div class="sub">信息不全</div>
     <div class="li">必填未填完，不出结论</div>
@@ -275,7 +285,7 @@ input::placeholder{color:#9AA5B5}
   <div class="card">
     <div class="h">3. 红线筛查是什么？</div>
     <div class="li">购房资格、产权抵押、学位时间、流动性四项</div>
-    <div class="li">任一不通过，直接不建议买入</div>
+    <div class="li">任一不通过，直接不建议考虑</div>
     <div class="li">先解决红线，再谈价格</div>
   </div>
 
@@ -309,7 +319,7 @@ input::placeholder{color:#9AA5B5}
   </div>
 
   <div class="card">
-    <div class="h">6. 保本年均涨幅怎么理解？</div>
+    <div class="h">6. 成本覆盖所需涨幅怎么理解？</div>
     <div class="li">房价每年至少涨这个幅度，持有期满卖出才与租房+理财打平</div>
     <div class="li">≤2%较稳健</div>
     <div class="li">＞3.5%要靠房价大涨才不亏</div>
@@ -320,7 +330,7 @@ input::placeholder{color:#9AA5B5}
     <div class="li">假设持有期满后房价不涨、原价卖出</div>
     <div class="li">相对「租房+首付理财」，净亏或净赚多少</div>
     <div class="li">负数说明房价不涨时买房不如租房+理财</div>
-    <div class="li">涨到保本卖价才打平</div>
+    <div class="li">涨到成本覆盖价才打平</div>
   </div>
 
   <div class="card">
@@ -364,8 +374,8 @@ input::placeholder{color:#9AA5B5}
     <div class="h">12. 持有年限怎么选？</div>
     <div class="li">可选5年、10年、15年、20年，默认10年</div>
     <div class="li">打算5年左右换房，选5年；长期自住，选15-20年</div>
-    <div class="li">机会成本、利息、物业、租金、三档净盈亏、保本卖价都按所选年限重算</div>
-    <div class="li">持有越久，交易成本摊得越薄，保本年均涨幅要求越低</div>
+    <div class="li">机会成本、利息、物业、租金、三档净盈亏、成本覆盖价都按所选年限重算</div>
+    <div class="li">持有越久，交易成本摊得越薄，成本覆盖所需涨幅要求越低</div>
     <div class="li">持有年限是测算假设，不是建议你必须住满</div>
   </div>
 
@@ -387,13 +397,13 @@ input::placeholder{color:#9AA5B5}
   <div class="card">
     <div class="h">14. 保存对比与报告图片怎么用？</div>
     <div class="sub">保存对比（两套PK）</div>
-    <div class="li">结论页点「保存这套」，最多存3套，只存本机浏览器</div>
-    <div class="li">存满2套自动生成PK：月供、年均真实成本、保本涨幅、五维分的差额</div>
+    <div class="li">结论页点「保存本次测算」，最多存3套，只存本机浏览器</div>
+    <div class="li">存满2套自动生成PK：月供、年均真实成本、成本覆盖所需涨幅、五维分的差额</div>
     <div class="li">PK只说明各适合什么家庭，不简单断言哪套更好</div>
     <div class="sub">报告图片</div>
-    <div class="li">结论页点「生成报告图片」，下载PNG图片到本机</div>
+    <div class="li">结论页点「生成报告长图」，下载PNG图片到本机</div>
     <div class="li">可发给家人商量</div>
-    <div class="li">图片含结论、五维分、财务安全、月供、年均真实成本、保本卖价</div>
+    <div class="li">图片含结论、五维分、财务安全、月供、年均真实成本、成本覆盖价</div>
   </div>
 
   <div class="card">
@@ -540,16 +550,16 @@ function calc(form, personaIdx, dimScores, reds) {
   };
 }
 function verdictOf(c) {
-  if (c.redFail > 0) return { key: 'bad', label: '不建议买入' };
+  if (c.redFail > 0) return { key: 'bad', label: '不建议考虑' };
   if (c.missing.length) return { key: 'warn', label: '信息不全' };
   if (c.score < 55 || (isFinite(c.incomeRatio) && c.incomeRatio > 0.55) ||
       (isFinite(c.breakevenGrowth) && c.breakevenGrowth > 0.035))
-    return { key: 'bad', label: '不建议买入' };
+    return { key: 'bad', label: '不建议考虑' };
   if (c.score >= 75 && c.redWait === 0 &&
       (!isFinite(c.incomeRatio) || c.incomeRatio <= 0.40) &&
       (!isFinite(c.breakevenGrowth) || c.breakevenGrowth <= 0.02))
-    return { key: 'good', label: '首选推荐' };
-  return { key: 'warn', label: '谨慎考虑' };
+    return { key: 'good', label: '值得优先考虑' };
+  return { key: 'warn', label: '谨慎，先核实风险' };
 }
 
 function wan(x) { return isFinite(x) ? x.toFixed(2) + ' 万' : '—'; }
@@ -579,7 +589,7 @@ function pkText(saved) {
   }
   if (isFinite(a.growth) && isFinite(b.growth) && a.growth !== b.growth) {
     var lg = a.growth < b.growth ? a : b;
-    parts.push(lg.name + '保本年均涨幅要求低' + Math.abs(a.growth - b.growth).toFixed(2) + '个百分点');
+    parts.push(lg.name + '成本覆盖所需涨幅要求低' + Math.abs(a.growth - b.growth).toFixed(2) + '个百分点');
   }
   if (isFinite(a.score) && isFinite(b.score) && a.score !== b.score) {
     var hs = a.score > b.score ? a : b;
@@ -612,7 +622,7 @@ function buildReport(c, v, d) {
   if (redFailNames.length) triggers.push('红线未通过（' + redFailNames.join('、') + '，一票否决）');
   if (c.score < 55) triggers.push('五维评分只有 ' + Math.round(c.score) + ' 分，低于55分底线');
   if (isFinite(c.incomeRatio) && c.incomeRatio > 0.55) triggers.push('月供占家庭收入 ' + pct(c.incomeRatio, 0) + '，超过55%压力线');
-  if (isFinite(c.breakevenGrowth) && c.breakevenGrowth > 0.035) triggers.push('保本年均涨幅要 ' + pct(c.breakevenGrowth, 2) + '，超过3.5%，要靠房价大涨才不亏');
+  if (isFinite(c.breakevenGrowth) && c.breakevenGrowth > 0.035) triggers.push('成本覆盖所需涨幅要 ' + pct(c.breakevenGrowth, 2) + '，超过3.5%，要靠房价大涨才不亏');
   var flat = c.scen[1];
   var flatText = !isFinite(flat) ? '' : flat < -0.005
     ? '如果房价持平，' + c.holdYears + '年比租房+首付理财多亏约 ' + Math.abs(flat).toFixed(2) + ' 万元'
@@ -629,16 +639,16 @@ function buildReport(c, v, d) {
   var scoreText = '五维评分 ' + Math.round(c.score) + ' 分（' + grade + '）' + (lowDims.length
     ? '，' + lowDims.slice(0, 2).map(function (x) { return x.name; }).join('和') + '拉低了总分'
     : highDims.length ? '，' + highDims.slice(0, 2).map(function (x) { return x.name; }).join('和') + '是明显长板，各维度无明显短板' : '');
-  var costText = '按' + c.holdYears + '年持有算，年均真实成本 ' + (isFinite(c.annualCost) ? c.annualCost.toFixed(2) : '—') + ' 万元，房价要涨到 ' + (isFinite(c.breakeven) ? c.breakeven.toFixed(2) : '—') + ' 万元、年均涨 ' + pct(c.breakevenGrowth, 2) + ' 才保本；' + flatText + '。';
+  var costText = '按' + c.holdYears + '年持有算，年均真实成本 ' + (isFinite(c.annualCost) ? c.annualCost.toFixed(2) : '—') + ' 万元，房价要涨到 ' + (isFinite(c.breakeven) ? c.breakeven.toFixed(2) : '—') + ' 万元、年均涨 ' + pct(c.breakevenGrowth, 2) + ' 才覆盖成本；' + flatText + '。';
   var why = [];
   if (c.missing.length && !redFailNames.length) {
     why.push('信息还不全：还差' + c.missing.join('、') + '，填完自动出明确结论。先按现有数字看，' + cashText + '；' + scoreText + '。');
-    why.push('补齐必填项后，结论、保本线和财务安全评级会一次算清，再决定要不要继续谈。');
+    why.push('补齐必填项后，结论、成本覆盖线和财务安全评级会一次算清，再决定要不要继续谈。');
   } else if (v.key === 'good') {
     why.push('这套房总价 ' + trimNum(c.price) + ' 万元、' + trimNum(c.area, 0) + '㎡，' + cashText + '；' + finText + '。');
-    why.push(scoreText + '。' + costText + '保本门槛不高、现金流稳、房子本身过关，这是它能进首选的原因。');
+    why.push(scoreText + '。' + costText + '成本覆盖门槛不高、现金流稳、房子本身过关，这是它能进首选的原因。');
   } else if (v.key === 'bad') {
-    why.push('先说否决项：' + triggers.join('；') + '。触发任意一项，结论就是不建议买入，价格再便宜也要先解决这一项。');
+    why.push('先说否决项：' + triggers.join('；') + '。触发任意一项，结论就是不建议考虑，价格再便宜也要先解决这一项。');
     why.push('这套房总价 ' + trimNum(c.price) + ' 万元、' + trimNum(c.area, 0) + '㎡，' + cashText + '；' + finText + '。' + scoreText + '。' + costText);
   } else {
     why.push('这套房总价 ' + trimNum(c.price) + ' 万元、' + trimNum(c.area, 0) + '㎡，' + cashText + '；' + finText + '。');
@@ -658,8 +668,8 @@ function buildReport(c, v, d) {
   if (c.finSafety.key === 'danger') riskPool.push({ p: 1, t: '财务安全危险：月供占比 ' + pct(c.incomeRatio, 0) + '，收入降30%后升至 ' + pct(c.incomeRatioDown, 0) + '，房价跌10%后净资产 ' + trimNum(c.netAssetDrop) + ' 万元，抗风险余量不足。' });
   else if (c.finSafety.key === 'tight') riskPool.push({ p: 2, t: '财务安全偏紧：月供占比 ' + pct(c.incomeRatio, 0) + '，收入降30%后升至 ' + pct(c.incomeRatioDown, 0) + '，建议留足6个月以上月供的现金储备。' });
   else if (isFinite(c.incomeRatio) && c.incomeRatio > 0.4) riskPool.push({ p: 2, t: '月供占比 ' + pct(c.incomeRatio, 0) + ' 高于40%舒适线，日常开支和应急储备会被压缩。' });
-  if (isFinite(c.breakevenGrowth) && c.breakevenGrowth > 0.02) riskPool.push({ p: 2, t: '保本门槛不低：年均涨 ' + pct(c.breakevenGrowth, 2) + ' 才不亏，不能把上涨当必然，买入价要留安全边际。' });
-  else if (isFinite(c.breakevenGrowth) && c.breakevenGrowth > 0.015 && v.key !== 'good') riskPool.push({ p: 3, t: '保本门槛不低：年均涨 ' + pct(c.breakevenGrowth, 2) + ' 才不亏，深圳二手房价格刚企稳，不能把上涨当必然。' });
+  if (isFinite(c.breakevenGrowth) && c.breakevenGrowth > 0.02) riskPool.push({ p: 2, t: '成本覆盖门槛不低：年均涨 ' + pct(c.breakevenGrowth, 2) + ' 才不亏，不能把上涨当必然，买入价要留安全边际。' });
+  else if (isFinite(c.breakevenGrowth) && c.breakevenGrowth > 0.015 && v.key !== 'good') riskPool.push({ p: 3, t: '成本覆盖门槛不低：年均涨 ' + pct(c.breakevenGrowth, 2) + ' 才不亏，深圳二手房价格刚企稳，不能把上涨当必然。' });
   if (redWaitNames.length) riskPool.push({ p: 2, t: '还有红线待核实（' + redWaitNames.join('、') + '）：核实前不要交定金，核实结果可能直接改变结论。' });
   if (isFinite(c.deals) && c.deals < 6) riskPool.push({ p: 3, t: '同小区近一年仅成交 ' + trimNum(c.deals, 0) + ' 套，流动性偏弱，急卖大概率要让价。' });
   riskPool.sort(function (a, b) { return a.p - b.p; });
@@ -683,11 +693,11 @@ function buildReport(c, v, d) {
     if (redFailNames.length) condItems.push('红线「' + redFailNames.join('、') + '」彻底解决并书面核实后，再重新测算。');
     if (c.score < 55) condItems.push('五维硬伤（' + (lowDims.map(function (x) { return x.name; }).join('、') || '低分维度') + '）有实质改善，或换一套评分更高的房源。');
     if (isFinite(c.incomeRatio) && c.incomeRatio > 0.55) condItems.push('提高首付或拉长贷款年限，把月供占比降到40%以内。');
-    if (isFinite(c.breakevenGrowth) && c.breakevenGrowth > 0.035) condItems.push('总价谈下足够多（至少约 ' + cut + ' 万元量级）后重新测算，保本年均涨幅降到2%以内再谈。');
+    if (isFinite(c.breakevenGrowth) && c.breakevenGrowth > 0.035) condItems.push('总价谈下足够多（至少约 ' + cut + ' 万元量级）后重新测算，成本覆盖所需涨幅降到2%以内再谈。');
     if (!condItems.length) condItems.push('否决项消除后重新测算，结论升级再继续。');
   } else {
     condTitle = '什么情况下可以升级为首选';
-    if (isFinite(c.price)) condItems.push('谈下 ' + cut + ' 万元以上（总价 ' + trimNum(c.price - cut) + ' 万元以内），买入价留出安全边际，保本门槛随之降低。');
+    if (isFinite(c.price)) condItems.push('谈下 ' + cut + ' 万元以上（总价 ' + trimNum(c.price - cut) + ' 万元以内），买入价留出安全边际，成本覆盖门槛随之降低。');
     if (lowDims.length) condItems.push('核实' + lowDims.slice(0, 2).map(function (x) { return x.name; }).join('和') + '的真实情况（如学位锁定无误、通勤实测达标、成交价确有折让），评分上调后重新测算。');
     if (redWaitNames.length) condItems.push('把待核实红线（' + redWaitNames.join('、') + '）全部核实通过。');
     if (!isFinite(c.incomeRatio)) condItems.push('补填家庭月收入，确认月供占比在40%以内、财务安全评级达标。');
@@ -700,10 +710,10 @@ function buildReport(c, v, d) {
       ? '先别交定金。把否决项逐个解决或换一套房源，重新测算结论升级后再谈。这一项建议和顾问确认，我帮你判断是解决、谈价还是直接放弃。'
       : '先核实' + (lowDims.length ? lowDims.slice(0, 2).map(function (x) { return x.name; }).join('和') : '学位与成交价') + '，再谈价；谈不下来，优先看同预算下学区或价格更占优的房源对比。这一项建议和顾问确认，我帮你复核成交价和学位。';
   var summary = v.key === 'good'
-    ? '五维 ' + Math.round(c.score) + ' 分' + (isFinite(c.incomeRatio) ? '、月供占比 ' + pct(c.incomeRatio, 0) : '') + '、保本年均涨 ' + pct(c.breakevenGrowth, 2) + '，现金流稳、保本门槛不高，核实清单无误可进入谈价。'
+    ? '五维 ' + Math.round(c.score) + ' 分' + (isFinite(c.incomeRatio) ? '、月供占比 ' + pct(c.incomeRatio, 0) : '') + '、成本覆盖年均涨 ' + pct(c.breakevenGrowth, 2) + '，现金流稳、成本覆盖门槛不高，核实清单无误可进入谈价。'
     : v.key === 'bad'
       ? '触发否决项：' + triggers.join('；') + '。先解决再谈价格，不要交定金。'
-      : '五维 ' + Math.round(c.score) + ' 分（' + grade + '）' + (lowDims.length ? '，' + lowDims.slice(0, 2).map(function (x) { return x.name; }).join('和') + '拉低总分' : '') + '；年均真实成本 ' + (isFinite(c.annualCost) ? c.annualCost.toFixed(2) : '—') + ' 万，保本年均涨 ' + pct(c.breakevenGrowth, 2) + '，能买但安全边际不足。';
+      : '五维 ' + Math.round(c.score) + ' 分（' + grade + '）' + (lowDims.length ? '，' + lowDims.slice(0, 2).map(function (x) { return x.name; }).join('和') + '拉低总分' : '') + '；年均真实成本 ' + (isFinite(c.annualCost) ? c.annualCost.toFixed(2) : '—') + ' 万，成本覆盖年均涨 ' + pct(c.breakevenGrowth, 2) + '，能买但安全边际不足。';
   return { why: why, risks: risks, condTitle: condTitle, condItems: condItems, next: next, summary: summary };
 }
 
@@ -723,7 +733,7 @@ var OPT2 = [['agentPct','中介费（%）'],['investPct','首付理财年化（%
 var EMPTY = { name:'', layout:'', area:'', price:'', deals:'', propFee:'', rent:'', income:'', downPct:'30', years:'30', rate:'3.05', agentPct:'2.5', investPct:'3', sellPct:'2.5', fundLoan:'0', fundRate:'2.6' };
 var state = { form:Object.assign({},EMPTY), personaIdx:0, dimScores:[14,10,14,10,14], dimChoice:[1,2,1,2,1],
   reds:['pass','pass','pass','pass'], suiteIdx:0, vatIdx:0, taxIdx:0, holdYears:10, step:1, isExample:false,
-  note:'灰色数字是示例，点框直接填你自己的；填完必填4项自动出结论。不联网、不收集个人信息。', saved:[] };
+  note:'灰色数字是示例，点框直接填你自己的；填完必填4项自动出结论。不用登录、不留手机号、数据只存在你手机里。', saved:[] };
 var _c=null,_v=null,_r={},_report=null;
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function lsGet(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
@@ -741,7 +751,7 @@ function buildFields(){
   h += '<div class="field"><label>个税（满五唯一？）</label><select class="blue" id="taxSel"><option value="0">满五唯一（免征）</option><option value="1">不满五唯一（1%）</option></select></div>';
   h += OPT2.map(function(f){return fieldHtml(f,false);}).join('');
   h += '<div class="field"><label>持有年限</label><div class="redbtns" id="holdBtns"></div></div>';
-  h += '<div class="hint">默认持有10年测算；打算5年左右换房选5年，长期自住选15-20年。持有越久，保本年均涨幅要求越低。</div>';
+  h += '<div class="hint">默认持有10年测算；打算5年左右换房选5年，长期自住选15-20年。持有越久，成本覆盖所需涨幅要求越低。</div>';
   document.getElementById('optFields').innerHTML = h;
   document.querySelectorAll('input[data-key]').forEach(function(el){el.addEventListener('input',function(){state.form[el.dataset.key]=el.value;state.isExample=false;refresh();saveDraft();});});
   [['suiteSel','suiteIdx'],['vatSel','vatIdx'],['taxSel','taxIdx']].forEach(function(p){
@@ -756,7 +766,7 @@ function refresh(){
   var c=calc(form,state.personaIdx,state.dimScores,state.reds), v=verdictOf(c);
   var rep=buildReport(c,v,state);
   _c=c;_v=v;_report=rep;
-  _r={ verdict:v.label, verdictKey:v.key, complete:c.missing.length===0, report:rep,
+  _r={ verdict:v.label, verdictKey:v.key, verdictNote:v.label==='值得优先考虑'?'当前条件下相对匹配':v.label==='谨慎，先核实风险'?'存在风险，建议进一步核验':v.label==='不建议考虑'?'当前条件下明显不匹配':'', complete:c.missing.length===0, report:rep,
     monthly:yuan(c.monthly), annualCost:isFinite(c.annualCost)?c.annualCost.toFixed(2)+' 万/年':'—',
     annualMonth:isFinite(c.annualCost)?'≈ 每月 '+yuan(c.annualCost*10000/12):'',
     breakeven:wan(c.breakeven), breakevenGrowth:pct(c.breakevenGrowth,2), score:Math.round(c.score),
@@ -802,7 +812,7 @@ function render(){
   document.getElementById('exBadge').classList.toggle('hidden',!state.isExample);
   var eh=document.getElementById('exHint'); eh.classList.toggle('hidden',!state.isExample);
   eh.textContent='示例数据（'+state.form.name+' · 总价'+state.form.price+'万），填写后生成你的结果。';
-  var fv=document.getElementById('finalVerdict'); fv.textContent=_r.verdict; fv.className='verdict '+_r.verdictKey;
+  var fv=document.getElementById('finalVerdict'); fv.textContent=_r.verdict; fv.className='verdict '+_r.verdictKey; document.getElementById('verdictNote').textContent=_r.verdictNote||'';
   var fs=document.getElementById('finSafetyVal'); fs.textContent=_r.finSafety; fs.className='v fin-'+_r.finSafetyKey;
   var rep=_report;
   document.getElementById('reportSecs').innerHTML =
@@ -849,7 +859,7 @@ function renderSaved(){
   var pk=pkText(saved), pkEl=document.getElementById('pkText');
   pkEl.textContent=pk; pkEl.classList.toggle('hidden',!pk);
   document.getElementById('savedList').innerHTML=saved.map(function(item){
-    return '<div class="savedrow"><div><div class="savedname">'+esc(item.name)+'</div><div class="hint">'+esc(item.verdict)+' · 五维'+item.score+'分 · 月供'+esc(item.monthly)+' · 年均真实成本'+esc(item.annualCost)+' · 保本年均涨'+esc(item.breakevenGrowth)+'</div></div><button class="delbtn" onclick="delSaved('+item.id+')">删除</button></div>';
+    return '<div class="savedrow"><div><div class="savedname">'+esc(item.name)+'</div><div class="hint">'+esc(item.verdict)+' · 五维'+item.score+'分 · 月供'+esc(item.monthly)+' · 年均真实成本'+esc(item.annualCost)+' · 成本覆盖年均涨'+esc(item.breakevenGrowth)+'</div></div><button class="delbtn" onclick="delSaved('+item.id+')">删除</button></div>';
   }).join('');
 }
 function renderLast(){
@@ -902,7 +912,7 @@ function tip(k){
     opp:['机会成本','首付及税费不买房、放理财（默认年化3%）'+hy+'年能赚的收益，买房放弃了这笔钱。'],
     flat:['持平净盈亏','假设'+hy+'年后房价不涨、原价卖出，相对租房+首付理财净亏或净赚多少。'],
     finSafety:['财务安全评级','由三项合成：月供占收入、收入降30%后占比、房价跌10%后净资产相对首付。安全：占比≤40%、降收后≤55%、跌后净资产≥首付一半；危险：占比>55%或降收后>70%或跌后净资产为负；其余为偏紧。'],
-    incomeRatio:['月供占家庭收入','月供÷家庭月收入。≤40%较舒适；>55%压力过大，是结论判为不建议买入的触发条件之一。'],
+    incomeRatio:['月供占家庭收入','月供÷家庭月收入。≤40%较舒适；>55%压力过大，是结论判为不建议考虑的触发条件之一。'],
     incomeDown:['收入降30%后占比','假设家庭月收入下降30%，月供不变，月供占收入的比例。测收入变差时还扛不扛得住。'],
     rateUp:['利率+50BP后月供','假设房贷利率上升0.5个百分点（50BP）后的月供。测利率上行时每月多还多少。'],
     netAsset:['房价跌10%后净资产','假设房价立刻跌10%：总价×90%−贷款额。就是跌后房子市值减去还欠银行的钱；为负数说明卖掉也不够还贷款。测的不是会不会跌，而是跌了扛不扛得住。']
@@ -922,7 +932,7 @@ function copyText(text,okMsg){
 function reportText(){
   var c=_c,L=[];
   L.push((state.form.name||'（未填小区）')+(state.form.layout?' · '+state.form.layout:'')+(c.valid?' · '+c.price.toFixed(2)+'万':''));
-  L.push('结论：'+_v.label+'（'+PERSONAS[state.personaIdx].label+'画像，五维 '+Math.round(c.score)+' 分，财务安全 '+c.finSafety.label+'）');
+  L.push('结论：'+_v.label+(_r.verdictNote?'（'+_r.verdictNote+'）':'')+'（'+PERSONAS[state.personaIdx].label+'画像，五维 '+Math.round(c.score)+' 分，财务安全 '+c.finSafety.label+'）');
   var rep=_report||buildReport(c,_v,state);
   L.push('【为什么是这个结论】');rep.why.forEach(function(t){L.push(t);});
   L.push('【主要风险】');rep.risks.forEach(function(t,i){L.push((i+1)+'. '+t);});
@@ -933,14 +943,12 @@ function reportText(){
     L.push('组合贷拆分：公积金 '+wan(c.fundLoan)+'（利率 '+_r.fundRateText+'，月供 '+yuan(c.fundMonthly)+'）+ 商贷 '+wan(c.commLoan)+'（月供 '+yuan(c.commMonthly)+'）；公积金额度以公积金中心核定为准。');
   L.push('年均真实成本 '+(isFinite(c.annualCost)?c.annualCost.toFixed(2)+' 万/年':'—')+'（相对租房每年实际多花的钱）');
   L.push('退出账三档净盈亏（相对租房+首付理财）：跌10% '+_r.scen[0]+' / 持平 '+_r.scen[1]+' / 涨20% '+_r.scen[2]);
-  L.push('保本线：'+c.holdYears+'年后卖到 '+wan(c.breakeven)+'，年均涨 '+pct(c.breakevenGrowth,2));
+  L.push('成本覆盖线：'+c.holdYears+'年后卖到 '+wan(c.breakeven)+'，年均涨 '+pct(c.breakevenGrowth,2));
   if(!(parseFloat(state.form.income)>0))L.push('（未填家庭月收入：月供占比与财务安全待评估，补填后更准确。）');
-  L.push('——深房有道 · 三笔账测算（假设测算，非房价预测；税费贷款以官方及银行审批为准）');
+  L.push('——有房有道 · 三笔账测算（假设测算，非房价预测；税费贷款以官方及银行审批为准）');
   return L.join('\n');
 }
 function copyReport(){copyText(reportText(),'报告已复制');}
-function reviewReport(){copyText('顾问微信：wkcffdc\n'+reportText(),'已复制微信号+报告');showModal('已复制微信号+报告','加微信 wkcffdc 后，把刚复制的内容粘贴发送，顾问帮你复核这份报告。');}
-function copyWechat(){copyText('wkcffdc','微信号已复制');}
 function saveResult(){
   if(state.saved.length>=3){toast('最多存3套，先删一套');return;}
   var c=_c||{};
@@ -960,13 +968,13 @@ function genReportImage(){
   ctx.fillStyle='#1F3864';ctx.fillRect(0,0,W,H);
   ctx.fillStyle='#ffffff';ctx.fillRect(24,24,W-48,H-48);
   ctx.fillStyle='#1F3864';ctx.font='bold 34px sans-serif';
-  ctx.fillText('深房有道 · 购房决策报告',48,84);
+  ctx.fillText('有房有道 · 购房决策报告',48,84);
   ctx.font='24px sans-serif';ctx.fillStyle='#44546a';
   ctx.fillText((state.form.name||'未命名房源')+' · 总价 '+(state.form.price||'—')+' 万 · 持有 '+state.holdYears+' 年',48,126);
   ctx.fillStyle=_r.verdictKey==='good'?'#2e9e5b':_r.verdictKey==='bad'?'#d64545':'#e8a13a';
   ctx.font='bold 56px sans-serif';ctx.fillText(_r.verdict,48,200);
   ctx.fillStyle='#1F3864';
-  var lines=['五维评分：'+_r.score+' / 100','财务安全：'+_r.finSafety,'每月月供：'+_r.monthly,'年均真实成本：'+_r.annualCost,'保本卖价：'+_r.breakeven+'（年均涨 '+_r.breakevenGrowth+'）'];
+  var lines=['五维评分：'+_r.score+' / 100','财务安全：'+_r.finSafety,'每月月供：'+_r.monthly,'年均真实成本：'+_r.annualCost,'成本覆盖价：'+_r.breakeven+'（年均涨 '+_r.breakevenGrowth+'）'];
   if(_r.hasFund)lines.push('组合贷：公积金 '+_r.fundLoan+'（月供 '+_r.fundMonthly+'）+ 商贷 '+_r.commLoan+'（月供 '+_r.commMonthly+'）');
   ctx.font='25px sans-serif';
   lines.forEach(function(t,i){ctx.fillText(t,48,256+i*46);});
@@ -981,11 +989,10 @@ function genReportImage(){
   if(cur&&sumLines.length<3)sumLines.push(cur);
   sumLines.forEach(function(t,i){ctx.fillText(t,48,sumY+38+i*34);});
   ctx.fillStyle='#1F3864';ctx.font='bold 28px sans-serif';
-  ctx.fillText('深房有道 · 先看风险，再谈价值',48,688);
+  ctx.fillText('有房有道｜深圳购房决策研究　先谈风险，再谈价值',48,688);
   ctx.fillStyle='#7a8794';ctx.font='20px sans-serif';
   ctx.fillText('假设测算，非房价预测；税费贷款以官方及银行审批为准。',48,724);
-  ctx.fillText('一对一复核微信：wkcffdc',48,756);
-  var a=document.createElement('a');a.download='深房有道购房决策报告.png';a.href=canvas.toDataURL('image/png');a.click();
+  var a=document.createElement('a');a.download='有房有道购房决策报告.png';a.href=canvas.toDataURL('image/png');a.click();
   toast('报告图片已下载');
 }
 (function init(){
