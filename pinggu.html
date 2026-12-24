@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>有房有道购房测算</title>
+<title>买房三笔账测算</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#F4F6FA;color:#1c2733;font-size:14px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
 .page{max-width:560px;margin:0 auto;padding:12px 12px 90px}.hidden{display:none!important}
@@ -114,7 +114,7 @@ input::placeholder{color:#9AA5B5}
     <div class="reportvalue">你将获得一份购房决策报告</div>
     <div class="hint">包含测算结果、风险提示、关键指标和决策建议。</div>
   </div>
-  <div class="footer"><div class="trustline">有房有道｜购房决策研究　先谈风险，再谈价值</div><div class="hint">内置深圳税费与公积金组合贷口径（2026年12月）</div><div class="hint">测算结果基于用户输入和模型假设，不构成房价预测或投资收益保证。</div><button class="footlink" onclick="showView('guide')">使用说明</button><div class="footslogan">怕买贵、怕买错？先算三笔账：买入账、持有账、退出账</div></div>
+  <div class="footer"><div class="trustline">有房有道｜购房决策研究　——先谈风险，再谈价值</div><div class="hint">内置深圳税费与公积金组合贷口径（2026年12月）</div><div class="hint">测算结果基于用户输入和模型假设，不构成房价预测或投资收益保证。</div><button class="footlink" onclick="showView('guide')">使用说明</button><div class="footslogan">怕买贵、怕买错？先算三笔账：买入账、持有账、退出账</div></div>
 </div>
 
 
@@ -190,7 +190,7 @@ input::placeholder{color:#9AA5B5}
     <button class="opcard" onclick="genReportImage()"><span class="opt">生成报告长图</span><div class="ops">保存完整测算结果到相册。</div></button>
     <button class="reviewbtn" onclick="copyReport()">复制报告摘要</button><button class="sharebtn2" onclick="shareTool()">分享给家人朋友测算</button>
     <canvas id="reportCanvas" width="1200" height="1600" style="display:none"></canvas>
-    <div class="brandline">有房有道｜购房决策研究　先谈风险，再谈价值</div>
+    <div class="brandline">有房有道｜购房决策研究　——先谈风险，再谈价值</div>
     <div class="hint">本报告根据用户填写的信息及当前测算参数生成，不构成房价预测、收益保证或交易建议。实际交易条件以核验结果为准。</div>
   </div>
   <div class="card hidden" id="savedCard"><div class="h" id="savedTitle"></div><div class="sum hidden" id="pkText"></div><div id="savedList"></div></div>
@@ -847,7 +847,8 @@ function renderReds(){
 }
 function renderDims(){
   document.getElementById('dims').innerHTML=DIMS.map(function(item,i){
-    return '<div class="dim"><div class="row"><span>'+item.name+'</span><span>'+state.dimScores[i]+' / 20</span></div><div class="hint">'+item.hint+'</div><div class="dimbar"><div class="dimseg seg0"></div><div class="dimseg seg1"></div><div class="dimseg seg2"></div><div class="dimseg seg3"></div></div><input type="range" class="dimslider" min="0" max="20" step="1" value="'+state.dimScores[i]+'" oninput="onDimSlider('+i+',this.value)"><div class="dimlabels"><span>'+DIM_OPTIONS[i][3].label+'</span><span>'+DIM_OPTIONS[i][0].label+'</span></div></div>';
+    var opts=DIM_OPTIONS[i].map(function(opt,oi){return '<button class="dimopt '+(state.dimChoice[i]===oi?'on':'')+'" onclick="onDimOpt('+i+','+oi+')">'+opt.label+'</button>';}).join('');
+    return '<div class="dim"><div class="row"><span>'+item.name+'</span><span>'+state.dimScores[i]+' / 20</span></div><div class="hint">'+item.hint+'</div><div class="dimopts">'+opts+'</div></div>';
   }).join('');
 }
 function renderPersonas(){
@@ -992,7 +993,7 @@ function genReportImage(){
   if(cur&&sumLines.length<3)sumLines.push(cur);
   sumLines.forEach(function(t,i){ctx.fillText(t,48,sumY+38+i*34);});
   ctx.fillStyle='#1F3864';ctx.font='bold 28px sans-serif';
-  ctx.font='bold 25px sans-serif';ctx.fillText('有房有道 购房决策研究｜先谈风险，再谈价值',48,688);
+  ctx.font='bold 25px sans-serif';ctx.fillText('有房有道 购房决策研究｜——先谈风险，再谈价值',48,688);
   ctx.fillStyle='#7a8794';ctx.font='20px sans-serif';
   ctx.fillText('假设测算，非房价预测；税费贷款以官方及银行审批为准。',48,724);
   var a=document.createElement('a');a.download='有房有道购房决策报告.png';a.href=canvas.toDataURL('image/png');a.click();
