@@ -21,14 +21,14 @@
 .opcard:active{background:#E8EDF5;border-color:#1F3864}
 .opcard .opt{font-size:16px;font-weight:800;color:#1F3864}
 .opcard .ops{font-size:12.5px;color:#7a8794;margin-top:3px}
-.brandline{font-weight:700;color:#1F3864;margin:14px 0 4px}
+.brandline{font-weight:800;color:#1F3864;margin:14px 0 4px}
 .linkrow{display:flex;justify-content:center;align-items:center;padding:5px 0 2px}
 .exlink{background:none;border:0;color:#3a7bd5;font-size:14px;padding:9px 12px;cursor:pointer}.linkdot{color:#3a7bd5}
 .h{font-size:17px;font-weight:700;color:#1F3864;margin-bottom:8px}.sub{font-weight:700;margin:12px 0 4px;color:#1F3864}
 .fourgrid{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.four{width:calc(50% - 4px);background:#F4F6FA;border-radius:7px;padding:10px}
 .fourt{font-size:15px;font-weight:800;color:#1F3864}.fourd{font-size:12.5px;color:#44546a;line-height:1.5;margin-top:4px}
 .reportvalue{font-size:16px;font-weight:800;color:#1F3864;margin-top:4px}
-.trustline{font-size:14.5px;font-weight:700;color:#1F3864;margin:10px 0 2px}
+.trustline{font-size:15px;font-weight:800;color:#1F3864;margin:10px 0 2px}
 .trustbar{background:#e8f1fc;color:#1F3864;border-radius:7px;padding:9px 11px;font-size:13px;line-height:1.6;text-align:center;margin:8px 0}
 .footer{text-align:center;margin:4px 0 12px}.footlink{background:none;border:0;color:#3a7bd5;font-size:13.5px;padding:9px 12px;cursor:pointer}
 .footslogan{font-size:12px;color:#7a8794;margin-top:6px}
@@ -87,7 +87,7 @@ input::placeholder{color:#9AA5B5}
 .modalbtn{margin-top:14px;width:100%;background:#1F3864;color:#fff;border:0;border-radius:999px;padding:10px 0;font-weight:700;cursor:pointer}
 .toast{display:none;position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);background:rgba(0,0,0,.75);color:#fff;padding:10px 18px;border-radius:8px;z-index:60}
 .toast.show{display:block}
-.layoutrow{display:flex;align-items:center;gap:6px}.layoutpick{min-width:52px}.dimbar{display:flex;height:10px;border-radius:999px;overflow:hidden;margin-top:8px}.dimseg{flex:1}.seg0{background:#c9d6e8}.seg1{background:#8fa9c9}.seg2{background:#4a6fa5}.seg3{background:#1F3864}.dimslider{width:100%}.dimlabels{display:flex;justify-content:space-between;font-size:12px;color:#7a8794;gap:16px;margin-bottom:12px}.annualnote{text-align:center;font-size:14px;color:#44546a;margin-top:14px;font-weight:700}.sharebtn2{width:100%;background:#fff;color:#1F3864;font-size:16px;font-weight:700;padding:13px 0;border:1px solid #1F3864;border-radius:999px;margin:0 0 12px;cursor:pointer}</style>
+.layoutrow{display:flex;align-items:center;gap:6px}.layoutpick{min-width:52px}.dimbar{display:flex;height:10px;border-radius:999px;overflow:hidden;margin-top:8px}.dimseg{flex:1}.seg0{background:#c9d6e8}.seg1{background:#8fa9c9}.seg2{background:#4a6fa5}.seg3{background:#1F3864}.dimslider{width:100%}.dimlabels{display:flex;justify-content:space-between;font-size:12px;color:#7a8794;gap:16px;margin-bottom:12px}.dimstep{display:flex;align-items:center;gap:10px;margin:0 0 10px}.dimsteplab{color:#7a8794;font-size:12px}.stepbtn{width:32px;height:32px;border-radius:50%;border:1px solid #1F3864;background:#fff;color:#1F3864;font-size:18px;font-weight:700;cursor:pointer}.dimstepval{font-weight:800;color:#1F3864;min-width:52px;text-align:center}.scorehint{color:#b26a00!important;font-weight:700}.exlink.strong{font-size:15.5px;font-weight:800;color:#1F3864;border:1.5px solid #1F3864;border-radius:999px;background:#E8EDF5;padding:8px 18px}.fouricon{vertical-align:-4px;margin-right:6px}.toc{display:flex;gap:8px}.tocitem{flex:1;text-align:center;color:#1F3864;font-weight:700;border:1px solid #1F3864;background:#fff;border-radius:999px;padding:8px 0;font-size:13px;cursor:pointer}.annualnote{text-align:center;font-size:14px;color:#44546a;margin-top:14px;font-weight:700}.sharebtn2{width:100%;background:#fff;color:#1F3864;font-size:16px;font-weight:700;padding:13px 0;border:1px solid #1F3864;border-radius:999px;margin:0 0 12px;cursor:pointer}</style>
 </head>
 <body>
 
@@ -95,21 +95,22 @@ input::placeholder{color:#9AA5B5}
   <div class="hero">
     <div class="brandrow"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#A9D0C5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-6px;margin-right:6px"><path d="M6 20 L24 6 L42 20"/><path d="M13 26 H35 M13 34 H35 M13 42 H27"/></svg><span class="brandname">有房有道</span><span class="brandtag">深圳版</span></div>
     <div class="maintitle">买房之前，先算清楚。</div>
-    <div class="mainsub">不只算每月还多少，还要算买入、持有和卖出这三笔账。</div>
+    <div class="mainsub">不只算月供，还要算买入、持有、卖出三笔账。</div>
   </div>
   <div class="card actioncard">
     <div class="lastcard hidden" id="lastCard" onclick="continueLast()"></div>
+    <div class="lastcard hidden" id="savedHomeCard" onclick="goSavedHome()"></div>
     <button class="mainbtn" onclick="startCalc()">开始购房决策评估 →<span class="mainbtnsub">（约3分钟｜填写房源与贷款信息，生成专属报告）</span></button>
-    <div class="linkrow"><button class="exlink" onclick="loadExample()">先看示例报告</button><span class="linkdot">·</span><button class="exlink" onclick="showView('help')">测算说明</button></div>
+    <div class="linkrow"><button class="exlink strong" onclick="loadExample()">先看示例报告</button><span class="linkdot">·</span><button class="exlink" onclick="showView('help')">测算说明</button></div>
     <div class="privacyline">不用登录 · 不留手机号 · 数据只存在你手机里</div>
   </div>
   <div class="card">
     <div class="h">我们帮你算清楚四件事</div>
     <div class="fourgrid">
-      <div class="four"><div class="fourt">🧾 买房成本</div><div class="fourd">首付、月供、税费及持有支出</div></div>
-      <div class="four"><div class="fourt">🛡 财务安全</div><div class="fourd">家庭负担、现金流与风险</div></div>
-      <div class="four"><div class="fourt">📈 资产表现</div><div class="fourd">持有成本、成本覆盖价及涨幅要求</div></div>
-      <div class="four"><div class="fourt">⚖ 买房评价</div><div class="fourd">房屋价值与综合决策评分</div></div>
+      <div class="four"><div class="fourt"><svg class="fouricon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg>买房成本</div><div class="fourd">首付、月供、税费及持有支出</div></div>
+      <div class="four"><div class="fourt"><svg class="fouricon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>财务安全</div><div class="fourd">家庭负担、现金流与风险</div></div>
+      <div class="four"><div class="fourt"><svg class="fouricon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M7 16l4-5 3 3 5-7"/></svg>资产表现</div><div class="fourd">持有成本、成本覆盖价及涨幅要求</div></div>
+      <div class="four"><div class="fourt"><svg class="fouricon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12"/><path d="M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.5 3.5 0 0 0 5 0zM19 6l-2.5 6a3.5 3.5 0 0 0 5 0z"/></svg>买房评价</div><div class="fourd">房屋价值与综合决策评分</div></div>
     </div>
     <div class="reportvalue">你将获得一份购房决策报告</div>
     <div class="hint">包含测算结果、风险提示、关键指标和决策建议。</div>
@@ -133,7 +134,7 @@ input::placeholder{color:#9AA5B5}
     <div class="btnrow"><button class="clearbtn" onclick="clearAll()">清空重填</button></div>
   </div>
   <div class="card stepcard hidden" id="step2a"><div class="h">红线筛查（一票否决）</div><div id="redlines"></div><div class="sum" id="redSum"></div></div>
-  <div class="card stepcard hidden" id="step2b"><div class="h">五维评分</div><div class="seg" id="personas"></div><div class="hint" id="weightsText"></div><div id="dims"></div><div class="big" id="scoreBig"></div><div class="hint center" id="scoreGrade"></div></div>
+  <div class="card stepcard hidden" id="step2b"><div class="h">五维评分</div><div class="seg" id="personas"></div><div class="hint" id="weightsText"></div><div id="dims"></div><div class="big" id="scoreBig"></div><div class="hint center" id="scoreGrade"></div><div class="hint center scorehint hidden" id="scoreHint"></div></div>
   <div class="card stepcard hidden" id="step3a">
     <div class="h">三笔账</div>
     <div class="sub">买入账（含机会成本）</div>
@@ -155,13 +156,16 @@ input::placeholder{color:#9AA5B5}
     <div class="row"><span>同等房租<span class="hy"></span>年</span><span>− <span data-r="rent10"></span></span></div>
     <div class="annualnote">关键指标 · 年均真实成本（相对租房，每年实际多花的钱，越低越划算）</div><div class="big" data-r="annualCost"></div>
     <div class="hint center">年均真实成本 <span data-r="annualMonth"></span>（相对租房，每年实际多花的钱）</div>
+    <div class="hint">口径：（利息+物业+首付及税费机会成本−同等租金）÷持有年限，不含本金与房价涨跌；契税、中介费仅计入机会成本基数。假设测算，非房价预测。</div>
     <div class="sub">退出账（三档情景+成本覆盖线）</div>
     <div class="row"><span><span class="hy"></span>年已还本金</span><span data-r="principalPaid"></span></div>
     <div class="row"><span><span class="hy"></span>年后剩余贷款</span><span data-r="balance10"></span></div>
     <div class="row"><span>跌10% 净盈亏</span><span data-r="scen0"></span></div>
     <div class="row"><span>持平 净盈亏<span class="q" onclick="tip('flat')">?</span></span><span data-r="scen1"></span></div>
     <div class="row"><span>涨20% 净盈亏</span><span data-r="scen2"></span></div>
+    <div class="hint">三档净盈亏为相对「租房+首付理财」的假设情景测算，非房价预测。</div>
     <div class="sum">成本覆盖线：<span class="hy"></span>年后卖到 <span data-r="breakeven"></span> 不亏，年均涨 <span data-r="breakevenGrowth"></span>。不预测涨跌，只算底线。</div>
+    <div class="hint">成本覆盖价与所需涨幅按持有年限、利率、租金、理财收益与卖出费用假设测算，非房价预测。</div>
   </div>
   <div class="card stepcard hidden" id="step3b">
     <div class="h">压力测试</div>
@@ -182,6 +186,8 @@ input::placeholder{color:#9AA5B5}
       <div class="key"><div class="k">五维评分</div><div class="v"><span data-r="score"></span> / 100</div></div>
       <div class="key"><div class="k">财务安全 <span class="q" onclick="tip('finSafety')">?</span></div><div class="v" id="finSafetyVal"></div></div>
     </div>
+    <div class="hint">口径：（利息+物业+首付及税费机会成本−同等租金）÷持有年限，不含本金与房价涨跌；契税、中介费仅计入机会成本基数。假设测算，非房价预测。</div>
+    <div class="hint">成本覆盖价与所需涨幅按持有年限、利率、租金、理财收益与卖出费用假设测算，非房价预测。</div>
     <div class="verdictlabel2">是否值得购买：</div>
     <div class="verdict" id="finalVerdict"></div>
     <div class="verdictnote" id="verdictNote"></div>
@@ -189,7 +195,7 @@ input::placeholder{color:#9AA5B5}
     <button class="opcard" onclick="saveResult()"><span class="opt">保存本次测算</span><div class="ops">加入房源对比，最多保存3套。</div></button>
     <button class="opcard" onclick="genReportImage()"><span class="opt">生成报告长图</span><div class="ops">保存完整测算结果到相册。</div></button>
     <button class="reviewbtn" onclick="copyReport()">复制报告摘要</button><button class="sharebtn2" onclick="shareTool()">分享给家人朋友测算</button>
-    <canvas id="reportCanvas" width="1200" height="1600" style="display:none"></canvas>
+    <canvas id="reportCanvas" width="1200" height="1960" style="display:none"></canvas>
     <div class="brandline">有房有道｜购房决策研究　——先谈风险，再谈价值</div>
     <div class="hint">本报告根据用户填写的信息及当前测算参数生成，不构成房价预测、收益保证或交易建议。实际交易条件以核验结果为准。</div>
   </div>
@@ -217,7 +223,7 @@ input::placeholder{color:#9AA5B5}
     <div class="p"><span class="b">放心填</span></div>
     <div class="p">不用登录、不留手机号，数据只存在你的浏览器里。术语不懂点「?」，算法细节看「测算说明」。</div>
     <div class="p"><span class="b">隐私与数据说明</span></div>
-    <div class="p">你填写的数据只在你的浏览器本机处理和保存，不上传服务器。复制功能只在你点复制按钮时把内容写入剪贴板；报告长图只在你主动生成时下载到本机。清除浏览器缓存会丢失草稿和已保存的对比记录。</div>
+    <div class="p">你填写的数据只在你的浏览器本机处理和保存，不上传服务器；本网页不做使用统计，不上报打开/点击事件，更不含房价、收入、评分、结论。剪贴板仅点击复制时写入，报告长图仅主动生成时下载到本机（小程序版仅上报匿名打开/点击事件，同样不含房价、收入、评分、结论）。清除浏览器缓存会丢失草稿和已保存的对比记录。</div>
     <div class="sign">——有房有道</div>
   </div>
 
@@ -227,7 +233,9 @@ input::placeholder{color:#9AA5B5}
 <div class="page hidden" id="view-help"><div class="page">
   <div class="btnrow"><button class="backbtn alt" onclick="showView('guide')">使用说明</button><button class="backbtn" onclick="showView('home')">回首页</button></div>
 
-  <div class="grouph">结论与评分</div>
+  <div class="card toc"><button class="tocitem" onclick="scrollToId('sec1')">结论与评分</button><button class="tocitem" onclick="scrollToId('sec2')">三笔账怎么算</button><button class="tocitem" onclick="scrollToId('sec3')">风险与使用</button></div>
+
+  <div class="grouph" id="sec1">结论与评分</div>
 
   <div class="card">
     <div class="h">1. 三个结论的标准是什么？</div>
@@ -308,12 +316,12 @@ input::placeholder{color:#9AA5B5}
     <div class="li">建议留足6个月月供现金储备再下手</div>
   </div>
 
-  <div class="grouph">三笔账怎么算</div>
+  <div class="grouph" id="sec2">三笔账怎么算</div>
 
   <div class="card">
     <div class="h">5. 年均真实成本为什么比月供少？</div>
     <div class="li">它算的是相对租房每年多消耗多少，不是每月掏多少钱</div>
-    <div class="li">公式：（持有期利息+持有期物业+首付机会成本−持有期租金）÷持有年限</div>
+    <div class="li">公式：（持有期利息+持有期物业+首付及税费机会成本−持有期租金）÷持有年限，不含本金与房价涨跌；契税、中介费仅计入机会成本基数。假设测算，非房价预测</div>
     <div class="li">还的本金变成房产净值，不算消耗</div>
     <div class="li">月供看现金流，年均真实成本看净消耗，两个一起看</div>
   </div>
@@ -353,7 +361,7 @@ input::placeholder{color:#9AA5B5}
     <div class="h">10. 公积金组合贷怎么算？</div>
     <div class="sub">深圳现行口径（深建字〔2026〕86号，2026-04-30起）</div>
     <div class="li">基础额度：个人70万、家庭130万</div>
-    <div class="li">首套上浮60%，家庭首套最高可贷208万</div>
+    <div class="li">首套上浮60%，仅享首套上浮时家庭最高208万，多子女/初婚初育等另有上浮可累加，以公积金中心核定为准</div>
     <div class="li">首套公积金利率2.6%（工具默认值，可调）</div>
     <div class="sub">工具怎么测算</div>
     <div class="li">选填区填「公积金可贷额度」，工具拆公积金+商贷两部分</div>
@@ -379,7 +387,7 @@ input::placeholder{color:#9AA5B5}
     <div class="li">持有年限是测算假设，不是建议你必须住满</div>
   </div>
 
-  <div class="grouph">风险与使用</div>
+  <div class="grouph" id="sec3">风险与使用</div>
 
   <div class="card">
     <div class="h">13. 压力测试四项怎么看？</div>
@@ -745,7 +753,7 @@ var REQ = [['price','总价（万元）','示例 380'],['area','面积（㎡）'
 var OPT = [['income','家庭月收入（元）','选填，示例 30000'],['name','小区名称','示例 万科城'],['layout','户型','示例 三房两卫'],['deals','同小区近一年成交（套）',''],['downPct','首付比例（%）',''],['years','贷款年限',''],['rate','房贷利率（%）',''],['fundLoan','公积金可贷额度（万）','无公积金填0'],['fundRate','公积金利率（%）','']];
 var OPT2 = [['agentPct','中介费（%）'],['investPct','首付理财年化（%）'],['sellPct','卖出费用（%）']];
 var EMPTY = { name:'', layout:'', area:'', price:'', deals:'', propFee:'', rent:'', income:'', downPct:'30', years:'30', rate:'3.05', agentPct:'2.5', investPct:'3', sellPct:'2.5', fundLoan:'0', fundRate:'2.6' };
-var state = { form:Object.assign({},EMPTY), personaIdx:0, dimScores:[14,10,14,10,14], dimChoice:[1,2,1,2,1],
+var state = { form:Object.assign({},EMPTY), personaIdx:0, dimScores:[0,0,0,0,0], dimChoice:[-1,-1,-1,-1,-1],
   reds:['wait','wait','wait','wait'], suiteIdx:0, vatIdx:0, taxIdx:0, holdYears:10, step:1, isExample:false,
   note:'灰色数字是示例，点框直接填你自己的；填完必填4项自动出结论。不用登录、不留手机号、数据只存在你手机里。', saved:[] };
 var _c=null,_v=null,_r={},_report=null;
@@ -759,7 +767,7 @@ function buildFields(){
   document.getElementById('reqFields').innerHTML = REQ.map(function(f){return fieldHtml(f,true);}).join('');
   var h = OPT.map(function(f){return fieldHtml(f,false);}).join('');
   h += '<div class="hint">收入选填：不填结论照常出，财务安全评级显示待评估；填了能算月供占比与现金流压力。</div>';
-  h += '<div class="hint">有公积金的填可贷额度，工具自动拆公积金+商贷测算；额度以公积金中心核定为准，工具只做拆分测算。深圳首套家庭最高可贷208万。</div>';
+  h += '<div class="hint">有公积金的填可贷额度，工具自动拆公积金+商贷测算；额度以公积金中心核定为准，工具只做拆分测算。仅享首套上浮时家庭最高208万，多子女/初婚初育等另有上浮可累加，以公积金中心核定为准。</div>';
   h += '<div class="field"><label>首套/二套</label><select class="blue" id="suiteSel"><option value="0">首套</option><option value="1">二套</option></select></div>';
   h += '<div class="field"><label>增值税（满2年？）</label><select class="blue" id="vatSel"><option value="0">满2年（免征）</option><option value="1">不满2年（3%）</option></select></div>';
   h += '<div class="field"><label>个税（满五唯一？）</label><select class="blue" id="taxSel"><option value="0">满五唯一（免征）</option><option value="1">不满五唯一（1%）</option></select></div>';
@@ -785,7 +793,8 @@ function refresh(){
   _r={ verdict:v.label, verdictKey:v.key, verdictNote:v.label==='值得优先考虑'?'当前条件下相对匹配':v.label==='谨慎，先核实风险'?'存在风险，建议进一步核验':v.label==='不建议考虑'?'当前条件下明显不匹配':'', complete:c.missing.length===0, report:rep,
     monthly:yuan(c.monthly), annualCost:isFinite(c.annualCost)?c.annualCost.toFixed(2)+' 万/年':'—',
     annualMonth:isFinite(c.annualCost)?'≈ 每月 '+yuan(c.annualCost*10000/12):'',
-    breakeven:wan(c.breakeven), breakevenGrowth:pct(c.breakevenGrowth,2), score:Math.round(c.score),
+    breakeven:wan(c.breakeven), breakevenGrowth:pct(c.breakevenGrowth,2), score:dimsDone?Math.round(c.score):'待评分',
+    scoreHint:(function(){if(!dimsDone)return '';var parts=[];[75,55].forEach(function(line){var diff=Math.round((c.score-line)*10)/10;if(diff<0&&diff>=-5)parts.push('距'+line+'分线还差'+Math.abs(diff)+'分');else if(diff>=0&&diff<=5)parts.push('已过'+line+'分线，高出'+diff+'分');});return parts.join('；');})(),
     finSafety:c.finSafety.label, finSafetyKey:c.finSafety.key,
     weightsText:DIMS.map(function(dim,i){return dim.name+' '+c.weights[i]+'%';}).join(' · '),
     down:wan(c.down),loan:wan(c.loan),deed:wan(c.deed),vat:wan(c.vat),incomeTax:wan(c.incomeTax),agent:wan(c.agent),
@@ -822,7 +831,8 @@ function render(){
   var w=document.getElementById('warnLine'); w.textContent=_r.warn; w.classList.toggle('hidden',!_r.warn);
   document.getElementById('redSum').textContent=_r.redSum;
   document.getElementById('weightsText').textContent=_r.weightsText;
-  document.getElementById('scoreBig').textContent=_r.score+' 分';
+  document.getElementById('scoreBig').textContent=_r.score==='待评分'?'待评分':_r.score+' 分';
+  var sh=document.getElementById('scoreHint'); sh.textContent=_r.scoreHint||''; sh.classList.toggle('hidden',!_r.scoreHint);
   document.getElementById('scoreGrade').textContent=_r.scoreGrade;
   document.getElementById('incomeMissing').classList.toggle('hidden',!_r.incomeMissing);
   document.getElementById('exBadge').classList.toggle('hidden',!state.isExample);
@@ -836,7 +846,6 @@ function render(){
     '<div class="repsec"><div class="reptitle">主要风险</div>'+rep.risks.map(function(t,i){return '<div class="repli">'+(i+1)+'. '+esc(t)+'</div>';}).join('')+'</div>'+
     '<div class="repsec"><div class="reptitle">'+esc(rep.condTitle)+'</div>'+rep.condItems.map(function(t){return '<div class="repli">· '+esc(t)+'</div>';}).join('')+'</div>'+
     '<div class="repsec"><div class="reptitle">下一步建议</div><div class="reppara">'+esc(rep.next)+'</div></div>';
-  document.getElementById('floatVerdict').textContent=_r.floatVerdict;
   document.getElementById('floatMonthly').textContent=_r.floatMonthly;
   document.getElementById('floatBreakeven').textContent=_r.floatBreakeven;
   document.getElementById('holdBtns').innerHTML=[5,10,15,20].map(function(y){return '<button class="redbtn '+(state.holdYears===y?'on pass':'')+'" onclick="onHoldYears('+y+')">'+y+'年</button>';}).join('');
@@ -862,7 +871,8 @@ function renderReds(){
 function renderDims(){
   document.getElementById('dims').innerHTML=DIMS.map(function(item,i){
     var opts=DIM_OPTIONS[i].map(function(opt,oi){return '<button class="dimopt '+(state.dimChoice[i]===oi?'on':'')+'" onclick="onDimOpt('+i+','+oi+')">'+opt.label+'</button>';}).join('');
-    return '<div class="dim"><div class="row"><span>'+item.name+'</span><span>'+state.dimScores[i]+' / 20</span></div><div class="hint">'+item.hint+'</div><div class="dimopts">'+opts+'</div></div>';
+    var step=state.dimChoice[i]>=0?'<div class="dimstep"><span class="dimsteplab">档内微调</span><button class="stepbtn" onclick="onDimStep('+i+',-1)">－</button><span class="dimstepval">'+state.dimScores[i]+' 分</span><button class="stepbtn" onclick="onDimStep('+i+',1)">＋</button></div>':'';
+    return '<div class="dim"><div class="row"><span>'+item.name+'</span><span>'+(state.dimChoice[i]>=0?state.dimScores[i]:'待选')+' / 20</span></div><div class="hint">'+item.hint+'</div><div class="dimopts">'+opts+'</div>'+step+'</div>';
   }).join('');
 }
 function renderPersonas(){
@@ -884,8 +894,9 @@ function renderLast(){
     var form=Object.assign({},draft.form,{suite:draft.suiteIdx===1?'second':'first',vat:draft.vatIdx===1?'under2':'over2',incomeTax:draft.taxIdx===1?'taxed':'exempt',holdYears:draft.holdYears||10});
     var c=calc(form,draft.personaIdx||0,draft.dimScores||[14,10,14,10,14],draft.reds||['pass','pass','pass','pass']);
     last='上次测算：总价'+draft.form.price+'万 · '+verdictOf(c).label+' · 继续查看 ›';
-  } else if(saved.length){ var ls=saved[saved.length-1]; last='上次测算：'+ls.name+' · '+ls.verdict+' · 继续查看 ›'; }
-  var el=document.getElementById('lastCard'); el.textContent=last; el.classList.toggle('hidden',!last);
+  }
+  var el=document.getElementById('lastCard'); el.textContent=last?'继续上次测算：'+last.replace(/^上次测算：/,'').replace(/ · 继续查看 ›$/,'')+' ›':''; el.classList.toggle('hidden',!last);
+  var se=document.getElementById('savedHomeCard'); se.textContent=saved.length?'已存'+saved.length+'套，去对比 ›':''; se.classList.toggle('hidden',!saved.length);
 }
 function showView(name){
   ['home','calc','guide','help'].forEach(function(n){document.getElementById('view-'+n).classList.toggle('hidden',n!==name);});
@@ -894,16 +905,16 @@ function showView(name){
 }
 function startCalc(){showView('calc');}
 function loadExample(){
-  Object.assign(state,{form:Object.assign({},EXAMPLE),personaIdx:0,dimScores:[0,0,0,0,0],dimChoice:[-1,-1,-1,-1,-1],step:4,
+  Object.assign(state,{form:Object.assign({},EXAMPLE),personaIdx:0,dimScores:[14,10,14,10,14],dimChoice:[1,2,1,2,1],step:4,
     reds:['pass','pass','pass','pass'],suiteIdx:0,vatIdx:0,taxIdx:0,holdYears:10,isExample:true,
     note:'当前为示例数据（万科城380万），改任意数字即实时重算。'});
   syncInputs();refresh();showView('calc');
 }
 function continueLast(){
-  var draft=lsGet('draftForm');
-  showView('calc');
-  if(draft&&draft.form){state.step=4;renderStep();window.scrollTo(0,0);}
-  else{var el=document.getElementById('savedCard');if(el)el.scrollIntoView();}
+  showView('calc');state.step=4;renderStep();window.scrollTo(0,0);
+}
+function goSavedHome(){
+  showView('calc');var el=document.getElementById('savedCard');if(el)el.scrollIntoView();
 }
 function clearAll(){
   Object.assign(state,{form:Object.assign({},EMPTY),dimScores:[0,0,0,0,0],dimChoice:[-1,-1,-1,-1,-1],step:1,
@@ -913,7 +924,8 @@ function clearAll(){
 }
 function nextStep(){
   if(state.step>=4){state.step=1;renderStep();window.scrollTo(0,0);return;}
-  state.step++;renderStep();
+  if(state.step===1&&_c&&_c.missing.length===0)track('fill_complete');
+  state.step++;if(state.step===4)track('report_generate');renderStep();
   if(state.step===4)window.scrollTo(0,0);
   else{var el=document.getElementById('step'+state.step+(state.step===2?'a':state.step===3?'a':''));if(el)el.scrollIntoView();}
 }
@@ -922,6 +934,10 @@ function onRedBtn(i,v){state.reds[i]=v;refresh();saveDraft();}
 function shareTool(){var u=location.href;if(navigator.share){navigator.share({title:'有房有道购房测算',text:'买房之前，先算清楚。',url:u});}else if(navigator.clipboard){navigator.clipboard.writeText(u);alert('链接已复制，发给家人朋友测算');}}
 function onDimSlider(di,v){state.dimScores[di]=Number(v);refresh();saveDraft();}
 function onDimOpt(di,oi){state.dimScores[di]=DIM_OPTIONS[di][oi].score;state.dimChoice[di]=oi;refresh();saveDraft();}
+var DIM_RANGES=[[17,20],[13,16],[9,12],[0,8]];
+function onDimStep(di,delta){var oi=state.dimChoice[di];if(oi<0)return;var r=DIM_RANGES[oi];state.dimScores[di]=Math.max(r[0],Math.min(r[1],state.dimScores[di]+delta));refresh();saveDraft();}
+function track(){} /* 网站版不做统计：空函数占位，不外发 */
+function scrollToId(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
 function onPersona(i){state.personaIdx=i;refresh();saveDraft();}
 function onHoldYears(y){state.holdYears=y;state.isExample=false;refresh();saveDraft();}
 function tip(k){
@@ -959,14 +975,14 @@ function reportText(){
   L.push('持有'+c.holdYears+'年测算。月供 '+yuan(c.monthly)+'，首付及税费 '+wan(c.upfront)+'，机会成本（'+c.holdYears+'年）'+wan(c.opp));
   if(isFinite(c.fundLoan)&&c.fundLoan>0)
     L.push('组合贷拆分：公积金 '+wan(c.fundLoan)+'（利率 '+_r.fundRateText+'，月供 '+yuan(c.fundMonthly)+'）+ 商贷 '+wan(c.commLoan)+'（月供 '+yuan(c.commMonthly)+'）；公积金额度以公积金中心核定为准。');
-  L.push('年均真实成本 '+(isFinite(c.annualCost)?c.annualCost.toFixed(2)+' 万/年':'—')+'（相对租房每年实际多花的钱）');
-  L.push('退出账三档净盈亏（相对租房+首付理财）：跌10% '+_r.scen[0]+' / 持平 '+_r.scen[1]+' / 涨20% '+_r.scen[2]);
-  L.push('成本覆盖线：'+c.holdYears+'年后卖到 '+wan(c.breakeven)+'，年均涨 '+pct(c.breakevenGrowth,2));
+  L.push('年均真实成本 '+(isFinite(c.annualCost)?c.annualCost.toFixed(2)+' 万/年':'—')+'（相对租房每年实际多花的钱；口径：(利息+物业+首付及税费机会成本-同等租金)/持有年限，不含本金与房价涨跌，契税、中介费仅计入机会成本基数。假设测算，非房价预测）');
+  L.push('退出账三档净盈亏（相对租房+首付理财，假设情景，非房价预测）：跌10% '+_r.scen[0]+' / 持平 '+_r.scen[1]+' / 涨20% '+_r.scen[2]);
+  L.push('成本覆盖线：'+c.holdYears+'年后卖到 '+wan(c.breakeven)+'，年均涨 '+pct(c.breakevenGrowth,2)+'（按持有年限、利率、租金、理财收益与卖出费用假设测算，非房价预测）');
   if(!(parseFloat(state.form.income)>0))L.push('（未填家庭月收入：月供占比与财务安全待评估，补填后更准确。）');
   L.push('——有房有道 · 三笔账测算（假设测算，非房价预测；税费贷款以官方及银行审批为准）');
   return L.join('\n');
 }
-function copyReport(){copyText(reportText(),'报告已复制');}
+function copyReport(){track('copy_summary');copyText(reportText(),'已复制，可粘贴到家庭群');}
 function saveResult(){
   if(state.saved.length>=3){toast('最多存3套，先删一套');return;}
   var c=_c||{};
@@ -982,21 +998,28 @@ function delSaved(id){state.saved=state.saved.filter(function(x){return x.id!==i
 function genReportImage(){
   if(!_c||!_r.complete){toast('先填完必填项再生成');return;}
   var canvas=document.getElementById('reportCanvas'),ctx=canvas.getContext('2d');
-  var W=600,H=800;ctx.setTransform(2,0,0,2,0,0);
+  var W=600,H=980;ctx.setTransform(2,0,0,2,0,0);
   ctx.fillStyle='#1F3864';ctx.fillRect(0,0,W,H);
   ctx.fillStyle='#ffffff';ctx.fillRect(24,24,W-48,H-48);
   ctx.fillStyle='#1F3864';ctx.font='bold 34px sans-serif';
   ctx.fillText('有房有道 · 购房决策报告',48,84);
   ctx.font='24px sans-serif';ctx.fillStyle='#44546a';
   ctx.fillText((state.form.name||'未命名房源')+' · 总价 '+(state.form.price||'—')+' 万 · 持有 '+state.holdYears+' 年',48,126);
+  ctx.font='bold 23px sans-serif';ctx.fillStyle='#1F3864';
+  var headText=(state.form.name?state.form.name+' ':'')+(state.form.price||'—')+'万｜月供 '+_r.monthly+'｜成本覆盖价 '+_r.breakeven+'｜'+_r.verdict+'｜五维 '+_r.score+' 分';
+  var headLines=[],headCur='';
+  for(var hi=0;hi<headText.length&&headLines.length<2;hi++){if(ctx.measureText(headCur+headText[hi]).width>W-96&&headCur){headLines.push(headCur);headCur=headText[hi];}else headCur+=headText[hi];}
+  if(headCur&&headLines.length<2)headLines.push(headCur);
+  headLines.forEach(function(tx,i){ctx.fillText(tx,48,164+i*34);});
   ctx.fillStyle=_r.verdictKey==='good'?'#2e9e5b':_r.verdictKey==='bad'?'#d64545':'#e8a13a';
-  ctx.font='bold 56px sans-serif';ctx.fillText(_r.verdict,48,200);
+  ctx.font='bold 56px sans-serif';ctx.fillText(_r.verdict,48,164+headLines.length*34+58);
   ctx.fillStyle='#1F3864';
   var lines=['五维评分：'+_r.score+' / 100','财务安全：'+_r.finSafety,'每月月供：'+_r.monthly,'年均真实成本：'+_r.annualCost,'成本覆盖价：'+_r.breakeven+'（年均涨 '+_r.breakevenGrowth+'）'];
   if(_r.hasFund)lines.push('组合贷：公积金 '+_r.fundLoan+'（月供 '+_r.fundMonthly+'）+ 商贷 '+_r.commLoan+'（月供 '+_r.commMonthly+'）');
   ctx.font='25px sans-serif';
-  lines.forEach(function(t,i){ctx.fillText(t,48,256+i*46);});
-  var sumY=256+lines.length*46+8;
+  var linesY=164+headLines.length*34+110;
+  lines.forEach(function(t,i){ctx.fillText(t,48,linesY+i*46);});
+  var sumY=linesY+lines.length*46+8;
   ctx.fillStyle='#1F3864';ctx.font='bold 26px sans-serif';ctx.fillText('结论说明',48,sumY);
   ctx.fillStyle='#44546a';ctx.font='22px sans-serif';
   var sumText=(_report&&_report.summary)||'',sumLines=[],cur='';
@@ -1006,12 +1029,23 @@ function genReportImage(){
   }
   if(cur&&sumLines.length<3)sumLines.push(cur);
   sumLines.forEach(function(t,i){ctx.fillText(t,48,sumY+38+i*34);});
-  ctx.fillStyle='#1F3864';ctx.font='bold 28px sans-serif';
-  ctx.font='bold 25px sans-serif';ctx.fillText('有房有道 购房决策研究｜——先谈风险，再谈价值',48,688);
+  var riskY=sumY+38+sumLines.length*34+26;
+  ctx.fillStyle='#1F3864';ctx.font='bold 26px sans-serif';ctx.fillText('主要风险',48,riskY);
+  ctx.fillStyle='#44546a';ctx.font='22px sans-serif';
+  var riskText=((_report&&_report.risks)||[]).slice(0,2).map(function(x,i){return (i+1)+'. '+x;}).join(' ');
+  var riskLines=[],riskCur='';
+  for(var ri=0;ri<riskText.length&&riskLines.length<4;ri++){if(ctx.measureText(riskCur+riskText[ri]).width>W-96&&riskCur){riskLines.push(riskCur);riskCur=riskText[ri];}else riskCur+=riskText[ri];}
+  if(riskCur&&riskLines.length<4)riskLines.push(riskCur);
+  riskLines.forEach(function(tx,i){ctx.fillText(tx,48,riskY+38+i*34);});
+  var annY=riskY+38+riskLines.length*34+24;
   ctx.fillStyle='#7a8794';ctx.font='20px sans-serif';
-  ctx.fillText('假设测算，非房价预测；税费贷款以官方及银行审批为准。',48,724);
+  ctx.fillText('年均真实成本口径：(利息+物业+首付及税费机会成本-同等租金)/持有年限，',48,annY);
+  ctx.fillText('不含本金与房价涨跌，契税、中介费仅计入机会成本基数。非房价预测。',48,annY+30);
+  ctx.fillStyle='#1F3864';ctx.font='bold 25px sans-serif';ctx.fillText('有房有道 购房决策研究｜——先谈风险，再谈价值',48,H-92);
+  ctx.fillStyle='#7a8794';ctx.font='20px sans-serif';
+  ctx.fillText('假设测算，非房价预测；税费贷款以官方及银行审批为准。',48,H-56);
   var a=document.createElement('a');a.download='有房有道购房决策报告.png';a.href=canvas.toDataURL('image/png');a.click();
-  toast('报告图片已下载');
+  track('save_image');toast('报告图片已下载');
 }
 (function init(){
   state.saved=lsGet('savedResults')||[];
