@@ -96,6 +96,9 @@ input::placeholder{color:#9AA5B5}
 .pksub{font-size:11px;color:#7a8794;font-weight:400;margin-top:2px}
 .pkmore{text-align:center;color:#1F3864;font-weight:700;padding:9px 0 3px;font-size:13.5px;cursor:pointer;background:none;border:0;width:100%}
 .pknote{line-height:1.65;color:#26313d;margin:5px 0 2px;font-size:14px}
+.pkentry{display:block;width:100%;background:#1F3864;color:#fff;font-weight:800;text-align:center;padding:11px 0;border:0;border-radius:999px;margin:6px 0 8px;font-size:15px;cursor:pointer}
+.pkdel{color:#d64545;font-size:11.5px;font-weight:400;margin-top:4px;background:none;border:0;cursor:pointer}
+.graybtn{display:block;width:100%;background:#eef1f5;color:#1F3864;font-size:15px;font-weight:700;text-align:center;padding:12px 0;border:0;border-radius:999px;margin:0 0 8px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -200,19 +203,30 @@ input::placeholder{color:#9AA5B5}
     <div class="verdict" id="finalVerdict"></div>
     <div class="verdictnote" id="verdictNote"></div>
     <div id="reportSecs"></div>
-    <button class="opcard" onclick="saveResult()"><span class="opt">保存本次测算</span><div class="ops">加入房源对比，最多保存3套。</div></button>
+    <button class="opcard" onclick="saveResult()"><span class="opt" id="saveBtnTitle">保存本次测算</span><div class="ops" id="saveBtnSub">加入房源对比，最多保存3套。</div></button>
     <button class="opcard" onclick="genReportImage()"><span class="opt">生成报告长图</span><div class="ops">保存完整测算结果到相册。</div></button>
     <button class="reviewbtn" onclick="copyReport()">复制报告摘要</button><button class="sharebtn2" onclick="shareTool()">分享给家人朋友测算</button>
     <canvas id="reportCanvas" width="1200" height="1960" style="display:none"></canvas>
     <div class="brandline">有房有道｜购房决策研究　——先谈风险，再谈价值</div>
     <div class="hint">本报告根据用户填写的信息及当前测算参数生成，不构成房价预测、收益保证或交易建议。实际交易条件以核验结果为准。</div>
   </div>
-  <div class="card hidden" id="savedCard"><div class="h" id="savedTitle"></div><div id="pkTable"></div><div id="savedList"></div></div>
+  <div class="card hidden" id="savedCard"><div class="h" id="savedTitle"></div><div id="savedHint"></div><div id="savedList"></div></div>
   <div class="floatbar hidden" id="floatbar"><span>测算预览</span><span>月供 <span id="floatMonthly"></span></span><span>成本覆盖价 <span id="floatBreakeven"></span></span></div>
   <div class="navrow">
     <button class="navbtn ghost hidden" id="prevBtn" onclick="prevStep()">上一步</button>
     <button class="navbtn" id="nextBtn" onclick="nextStep()"></button>
   </div>
+</div>
+
+<div class="page hidden" id="view-compare">
+  <div class="topbar"><div class="toptitle" id="compareTitle">房源对比</div><button class="homebtn" onclick="showView('home')">回首页</button></div>
+  <div class="card" id="compareCard"><div id="pkTable"></div></div>
+  <div id="compareActions">
+    <button class="mainbtn" onclick="goNewCalc()">继续测算新房</button>
+    <button class="graybtn" style="margin-top:8px" onclick="copyCompare()">复制对比摘要</button>
+  </div>
+  <div class="btnrow"><button class="backbtn alt" onclick="goBackCompare()">回上页</button><button class="backbtn" onclick="showView('home')">回首页</button></div>
+  <div class="brandline">有房有道｜购房决策研究　——先谈风险，再谈价值</div>
 </div>
 
 <div class="page hidden" id="view-guide"><div class="page">
@@ -414,7 +428,7 @@ input::placeholder{color:#9AA5B5}
     <div class="h">14. 保存对比与报告图片怎么用？</div>
     <div class="sub">保存对比（两套PK）</div>
     <div class="li">结论页点「保存本次测算」，最多存3套，只存本机浏览器</div>
-    <div class="li">存满2套自动生成对比表格：结论、红线、总价、首付及税费、月供、财务安全、年均真实成本、成本覆盖所需涨幅、五维，折叠区含成本覆盖价与三档净盈亏</div>
+    <div class="li">存满2套后点「对比这2套房」进入对比页看表格：结论、红线、总价、首付及税费、月供、财务安全、年均真实成本、成本覆盖所需涨幅、五维，折叠区含成本覆盖价与三档净盈亏</div>
     <div class="li">表格只列差异与取舍，不简单断言哪套更好；测算条件不同时部分指标不可直接比较</div>
     <div class="sub">报告图片</div>
     <div class="li">结论页点「生成报告长图」，下载PNG图片到本机</div>
@@ -898,7 +912,7 @@ function buildFields(){
   h += '<div class="hint">默认持有10年测算；打算5年左右换房选5年，长期自住选15-20年。持有越久，成本覆盖所需涨幅要求越低。</div>';
   document.getElementById('optFields').innerHTML = h;
   ['layRoom','layHall','layBath'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('change',function(){state.form.layout=document.getElementById('layRoom').value+'房'+document.getElementById('layHall').value+'厅'+document.getElementById('layBath').value+'卫';state.isExample=false;refresh();saveDraft();});});
-  document.querySelectorAll('input[data-key]').forEach(function(el){el.addEventListener('input',function(){state.form[el.dataset.key]=el.value;state.isExample=false;refresh();saveDraft();});});
+  document.querySelectorAll('input[data-key]').forEach(function(el){el.addEventListener('input',function(){state.form[el.dataset.key]=el.value;state.isExample=false;justSaved=false;refresh();saveDraft();renderSaved();});});
   [['suiteSel','suiteIdx'],['vatSel','vatIdx'],['taxSel','taxIdx']].forEach(function(p){
     var el=document.getElementById(p[0]); el.value=String(state[p[1]]);
     el.addEventListener('change',function(){state[p[1]]=Number(el.value);refresh();saveDraft();});
@@ -1002,27 +1016,63 @@ function renderPersonas(){
 }
 
 var pkOpen=false;
-function togglePkMore(){pkOpen=!pkOpen;renderSaved();}
+function togglePkMore(){pkOpen=!pkOpen;renderCompare();}
 function pkHtml(saved){
   var pk=pkTable(saved); if(!pk)return '';
   function rowHtml(r){return '<div class="pkrow"><div class="pklab">'+esc(r.label)+'</div>'+r.cells.map(function(c){
     return '<div class="pkcell'+(c.best?' pkbest':'')+'"><div>'+esc(c.v)+'</div>'+(c.sub?'<div class="pksub">'+esc(c.sub)+'</div>':'')+'</div>';}).join('')+'</div>';}
   return (pk.warn?'<div class="pkwarn">'+esc(pk.warn)+'</div>':'')
-    +'<div class="pkhead"><div class="pklab"></div>'+pk.heads.map(function(h){return '<div class="pkcell pkname">'+esc(h)+'</div>';}).join('')+'</div>'
+    +'<div class="pkhead"><div class="pklab"></div>'+saved.map(function(s){return '<div class="pkcell pkname"><div>'+esc(s.name)+'</div><button class="pkdel" onclick="delSaved('+s.id+',true)">删除</button></div>';}).join('')+'</div>'
     +pk.rows.map(rowHtml).join('')
     +(pkOpen?pk.moreRows.map(rowHtml).join(''):'')
     +'<button class="pkmore" onclick="togglePkMore()">'+(pkOpen?'收起成本覆盖价与三档净盈亏':'展开成本覆盖价与三档净盈亏')+'</button>'
     +'<div class="pknote">'+esc(pk.note)+'</div>';
 }
+var justSaved=false, prevView='home';
 function renderSaved(){
   var saved=state.saved;
   document.getElementById('savedCard').classList.toggle('hidden',!saved.length);
   document.getElementById('savedTitle').textContent='已保存对比（'+saved.length+' / 3）';
-  document.getElementById('pkTable').innerHTML=pkHtml(saved);
+  document.getElementById('savedHint').innerHTML=saved.length===1
+    ? '<div class="hint">再保存一套即可比较。</div>'
+    : saved.length>=2 ? '<button class="pkentry" onclick="goCompare()">对比这'+saved.length+'套房 ›</button>' : '';
   document.getElementById('savedList').innerHTML=saved.map(function(item){
     return '<div class="savedrow"><div><div class="savedname">'+esc(item.name)+'</div><div class="hint">'+esc(item.verdict)+' · 五维'+item.score+'分 · 月供'+esc(item.monthly)+' · 年均真实成本'+esc(item.annualCost)+' · 成本覆盖年均涨'+esc(item.breakevenGrowth)+'</div></div><button class="delbtn" onclick="delSaved('+item.id+')">删除</button></div>';
   }).join('');
+  var go=justSaved&&saved.length>=2;
+  document.getElementById('saveBtnTitle').textContent=go?'已保存·查看对比 ›':'保存本次测算';
+  document.getElementById('saveBtnSub').textContent=go?'点开看这'+saved.length+'套房的对比表。':'加入房源对比，最多保存3套。';
 }
+function renderCompare(){
+  var saved=state.saved;
+  document.getElementById('compareTitle').textContent='房源对比（'+saved.length+' / 3）';
+  if(saved.length>=2){
+    document.getElementById('pkTable').innerHTML=pkHtml(saved);
+    document.getElementById('compareActions').classList.remove('hidden');
+  }else{
+    document.getElementById('pkTable').innerHTML='<div class="h">再存1套就能对比</div><div class="hint">已保存 '+saved.length+' 套，保存满2套后这里会生成对比表。</div>'
+      +saved.map(function(item){return '<div class="savedrow"><div><div class="savedname">'+esc(item.name)+'</div><div class="hint">'+esc(item.verdict)+' · 五维'+item.score+'分 · 月供'+esc(item.monthly)+'</div></div><button class="delbtn" onclick="delSaved('+item.id+',true)">删除</button></div>';}).join('')
+      +'<button class="mainbtn" style="margin-top:10px" onclick="goNewCalc()">去测算</button>';
+    document.getElementById('compareActions').classList.add('hidden');
+  }
+}
+function goCompare(){
+  prevView=document.getElementById('view-home').classList.contains('hidden')?'calc':'home';
+  renderCompare();showView('compare');
+}
+function goBackCompare(){showView(prevView||'home');}
+function goNewCalc(){clearAll();showView('calc');}
+function compareSummary(){
+  var items=state.saved.map(savedNums);
+  var L=['房源对比（'+items.length+'套）'];
+  items.forEach(function(x){
+    L.push(x.name+'：总价 '+(isFinite(x.price)?x.price.toFixed(2)+'万':'—')+'，月供 '+(isFinite(x.monthly)?Math.round(x.monthly).toLocaleString('zh-CN')+'元':'—')+'，首付及税费 '+(isFinite(x.upfront)?x.upfront.toFixed(2)+'万':'—')+'，年均真实成本 '+(isFinite(x.annual)?x.annual.toFixed(2)+'万/年':'—')+'，成本覆盖所需涨幅 '+(isFinite(x.growth)?x.growth.toFixed(2)+'%':'—')+'，五维 '+(isFinite(x.score)?Math.round(x.score)+'分':'—')+'，结论 '+x.verdict);
+  });
+  var pk=pkTable(state.saved); if(pk&&pk.note)L.push(pk.note);
+  L.push('——有房有道 · 三笔账测算（假设测算，非房价预测；税费贷款以官方及银行审批为准）');
+  return L.join('\n');
+}
+function copyCompare(){copyText(compareSummary(),'已复制，可粘贴到家庭群');}
 function renderLast(){
   var last='', draft=lsGet('draftForm'), saved=lsGet('savedResults')||[];
   if(draft&&draft.form&&parseFloat(draft.form.price)>0){
@@ -1031,11 +1081,12 @@ function renderLast(){
     last='上次测算：总价'+draft.form.price+'万 · '+verdictOf(c).label+' · 继续查看 ›';
   }
   var el=document.getElementById('lastCard'); el.textContent=last?'继续上次测算：'+last.replace(/^上次测算：/,'').replace(/ · 继续查看 ›$/,'')+' ›':''; el.classList.toggle('hidden',!last);
-  var se=document.getElementById('savedHomeCard'); se.textContent=saved.length?'已存'+saved.length+'套，去对比 ›':''; se.classList.toggle('hidden',!saved.length);
+  var se=document.getElementById('savedHomeCard'); se.textContent=saved.length>=2?'我的房源对比（'+saved.length+'套） ›':saved.length===1?'已存1套，再存一套可对比 ›':''; se.classList.toggle('hidden',!saved.length);
 }
 function showView(name){
-  ['home','calc','guide','help'].forEach(function(n){document.getElementById('view-'+n).classList.toggle('hidden',n!==name);});
+  ['home','calc','guide','help','compare'].forEach(function(n){document.getElementById('view-'+n).classList.toggle('hidden',n!==name);});
   if(name==='home')renderLast();
+  if(name==='compare')renderCompare();
   renderStep(); window.scrollTo(0,0);
 }
 function startCalc(){showView('calc');}
@@ -1049,13 +1100,14 @@ function continueLast(){
   showView('calc');state.step=4;renderStep();window.scrollTo(0,0);
 }
 function goSavedHome(){
+  if(state.saved.length>=2){goCompare();return;}
   showView('calc');var el=document.getElementById('savedCard');if(el)el.scrollIntoView();
 }
 function clearAll(){
   Object.assign(state,{form:Object.assign({},EMPTY),dimScores:[0,0,0,0,0],dimChoice:[-1,-1,-1,-1,-1],step:1,
     reds:['wait','wait','wait','wait'],suiteIdx:0,vatIdx:0,taxIdx:0,holdYears:10,isExample:false,
     note:'已清空：填入房源信息即可实时测算。'});
-  lsDel('draftForm');syncInputs();refresh();window.scrollTo(0,0);
+  justSaved=false;lsDel('draftForm');syncInputs();refresh();renderSaved();window.scrollTo(0,0);
 }
 function nextStep(){
   if(state.step>=4){state.step=1;renderStep();window.scrollTo(0,0);return;}
@@ -1119,6 +1171,7 @@ function reportText(){
 }
 function copyReport(){track('copy_summary');copyText(reportText(),'已复制，可粘贴到家庭群');}
 function saveResult(){
+  if(justSaved&&state.saved.length>=2){goCompare();return;}
   if(state.saved.length>=3){toast('最多存3套，先删一套');return;}
   var c=_c||{};
   state.saved.push({id:Date.now(),name:(state.form.name||'未命名房源')+' '+(state.form.price||'')+'万',
@@ -1133,9 +1186,14 @@ function saveResult(){
     breakevenNum:isFinite(c.breakeven)?Number(c.breakeven.toFixed(2)):null,
     scenNums:c.scen?c.scen.map(function(x){return isFinite(x)?Number(x.toFixed(2)):null;}):null,
     downPctNum:isFinite(c.downPct)?c.downPct:null,personaIdx:state.personaIdx});
-  lsSet('savedResults',state.saved);renderSaved();toast('已保存');
+  justSaved=true;lsSet('savedResults',state.saved);renderSaved();toast(state.saved.length===2?'已保存，可对比了':'已保存');
 }
-function delSaved(id){state.saved=state.saved.filter(function(x){return x.id!==id;});lsSet('savedResults',state.saved);renderSaved();}
+function delSaved(id,confirmFirst){
+  var item=state.saved.filter(function(x){return x.id===id;})[0];
+  if(confirmFirst&&!confirm('删除这套房源？\n'+(item?item.name:'该房源')+' 将从对比中移除。'))return;
+  state.saved=state.saved.filter(function(x){return x.id!==id;});justSaved=false;
+  lsSet('savedResults',state.saved);renderSaved();renderCompare();
+}
 function genReportImage(){
   if(!_c||!_r.complete){toast('先填完必填项再生成');return;}
   var canvas=document.getElementById('reportCanvas'),ctx=canvas.getContext('2d');
