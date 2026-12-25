@@ -124,8 +124,8 @@ input::placeholder{color:#9AA5B5}
   <div class="progress"><div class="pbar"><div class="pfill" id="pfill" style="width:25%"></div></div><div class="ptext" id="ptext"></div></div>
   <div class="card stepcard" id="step1">
     <div class="h">房源与贷款信息</div>
-    <div class="fillnote"><span class="g">绿框必填4项</span>，<span class="b">蓝框选填有默认值</span>，填完自动出结论，信息越全面，结论越准确。</div>
-    <div class="sub">先填这4个（必填）</div>
+    <div class="fillnote"><span class="g">绿框必填3项</span>，<span class="b">蓝框选填有默认值</span>，填完自动出结论，信息越全面，结论越准确。</div>
+    <div class="sub">先填这3个（必填）</div>
     <div id="reqFields"></div>
     <div class="sub">有默认值，可按实际改（选填）</div>
     <div id="optFields"></div>
@@ -153,10 +153,11 @@ input::placeholder{color:#9AA5B5}
     <div class="row fundrow hidden"><span>月供拆分（公积金+商贷）</span><span><span data-r="fundMonthly"></span> + <span data-r="commMonthly"></span></span></div>
     <div class="row"><span><span class="hy"></span>年贷款利息</span><span data-r="interest10"></span></div>
     <div class="row"><span><span class="hy"></span>年物业费</span><span data-r="prop10"></span></div>
+    <div class="hint">物业费租房也要付，相对测算中抵消，不计入年均真实成本；上行仅展示持有期物业支出，未填显示—。</div>
     <div class="row"><span>同等房租<span class="hy"></span>年</span><span>− <span data-r="rent10"></span></span></div>
-    <div class="annualnote">关键指标 · 年均真实成本（相对租房，每年实际多花的钱，越低越划算）</div><div class="big" data-r="annualCost"></div>
+    <div class="annualnote">关键指标 · 年均真实成本（越低越划算）</div><div class="big" data-r="annualCost"></div>
     <div class="hint center">年均真实成本 <span data-r="annualMonth"></span>（相对租房，每年实际多花的钱）</div>
-    <div class="hint">口径：（利息+物业+首付及税费机会成本−同等租金）÷持有年限，不含本金与房价涨跌；契税、中介费仅计入机会成本基数。假设测算，非房价预测。</div>
+    <div class="hint">口径：（利息+首付及税费机会成本−同等租金）÷持有年限，不含本金与房价涨跌；契税、中介费仅计入机会成本基数。物业费租房也要付，相对测算中抵消。假设测算，非房价预测。</div>
     <div class="sub">退出账（三档情景+成本覆盖线）</div>
     <div class="row"><span><span class="hy"></span>年已还本金</span><span data-r="principalPaid"></span></div>
     <div class="row"><span><span class="hy"></span>年后剩余贷款</span><span data-r="balance10"></span></div>
@@ -186,7 +187,7 @@ input::placeholder{color:#9AA5B5}
       <div class="key"><div class="k">五维评分</div><div class="v"><span data-r="score"></span> / 100</div></div>
       <div class="key"><div class="k">财务安全 <span class="q" onclick="tip('finSafety')">?</span></div><div class="v" id="finSafetyVal"></div></div>
     </div>
-    <div class="hint">口径：（利息+物业+首付及税费机会成本−同等租金）÷持有年限，不含本金与房价涨跌；契税、中介费仅计入机会成本基数。假设测算，非房价预测。</div>
+    <div class="hint">口径：（利息+首付及税费机会成本−同等租金）÷持有年限，不含本金与房价涨跌；契税、中介费仅计入机会成本基数。物业费租房也要付，相对测算中抵消。假设测算，非房价预测。</div>
     <div class="hint">成本覆盖价与所需涨幅按持有年限、利率、租金、理财收益与卖出费用假设测算，非房价预测。</div>
     <div class="verdictlabel2">是否值得购买：</div>
     <div class="verdict" id="finalVerdict"></div>
@@ -215,7 +216,7 @@ input::placeholder{color:#9AA5B5}
     <div class="p"><span class="b">这个工具做什么？</span></div>
     <div class="p">帮你算清一套房值不值得买：要掏多少钱、每月还多少、持有成本多高、涨多少才覆盖成本，最后给出明确结论。</div>
     <div class="p"><span class="b">怎么用？四步，约3分钟</span></div>
-    <div class="p">1. 点「开始购房决策评估」，填4个必填数：总价、面积、物业费、同地段月租。其他有默认值，知道多少填多少。</div>
+    <div class="p">1. 点「开始购房决策评估」，填3个必填数：总价、面积、同地段月租。物业费选填（仅展示持有期物业支出），其他有默认值，知道多少填多少。</div>
     <div class="p">2. 回答红线和五维选择题（通勤、学区、产品、价格、流动性）。</div>
     <div class="p">3. 看结论：值得优先考虑、谨慎，先核实风险或不建议考虑，附月供、年均真实成本、成本覆盖所需涨幅和财务安全评级。</div>
     <div class="p"><span class="b">算完能做什么？</span></div>
@@ -321,7 +322,7 @@ input::placeholder{color:#9AA5B5}
   <div class="card">
     <div class="h">5. 年均真实成本为什么比月供少？</div>
     <div class="li">它算的是相对租房每年多消耗多少，不是每月掏多少钱</div>
-    <div class="li">公式：（持有期利息+持有期物业+首付及税费机会成本−持有期租金）÷持有年限，不含本金与房价涨跌；契税、中介费仅计入机会成本基数。假设测算，非房价预测</div>
+    <div class="li">公式：（持有期利息+首付及税费机会成本−持有期租金）÷持有年限，不含本金与房价涨跌；契税、中介费仅计入机会成本基数。物业费租房也要付，相对测算中抵消。假设测算，非房价预测</div>
     <div class="li">还的本金变成房产净值，不算消耗</div>
     <div class="li">月供看现金流，年均真实成本看净消耗，两个一起看</div>
   </div>
@@ -382,7 +383,7 @@ input::placeholder{color:#9AA5B5}
     <div class="h">12. 持有年限怎么选？</div>
     <div class="li">可选5年、10年、15年、20年，默认10年</div>
     <div class="li">打算5年左右换房，选5年；长期自住，选15-20年</div>
-    <div class="li">机会成本、利息、物业、租金、三档净盈亏、成本覆盖价都按所选年限重算</div>
+    <div class="li">机会成本、利息、租金、三档净盈亏、成本覆盖价都按所选年限重算（物业费租房也要付，相对测算中抵消）</div>
     <div class="li">持有越久，交易成本摊得越薄，成本覆盖所需涨幅要求越低</div>
     <div class="li">持有年限是测算假设，不是建议你必须住满</div>
   </div>
@@ -428,8 +429,9 @@ input::placeholder{color:#9AA5B5}
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="modaltitle" id="modalTitle"></div><div class="modalcontent" id="modalContent"></div><button class="modalbtn" onclick="closeModal()">知道了</button></div></div>
 <div class="toast" id="toast"></div>
 <script>
-// 年均真实成本=(持有期利息+持有期物业+首付机会成本-持有期同等租金)/持有年限，默认持有10年
-// 三档净盈亏=相对「租房+首付理财」的持有期结果，计已还本金、利息、物业、机会成本、租金节省。
+// 年均真实成本=(持有期利息+首付及税费机会成本-持有期同等租金)/持有年限，默认持有10年
+// 深圳租房由租客付物业费，买房与租房都要付，同等房源下相对测算中抵消，故不计入年均真实成本、三档净盈亏与成本覆盖价；物业费仅选填展示持有期支出。
+// 三档净盈亏=相对「租房+首付理财」的持有期结果，计已还本金、利息、机会成本、租金节省（物业费两边抵消）。
 var PERSONAS = [
   { key: 'gangxu', label: '刚需首套', weights: [30, 10, 15, 30, 15], note: '通勤+价格占60%' },
   { key: 'xuequ', label: '学区家庭', weights: [20, 40, 15, 15, 10], note: '学区占40%' },
@@ -508,16 +510,16 @@ function calc(form, personaIdx, dimScores, reds) {
   var interest10 = isFinite(paid10) && isFinite(principalPaid) ? paid10 - principalPaid : NaN;
   var prop10 = isFinite(propFee) && isFinite(area) && area > 0 ? propFee * area * 12 * holdYears / 10000 : NaN;
   var rent10 = isFinite(rent) ? rent * 12 * holdYears / 10000 : NaN;
-  var annualCost = [interest10, prop10, opp, rent10].every(isFinite)
-    ? (interest10 + prop10 + opp - rent10) / holdYears : NaN;
+  var annualCost = [interest10, opp, rent10].every(isFinite)
+    ? (interest10 + opp - rent10) / holdYears : NaN;
   var sellRate = isFinite(sellPct) ? sellPct / 100 : NaN;
   function scenario(factor) {
-    if (!valid || ![sellRate, balance10, upfront, paid10, prop10, opp, rent10].every(isFinite)) return NaN;
-    return price * factor * (1 - sellRate) - balance10 - upfront - paid10 - prop10 - opp + rent10;
+    if (!valid || ![sellRate, balance10, upfront, paid10, opp, rent10].every(isFinite)) return NaN;
+    return price * factor * (1 - sellRate) - balance10 - upfront - paid10 - opp + rent10;
   }
   var scen = [scenario(0.9), scenario(1), scenario(1.2)];
-  var breakeven = [upfront, paid10, prop10, opp, rent10, balance10, sellRate].every(isFinite) && sellRate < 1
-    ? (upfront + paid10 + prop10 + opp - rent10 + balance10) / (1 - sellRate) : NaN;
+  var breakeven = [upfront, paid10, opp, rent10, balance10, sellRate].every(isFinite) && sellRate < 1
+    ? (upfront + paid10 + opp - rent10 + balance10) / (1 - sellRate) : NaN;
   var breakevenGrowth = valid && isFinite(breakeven) && breakeven > 0
     ? Math.pow(breakeven / price, 1 / holdYears) - 1 : NaN;
   var weights = PERSONAS[personaIdx].weights;
@@ -529,7 +531,6 @@ function calc(form, personaIdx, dimScores, reds) {
   var missing = [];
   if (!valid) missing.push('总价');
   if (!(isFinite(area) && area > 0)) missing.push('面积');
-  if (!isFinite(propFee)) missing.push('物业费');
   if (!isFinite(rent)) missing.push('同地段月租');
   // 家庭月收入选填：不填结论照常出，财务安全待评估，判定跳过月供占比
   var netAssetDrop = valid && isFinite(loan) ? price * 0.9 - loan : NaN;
@@ -749,13 +750,13 @@ var DIM_OPTIONS = [
   [{label:'低于成交均价5%以上',score:18},{label:'与成交均价持平',score:14},{label:'高于成交均价5%-10%',score:10},{label:'高于成交均价10%以上',score:5}],
   [{label:'年成交≥30套',score:18},{label:'年成交15-30套',score:14},{label:'年成交5-15套',score:10},{label:'年成交<5套',score:5}]
 ];
-var REQ = [['price','总价（万元）','示例 380'],['area','面积（㎡）','示例 89'],['propFee','物业费（元/㎡/月）','示例 3.9'],['rent','同地段月租（元）','示例 5500']];
-var OPT = [['income','家庭月收入（元）','选填，示例 30000'],['name','小区名称','示例 万科城'],['layout','户型','示例 三房两卫'],['deals','同小区近一年成交（套）',''],['downPct','首付比例（%）',''],['years','贷款年限',''],['rate','房贷利率（%）',''],['fundLoan','公积金可贷额度（万）','无公积金填0'],['fundRate','公积金利率（%）','']];
+var REQ = [['price','总价（万元）','示例 380'],['area','面积（㎡）','示例 89'],['rent','同地段月租（元）','示例 5500']];
+var OPT = [['income','家庭月收入（元）','选填，示例 30000'],['propFee','物业费（元/㎡/月，选填）','选填，示例 3.9'],['name','小区名称','示例 万科城'],['layout','户型','示例 三房两卫'],['deals','同小区近一年成交（套）',''],['downPct','首付比例（%）',''],['years','贷款年限',''],['rate','房贷利率（%）',''],['fundLoan','公积金可贷额度（万）','无公积金填0'],['fundRate','公积金利率（%）','']];
 var OPT2 = [['agentPct','中介费（%）'],['investPct','首付理财年化（%）'],['sellPct','卖出费用（%）']];
 var EMPTY = { name:'', layout:'', area:'', price:'', deals:'', propFee:'', rent:'', income:'', downPct:'30', years:'30', rate:'3.05', agentPct:'2.5', investPct:'3', sellPct:'2.5', fundLoan:'0', fundRate:'2.6' };
 var state = { form:Object.assign({},EMPTY), personaIdx:0, dimScores:[0,0,0,0,0], dimChoice:[-1,-1,-1,-1,-1],
   reds:['wait','wait','wait','wait'], suiteIdx:0, vatIdx:0, taxIdx:0, holdYears:10, step:1, isExample:false,
-  note:'灰色数字是示例，点框直接填你自己的；填完必填4项自动出结论。不用登录、不留手机号、数据只存在你手机里。', saved:[] };
+  note:'灰色数字是示例，点框直接填你自己的；填完必填3项自动出结论。不用登录、不留手机号、数据只存在你手机里。', saved:[] };
 var _c=null,_v=null,_r={},_report=null;
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function lsGet(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
@@ -767,6 +768,7 @@ function buildFields(){
   document.getElementById('reqFields').innerHTML = REQ.map(function(f){return fieldHtml(f,true);}).join('');
   var h = OPT.map(function(f){return fieldHtml(f,false);}).join('');
   h += '<div class="hint">收入选填：不填结论照常出，财务安全评级显示待评估；填了能算月供占比与现金流压力。</div>';
+  h += '<div class="hint">物业费选填，仅展示持有期物业支出；租房也要付，相对测算中抵消，不计入年均真实成本。</div>';
   h += '<div class="hint">有公积金的填可贷额度，工具自动拆公积金+商贷测算；额度以公积金中心核定为准，工具只做拆分测算。仅享首套上浮时家庭最高208万，多子女/初婚初育等另有上浮可累加，以公积金中心核定为准。</div>';
   h += '<div class="field"><label>首套/二套</label><select class="blue" id="suiteSel"><option value="0">首套</option><option value="1">二套</option></select></div>';
   h += '<div class="field"><label>增值税（满2年？）</label><select class="blue" id="vatSel"><option value="0">满2年（免征）</option><option value="1">不满2年（3%）</option></select></div>';
@@ -975,7 +977,7 @@ function reportText(){
   L.push('持有'+c.holdYears+'年测算。月供 '+yuan(c.monthly)+'，首付及税费 '+wan(c.upfront)+'，机会成本（'+c.holdYears+'年）'+wan(c.opp));
   if(isFinite(c.fundLoan)&&c.fundLoan>0)
     L.push('组合贷拆分：公积金 '+wan(c.fundLoan)+'（利率 '+_r.fundRateText+'，月供 '+yuan(c.fundMonthly)+'）+ 商贷 '+wan(c.commLoan)+'（月供 '+yuan(c.commMonthly)+'）；公积金额度以公积金中心核定为准。');
-  L.push('年均真实成本 '+(isFinite(c.annualCost)?c.annualCost.toFixed(2)+' 万/年':'—')+'（相对租房每年实际多花的钱；口径：(利息+物业+首付及税费机会成本-同等租金)/持有年限，不含本金与房价涨跌，契税、中介费仅计入机会成本基数。假设测算，非房价预测）');
+  L.push('年均真实成本 '+(isFinite(c.annualCost)?c.annualCost.toFixed(2)+' 万/年':'—')+'（相对租房每年实际多花的钱；口径：(利息+首付及税费机会成本-同等租金)/持有年限，不含本金与房价涨跌，契税、中介费仅计入机会成本基数。物业费租房也要付，相对测算中抵消。假设测算，非房价预测）');
   L.push('退出账三档净盈亏（相对租房+首付理财，假设情景，非房价预测）：跌10% '+_r.scen[0]+' / 持平 '+_r.scen[1]+' / 涨20% '+_r.scen[2]);
   L.push('成本覆盖线：'+c.holdYears+'年后卖到 '+wan(c.breakeven)+'，年均涨 '+pct(c.breakevenGrowth,2)+'（按持有年限、利率、租金、理财收益与卖出费用假设测算，非房价预测）');
   if(!(parseFloat(state.form.income)>0))L.push('（未填家庭月收入：月供占比与财务安全待评估，补填后更准确。）');
@@ -1039,8 +1041,8 @@ function genReportImage(){
   riskLines.forEach(function(tx,i){ctx.fillText(tx,48,riskY+38+i*34);});
   var annY=riskY+38+riskLines.length*34+24;
   ctx.fillStyle='#7a8794';ctx.font='20px sans-serif';
-  ctx.fillText('年均真实成本口径：(利息+物业+首付及税费机会成本-同等租金)/持有年限，',48,annY);
-  ctx.fillText('不含本金与房价涨跌，契税、中介费仅计入机会成本基数。非房价预测。',48,annY+30);
+  ctx.fillText('口径：(利息+首付及税费机会成本-租金)/年限，',48,annY);
+  ctx.fillText('物业费租房也要付，相对测算中抵消。非房价预测。',48,annY+30);
   ctx.fillStyle='#1F3864';ctx.font='bold 25px sans-serif';ctx.fillText('有房有道 购房决策研究｜——先谈风险，再谈价值',48,H-92);
   ctx.fillStyle='#7a8794';ctx.font='20px sans-serif';
   ctx.fillText('假设测算，非房价预测；税费贷款以官方及银行审批为准。',48,H-56);
