@@ -157,7 +157,7 @@ input::placeholder{color:#9AA5B5}
     <div class="row"><span>同等房租<span class="hy"></span>年</span><span>− <span data-r="rent10"></span></span></div>
     <div class="annualnote">关键指标 · 年均真实成本（越低越划算）</div><div class="big" data-r="annualCost"></div>
     <div class="hint center">年均真实成本 <span data-r="annualMonth"></span>（相对租房，每年实际多花的钱）</div>
-    <div class="hint">口径：（利息+首付及税费机会成本−同等租金）÷持有年限，不含本金与房价涨跌；契税、中介费仅计入机会成本基数。物业费租房也要付，相对测算中抵消。假设测算，非房价预测。</div>
+    <div class="hint">口径：（利息+首付及税费机会成本−同等租金）÷持有年限，不含本金与房价涨跌；契税、中介费仅计入机会成本基数。</div>
     <div class="sub">退出账（三档情景+成本覆盖线）</div>
     <div class="row"><span><span class="hy"></span>年已还本金</span><span data-r="principalPaid"></span></div>
     <div class="row"><span><span class="hy"></span>年后剩余贷款</span><span data-r="balance10"></span></div>
@@ -175,7 +175,7 @@ input::placeholder{color:#9AA5B5}
     <div class="row"><span>利率+50BP后月供<span class="q" onclick="tip('rateUp')">?</span></span><span data-r="monthlyUp"></span></div>
     <div class="row"><span>房价跌10%后净资产<span class="q" onclick="tip('netAsset')">?</span></span><span data-r="netAssetDrop"></span></div>
     <div class="hint hidden" id="incomeMissing">未填家庭月收入：月供占比与财务安全待评估，回第1步补填即可显示。</div>
-    <div class="hint">跌幅梯度净资产：跌5% <span data-r="drop5"></span> · 跌10% <span data-r="drop10"></span> · 跌15% <span data-r="drop15"></span> · 跌20% <span data-r="drop20"></span></div>
+    <div class="hint">跌幅梯度净资产：跌5% <span data-r="drop5"></span> · 跌15% <span data-r="drop15"></span> · 跌20% <span data-r="drop20"></span></div>
   </div>
   <div class="card stepcard hidden" id="step4">
     <div class="h">结论与报告<span class="exbadge hidden" id="exBadge">示例数据</span></div>
@@ -651,7 +651,7 @@ function buildReport(c, v, d) {
   var scoreText = '五维评分 ' + Math.round(c.score) + ' 分（' + grade + '）' + (lowDims.length
     ? '，' + lowDims.slice(0, 2).map(function (x) { return x.name; }).join('和') + '拉低了总分'
     : highDims.length ? '，' + highDims.slice(0, 2).map(function (x) { return x.name; }).join('和') + '是明显长板，各维度无明显短板' : '，各维度无明显长板，也无明显短板');
-  var costText = '按' + c.holdYears + '年持有算，年均真实成本 ' + (isFinite(c.annualCost) ? c.annualCost.toFixed(2) : '—') + ' 万元，房价要涨到 ' + (isFinite(c.breakeven) ? c.breakeven.toFixed(2) : '—') + ' 万元、年均涨 ' + pct(c.breakevenGrowth, 2) + ' 才覆盖成本；' + flatText + '。';
+  var costText = '按' + c.holdYears + '年持有算，年均真实成本 ' + (isFinite(c.annualCost) ? c.annualCost.toFixed(2) : '—') + ' 万元，房价涨到 ' + (isFinite(c.breakeven) ? c.breakeven.toFixed(2) : '—') + ' 万元、年均涨 ' + pct(c.breakevenGrowth, 2) + ' 可覆盖成本；' + flatText + '。';
   var why = [];
   if (c.missing.length && !redFailNames.length) {
     why.push('信息还不全：还差' + c.missing.join('、') + '，填完自动出明确结论。先按现有数字看，' + cashText + '；' + scoreText + '。');
@@ -708,18 +708,35 @@ function buildReport(c, v, d) {
     if (isFinite(c.breakevenGrowth) && c.breakevenGrowth > 0.035) condItems.push('总价谈下足够多（至少约 ' + cut + ' 万元量级）后重新测算，成本覆盖所需涨幅降到2%以内再谈。');
     if (!condItems.length) condItems.push('否决项消除后重新测算，结论升级再继续。');
   } else {
-    var cutUpgrades = false;
-    if (isFinite(c.price) && cut > 0 && c.price - cut > 0) {
-      var form2 = Object.assign({}, d.form, { price: String(c.price - cut),
-        suite: d.suiteIdx === 0 ? 'first' : 'second', vat: d.vatIdx === 1 ? 'under2' : 'over2',
-        incomeTax: d.taxIdx === 1 ? 'taxed' : 'exempt', holdYears: d.holdYears });
-      var dimsDone2 = !d.dimChoice || d.dimChoice.every(function (x) { return x >= 0; });
-      cutUpgrades = dimsDone2 && verdictOf(calc(form2, d.personaIdx, d.dimScores, d.reds)).key === 'good';
+    var mkForm = function (p) { return Object.assign({}, d.form, { price: String(p),
+      suite: d.suiteIdx === 0 ? 'first' : 'second', vat: d.vatIdx === 1 ? 'under2' : 'over2',
+      incomeTax: d.taxIdx === 1 ? 'taxed' : 'exempt', holdYears: d.holdYears }); };
+    var dimsDone2 = !d.dimChoice || d.dimChoice.every(function (x) { return x >= 0; });
+    var upgradePrice = NaN;
+    if (isFinite(c.price) && dimsDone2 && !c.missing.length) {
+      var lo = c.price * 0.85, hi = c.price;
+      if (verdictOf(calc(mkForm(lo), d.personaIdx, d.dimScores, d.reds)).key === 'good') {
+        for (var it = 0; it < 40; it++) { var mid = (lo + hi) / 2;
+          if (verdictOf(calc(mkForm(mid), d.personaIdx, d.dimScores, d.reds)).key === 'good') lo = mid; else hi = mid; }
+        upgradePrice = lo;
+      }
     }
-    condTitle = cutUpgrades ? '什么情况下可以升级为值得优先考虑' : '什么情况下结论会改善';
-    if (isFinite(c.price)) condItems.push(cutUpgrades
-      ? '谈下 ' + cut + ' 万元以上（总价 ' + trimNum(c.price - cut) + ' 万元以内），按现评分重算可升级为「值得优先考虑」，买入价留出安全边际。'
-      : '谈下 ' + cut + ' 万元（总价 ' + trimNum(c.price - cut) + ' 万元以内）可降低成本覆盖门槛；按现评分重算尚不能升级为「值得优先考虑」，还需评分或核实项同步改善。');
+    condTitle = isFinite(upgradePrice) ? '什么情况下可以升级为值得优先考虑' : '什么情况下结论会改善';
+    if (isFinite(upgradePrice)) {
+      condItems.push('谈到约 ' + trimNum(upgradePrice) + ' 万元（谈下约 ' + trimNum(c.price - upgradePrice) + ' 万元）可升级为「值得优先考虑」。');
+    } else if (isFinite(c.price)) {
+      var blockers = [];
+      if (c.score < 75) blockers.push('五维评分 ' + trimNum(c.score, 1) + ' 分，距75分差 ' + trimNum(75 - c.score, 1) + ' 分，谈价不改变地段、学区、产品与流动性');
+      if (redWaitNames.length) blockers.push('红线待核实（' + redWaitNames.join('、') + '），核实通过前结论不升级');
+      if (!dimsDone2) blockers.push('五维评分尚未选完');
+      if (c.missing.length) blockers.push('必填项未填完（' + c.missing.join('、') + '）');
+      if (!blockers.length) blockers.push('谈下总价15%以内仍达不到升级门槛（月供占比需≤40%、成本覆盖所需涨幅需≤2%）');
+      condItems.push('谈价不能升级结论：' + blockers.join('；') + '。');
+    }
+    if (isFinite(c.price) && cut > 0 && c.price - cut > 0) {
+      var cCut = calc(mkForm(c.price - cut), d.personaIdx, d.dimScores, d.reds);
+      condItems.push('谈下 ' + cut + ' 万元：月供少约 ' + Math.round(c.monthly - cCut.monthly) + ' 元，年均真实成本降约 ' + trimNum(c.annualCost - cCut.annualCost) + ' 万元，成本覆盖价降约 ' + trimNum(c.breakeven - cCut.breakeven) + ' 万元。');
+    }
     if (lowDims.length) condItems.push('核实' + lowDims.slice(0, 2).map(function (x) { return x.name; }).join('和') + '的真实情况（如学位锁定无误、通勤实测达标、成交价确有折让），评分上调后重新测算。');
     if (redWaitNames.length) condItems.push('把待核实红线（' + redWaitNames.join('、') + '）全部核实通过。');
     if (!isFinite(c.incomeRatio)) condItems.push('补填家庭月收入，确认月供占比在40%以内、财务安全评级达标。');
