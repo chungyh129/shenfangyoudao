@@ -107,15 +107,15 @@ input::placeholder{color:#9AA5B5}
   <div class="card">
     <div class="h">我们帮你算清楚四件事</div>
     <div class="fourgrid">
-      <div class="four"><div class="fourt"><svg class="fouricon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg>买房成本</div><div class="fourd">首付、月供、税费及持有支出</div></div>
-      <div class="four"><div class="fourt"><svg class="fouricon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>财务安全</div><div class="fourd">家庭负担、现金流与风险</div></div>
+      <div class="four"><div class="fourt"><svg class="fouricon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg>买房成本</div><div class="fourd">首付、月供与税费支出</div></div>
+      <div class="four"><div class="fourt"><svg class="fouricon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>财务安全</div><div class="fourd">家庭负担与现金流风险</div></div>
       <div class="four"><div class="fourt"><svg class="fouricon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M7 16l4-5 3 3 5-7"/></svg>资产表现</div><div class="fourd">持有成本、成本覆盖价及涨幅要求</div></div>
-      <div class="four"><div class="fourt"><svg class="fouricon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12"/><path d="M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.5 3.5 0 0 0 5 0zM19 6l-2.5 6a3.5 3.5 0 0 0 5 0z"/></svg>买房评价</div><div class="fourd">房屋价值与综合决策评分</div></div>
+      <div class="four"><div class="fourt"><svg class="fouricon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12"/><path d="M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.5 3.5 0 0 0 5 0zM19 6l-2.5 6a3.5 3.5 0 0 0 5 0z"/></svg>买房评价</div><div class="fourd">房屋价值与综合评分</div></div>
     </div>
     <div class="reportvalue">你将获得一份购房决策报告</div>
     <div class="hint">包含测算结果、风险提示、关键指标和决策建议。</div>
   </div>
-  <div class="footer"><div class="trustline">有房有道｜购房决策研究　——先谈风险，再谈价值</div><div class="hint">内置深圳税费与公积金组合贷口径（2026年12月）</div><div class="hint">测算结果基于用户输入和模型假设，不构成房价预测或投资收益保证。</div><button class="footlink" onclick="showView('guide')">使用说明</button><div class="footslogan">怕买贵、怕买错？先算三笔账：买入账、持有账、退出账</div></div>
+  <div class="footer"><div class="trustline">有房有道｜购房决策研究　——先谈风险，再谈价值</div><div class="hint">内置深圳税费与公积金组合贷口径（2026年12月）</div><div class="hint">测算基于用户输入和模型假设，不构成房价预测或收益保证。</div><button class="footlink" onclick="showView('guide')">使用说明</button><div class="footslogan">怕买贵、怕买错？先算三笔账：买入账、持有账、退出账</div></div>
 </div>
 
 
@@ -156,7 +156,7 @@ input::placeholder{color:#9AA5B5}
     <div class="hint">物业费租房也要付，相对测算中抵消，不计入年均真实成本；上行仅展示持有期物业支出，未填显示—。</div>
     <div class="row"><span>同等房租<span class="hy"></span>年</span><span>− <span data-r="rent10"></span></span></div>
     <div class="annualnote">关键指标 · 年均真实成本（越低越划算）</div><div class="big" data-r="annualCost"></div>
-    <div class="hint center">年均真实成本 <span data-r="annualMonth"></span>（相对租房，每年实际多花的钱）</div>
+    <div class="hint center">年均真实成本 <span data-r="annualMonth"></span>（相对租房每年多花）</div>
     <div class="hint">口径：（利息+首付及税费机会成本−同等租金）÷持有年限，不含本金与房价涨跌；契税、中介费仅计入机会成本基数。</div>
     <div class="sub">退出账（三档情景+成本覆盖线）</div>
     <div class="row"><span><span class="hy"></span>年已还本金</span><span data-r="principalPaid"></span></div>
@@ -250,14 +250,14 @@ input::placeholder{color:#9AA5B5}
     <div class="li">月供占收入＞55%</div>
     <div class="li">成本覆盖所需涨幅＞3.5%</div>
     <div class="sub">谨慎，先核实风险</div>
-    <div class="li">不满足「值得优先考虑」全部条件，也未触发不建议</div>
+    <div class="li">不满足「值得优先考虑」条件，也未触发不建议</div>
     <div class="sub">信息不全</div>
     <div class="li">必填未填完，不出结论</div>
   </div>
 
   <div class="card">
     <div class="h">2. 五维评分怎么打？</div>
-    <div class="p">每项0-20分，对照锚点打分，总分按客户画像权重换算。</div>
+    <div class="p">每项0-20分，对照锚点打分，按画像权重换算。</div>
     <div class="sub">地段通勤</div>
     <div class="li">17-20分：通勤≤30分钟，地铁步行≤8分钟</div>
     <div class="li">13-16分：通勤30-45分钟，地铁步行8-15分钟</div>
@@ -320,10 +320,10 @@ input::placeholder{color:#9AA5B5}
 
   <div class="card">
     <div class="h">5. 年均真实成本为什么比月供少？</div>
-    <div class="li">它算的是相对租房每年多消耗多少，不是每月掏多少钱</div>
+    <div class="li">它算相对租房每年多消耗多少，不是每月掏多少钱</div>
     <div class="li">公式：（持有期利息+首付及税费机会成本−持有期租金）÷持有年限，不含本金与房价涨跌；契税、中介费仅计入机会成本基数。物业费租房也要付，相对测算中抵消。假设测算，非房价预测</div>
     <div class="li">还的本金变成房产净值，不算消耗</div>
-    <div class="li">月供看现金流，年均真实成本看净消耗，两个一起看</div>
+    <div class="li">月供看现金流，年均成本看净消耗，两个一起看</div>
   </div>
 
   <div class="card">
@@ -359,14 +359,14 @@ input::placeholder{color:#9AA5B5}
 
   <div class="card">
     <div class="h">10. 公积金组合贷怎么算？</div>
-    <div class="sub">深圳现行口径（深建字〔2026〕86号，2026-04-30起）</div>
+    <div class="sub">深圳口径：深建字〔2026〕86号，2026-04-30起</div>
     <div class="li">基础额度：个人70万、家庭130万</div>
     <div class="li">首套上浮60%，仅享首套上浮时家庭最高208万，多子女/初婚初育等另有上浮可累加，以公积金中心核定为准</div>
     <div class="li">首套公积金利率2.6%（工具默认值，可调）</div>
     <div class="sub">工具怎么测算</div>
     <div class="li">选填区填「公积金可贷额度」，工具拆公积金+商贷两部分</div>
-    <div class="li">两部分分别算月供、利息、剩余本金，再汇总进三笔账</div>
-    <div class="li">填0即纯商贷；额度超过贷款总额时按贷款总额封顶</div>
+    <div class="li">两部分算月供、利息、剩余本金，再汇总进三笔账</div>
+    <div class="li">填0即纯商贷；额度超贷款总额时按贷款总额封顶</div>
     <div class="li">工具只做拆分测算，不做额度判定；实际可贷额度以公积金中心核定为准</div>
   </div>
 
@@ -392,13 +392,13 @@ input::placeholder{color:#9AA5B5}
   <div class="card">
     <div class="h">13. 压力测试四项怎么看？</div>
     <div class="sub">月供占家庭收入</div>
-    <div class="li">月供÷家庭月收入，≤40%较舒适，＞55%压力过大</div>
+    <div class="li">月供÷家庭月收入，≤40%舒适，＞55%压力过大</div>
     <div class="sub">收入降30%后占比</div>
     <div class="li">假设收入下降30%、月供不变，看占比升到多少</div>
     <div class="sub">利率+50BP后月供</div>
     <div class="li">假设利率上升0.5个百分点，看每月多还多少</div>
     <div class="sub">房价跌10%后净资产</div>
-    <div class="li">总价×90%−贷款额，即跌后市值减去还欠银行的钱</div>
+    <div class="li">总价×90%−贷款额，即跌后市值减还欠银行的钱</div>
     <div class="li">为负数说明卖掉也不够还贷款；测的不是会不会跌，而是跌了扛不扛得住</div>
   </div>
 
@@ -644,7 +644,7 @@ function buildReport(c, v, d) {
   if (isFinite(c.incomeRatio) && c.incomeRatio > 0.4) tightReasons.push('月供占比 ' + pct(c.incomeRatio, 0) + ' 高于40%舒适线');
   if (isFinite(c.incomeRatioDown) && c.incomeRatioDown > 0.55) tightReasons.push('收入降30%后月供占比升至 ' + pct(c.incomeRatioDown, 0) + '，超过55%');
   if (isFinite(c.netAssetDrop) && isFinite(c.down) && c.netAssetDrop < c.down * 0.5) tightReasons.push('房价跌10%后净资产 ' + trimNum(c.netAssetDrop) + ' 万元，低于首付一半（' + trimNum(c.down * 0.5) + ' 万元）');
-  var finText = c.finSafety.key === 'safe' ? '财务安全评级「安全」，收入降30%或房价跌10%都不至于伤筋动骨'
+  var finText = c.finSafety.key === 'safe' ? '财务安全「安全」，收入降30%、房价跌10%都不伤筋动骨'
     : c.finSafety.key === 'tight' ? '财务安全评级「偏紧」' + (tightReasons.length ? '：' + tightReasons.join('；') : '，收入或房价一有风吹草动，现金流就会吃紧')
     : c.finSafety.key === 'danger' ? '财务安全评级「危险」，月供压力或跌价后的净资产已经亮红灯'
     : '财务安全待评估（补填家庭月收入后显示）';
