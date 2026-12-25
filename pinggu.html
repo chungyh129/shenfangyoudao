@@ -122,7 +122,7 @@ input::placeholder{color:#9AA5B5}
   <div class="topbar"><div class="toptitle">购房决策评估</div><button class="homebtn" onclick="showView('home')">回首页</button></div>
   <div class="progress"><div class="pbar"><div class="pfill" id="pfill" style="width:25%"></div></div><div class="ptext" id="ptext"></div></div>
   <div class="card stepcard" id="step1">
-    <div class="h">① 房源与贷款信息</div>
+    <div class="h">房源与贷款信息</div>
     <div class="fillnote"><span class="g">绿框必填4项</span>，<span class="b">蓝框选填有默认值</span>，填完自动出结论，信息越全面，结论越准确。</div>
     <div class="sub">先填这4个（必填）</div>
     <div id="reqFields"></div>
@@ -132,10 +132,10 @@ input::placeholder{color:#9AA5B5}
     <div class="warnline hidden" id="warnLine"></div>
     <div class="btnrow"><button class="clearbtn" onclick="clearAll()">清空重填</button></div>
   </div>
-  <div class="card stepcard hidden" id="step2a"><div class="h">② 红线筛查（一票否决）</div><div id="redlines"></div><div class="sum" id="redSum"></div></div>
-  <div class="card stepcard hidden" id="step2b"><div class="h">④ 五维评分</div><div class="seg" id="personas"></div><div class="hint" id="weightsText"></div><div id="dims"></div><div class="big" id="scoreBig"></div><div class="hint center" id="scoreGrade"></div></div>
+  <div class="card stepcard hidden" id="step2a"><div class="h">红线筛查（一票否决）</div><div id="redlines"></div><div class="sum" id="redSum"></div></div>
+  <div class="card stepcard hidden" id="step2b"><div class="h">五维评分</div><div class="seg" id="personas"></div><div class="hint" id="weightsText"></div><div id="dims"></div><div class="big" id="scoreBig"></div><div class="hint center" id="scoreGrade"></div></div>
   <div class="card stepcard hidden" id="step3a">
-    <div class="h">③ 三笔账</div>
+    <div class="h">三笔账</div>
     <div class="sub">买入账（含机会成本）</div>
     <div class="row"><span>首付</span><span data-r="down"></span></div>
     <div class="row"><span>贷款额</span><span data-r="loan"></span></div>
@@ -164,7 +164,7 @@ input::placeholder{color:#9AA5B5}
     <div class="sum">成本覆盖线：<span class="hy"></span>年后卖到 <span data-r="breakeven"></span> 不亏，年均涨 <span data-r="breakevenGrowth"></span>。不预测涨跌，只算底线。</div>
   </div>
   <div class="card stepcard hidden" id="step3b">
-    <div class="h">⑤ 压力测试</div>
+    <div class="h">压力测试</div>
     <div class="row"><span>月供占家庭收入<span class="q" onclick="tip('incomeRatio')">?</span></span><span data-r="incomeRatio"></span></div>
     <div class="row"><span>收入降30%后占比<span class="q" onclick="tip('incomeDown')">?</span></span><span data-r="incomeRatioDown"></span></div>
     <div class="row"><span>利率+50BP后月供<span class="q" onclick="tip('rateUp')">?</span></span><span data-r="monthlyUp"></span></div>
@@ -173,7 +173,7 @@ input::placeholder{color:#9AA5B5}
     <div class="hint">跌幅梯度净资产：跌5% <span data-r="drop5"></span> · 跌10% <span data-r="drop10"></span> · 跌15% <span data-r="drop15"></span> · 跌20% <span data-r="drop20"></span></div>
   </div>
   <div class="card stepcard hidden" id="step4">
-    <div class="h">⑥ 结论与报告<span class="exbadge hidden" id="exBadge">示例数据</span></div>
+    <div class="h">结论与报告<span class="exbadge hidden" id="exBadge">示例数据</span></div>
     <div class="hint hidden" id="exHint"></div>
     <div class="keys">
       <div class="key"><div class="k">月供</div><div class="v" data-r="monthly"></div></div>
@@ -208,7 +208,7 @@ input::placeholder{color:#9AA5B5}
     <div class="h">使用说明</div>
     <div class="p"><span class="b">这个工具做什么？</span></div>
     <div class="p">帮你算清一套房值不值得买：要掏多少钱、每月还多少、持有成本多高、涨多少才覆盖成本，最后给出明确结论。</div>
-    <div class="p"><span class="b">怎么用？三步，约3分钟</span></div>
+    <div class="p"><span class="b">怎么用？四步，约3分钟</span></div>
     <div class="p">1. 点「开始购房决策评估」，填4个必填数：总价、面积、物业费、同地段月租。其他有默认值，知道多少填多少。</div>
     <div class="p">2. 回答红线和五维选择题（通勤、学区、产品、价格、流动性）。</div>
     <div class="p">3. 看结论：值得优先考虑、谨慎，先核实风险或不建议考虑，附月供、年均真实成本、成本覆盖所需涨幅和财务安全评级。</div>
