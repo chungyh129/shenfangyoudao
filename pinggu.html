@@ -87,7 +87,16 @@ input::placeholder{color:#9AA5B5}
 .modalbtn{margin-top:14px;width:100%;background:#1F3864;color:#fff;border:0;border-radius:999px;padding:10px 0;font-weight:700;cursor:pointer}
 .toast{display:none;position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);background:rgba(0,0,0,.75);color:#fff;padding:10px 18px;border-radius:8px;z-index:60}
 .toast.show{display:block}
-.layoutrow{display:flex;align-items:center;gap:6px}.layoutpick{min-width:52px}.dimbar{display:flex;height:10px;border-radius:999px;overflow:hidden;margin-top:8px}.dimseg{flex:1}.seg0{background:#c9d6e8}.seg1{background:#8fa9c9}.seg2{background:#4a6fa5}.seg3{background:#1F3864}.dimslider{width:100%}.dimlabels{display:flex;justify-content:space-between;font-size:12px;color:#7a8794;gap:16px;margin-bottom:12px}.dimstep{display:flex;align-items:center;gap:10px;margin:0 0 10px}.dimsteplab{color:#7a8794;font-size:12px}.stepbtn{width:32px;height:32px;border-radius:50%;border:1px solid #1F3864;background:#fff;color:#1F3864;font-size:18px;font-weight:700;cursor:pointer}.dimstepval{font-weight:800;color:#1F3864;min-width:52px;text-align:center}.scorehint{color:#b26a00!important;font-weight:700}.exlink.strong{font-size:15.5px;font-weight:800;color:#1F3864;border:1.5px solid #1F3864;border-radius:999px;background:#E8EDF5;padding:8px 18px}.fouricon{vertical-align:-4px;margin-right:6px}.toc{display:flex;gap:8px}.tocitem{flex:1;text-align:center;color:#1F3864;font-weight:700;border:1px solid #1F3864;background:#fff;border-radius:999px;padding:8px 0;font-size:13px;cursor:pointer}.annualnote{text-align:center;font-size:14px;color:#44546a;margin-top:14px;font-weight:700}.sharebtn2{width:100%;background:#fff;color:#1F3864;font-size:16px;font-weight:700;padding:13px 0;border:1px solid #1F3864;border-radius:999px;margin:0 0 12px;cursor:pointer}</style>
+.layoutrow{display:flex;align-items:center;gap:6px}.layoutpick{min-width:52px}.dimbar{display:flex;height:10px;border-radius:999px;overflow:hidden;margin-top:8px}.dimseg{flex:1}.seg0{background:#c9d6e8}.seg1{background:#8fa9c9}.seg2{background:#4a6fa5}.seg3{background:#1F3864}.dimslider{width:100%}.dimlabels{display:flex;justify-content:space-between;font-size:12px;color:#7a8794;gap:16px;margin-bottom:12px}.dimstep{display:flex;align-items:center;gap:10px;margin:0 0 10px}.dimsteplab{color:#7a8794;font-size:12px}.stepbtn{width:32px;height:32px;border-radius:50%;border:1px solid #1F3864;background:#fff;color:#1F3864;font-size:18px;font-weight:700;cursor:pointer}.dimstepval{font-weight:800;color:#1F3864;min-width:52px;text-align:center}.scorehint{color:#b26a00!important;font-weight:700}.exlink.strong{font-size:15.5px;font-weight:800;color:#1F3864;border:1.5px solid #1F3864;border-radius:999px;background:#E8EDF5;padding:8px 18px}.fouricon{vertical-align:-4px;margin-right:6px}.toc{display:flex;gap:8px}.tocitem{flex:1;text-align:center;color:#1F3864;font-weight:700;border:1px solid #1F3864;background:#fff;border-radius:999px;padding:8px 0;font-size:13px;cursor:pointer}.annualnote{text-align:center;font-size:14px;color:#44546a;margin-top:14px;font-weight:700}.sharebtn2{width:100%;background:#fff;color:#1F3864;font-size:16px;font-weight:700;padding:13px 0;border:1px solid #1F3864;border-radius:999px;margin:0 0 12px;cursor:pointer}.pkwarn{background:#fff3e0;color:#b26a00;border-radius:6px;padding:7px 9px;margin:6px 0;font-size:13px}
+.pkhead,.pkrow{display:flex;align-items:stretch;border-bottom:1px solid #eef1f5}
+.pkhead{border-bottom:2px solid #d5dce5}
+.pklab{flex:0 0 24%;padding:7px 4px 7px 0;color:#44546a;font-size:13px;display:flex;align-items:center}
+.pkcell{flex:1;min-width:0;padding:7px 3px;text-align:center;font-size:13.5px;color:#26313d;word-break:break-all}
+.pkname{font-weight:800;color:#1F3864}.pkbest{background:#e8f1fc;font-weight:800;color:#1F3864;border-radius:5px}
+.pksub{font-size:11px;color:#7a8794;font-weight:400;margin-top:2px}
+.pkmore{text-align:center;color:#1F3864;font-weight:700;padding:9px 0 3px;font-size:13.5px;cursor:pointer;background:none;border:0;width:100%}
+.pknote{line-height:1.65;color:#26313d;margin:5px 0 2px;font-size:14px}
+</style>
 </head>
 <body>
 
@@ -198,7 +207,7 @@ input::placeholder{color:#9AA5B5}
     <div class="brandline">有房有道｜购房决策研究　——先谈风险，再谈价值</div>
     <div class="hint">本报告根据用户填写的信息及当前测算参数生成，不构成房价预测、收益保证或交易建议。实际交易条件以核验结果为准。</div>
   </div>
-  <div class="card hidden" id="savedCard"><div class="h" id="savedTitle"></div><div class="sum hidden" id="pkText"></div><div id="savedList"></div></div>
+  <div class="card hidden" id="savedCard"><div class="h" id="savedTitle"></div><div id="pkTable"></div><div id="savedList"></div></div>
   <div class="floatbar hidden" id="floatbar"><span>测算预览</span><span>月供 <span id="floatMonthly"></span></span><span>成本覆盖价 <span id="floatBreakeven"></span></span></div>
   <div class="navrow">
     <button class="navbtn ghost hidden" id="prevBtn" onclick="prevStep()">上一步</button>
@@ -405,8 +414,8 @@ input::placeholder{color:#9AA5B5}
     <div class="h">14. 保存对比与报告图片怎么用？</div>
     <div class="sub">保存对比（两套PK）</div>
     <div class="li">结论页点「保存本次测算」，最多存3套，只存本机浏览器</div>
-    <div class="li">存满2套自动生成PK：月供、年均真实成本、成本覆盖所需涨幅、五维分的差额</div>
-    <div class="li">PK只说明各适合什么家庭，不简单断言哪套更好</div>
+    <div class="li">存满2套自动生成对比表格：结论、红线、总价、首付及税费、月供、财务安全、年均真实成本、成本覆盖所需涨幅、五维，折叠区含成本覆盖价与三档净盈亏</div>
+    <div class="li">表格只列差异与取舍，不简单断言哪套更好；测算条件不同时部分指标不可直接比较</div>
     <div class="sub">报告图片</div>
     <div class="li">结论页点「生成报告长图」，下载PNG图片到本机</div>
     <div class="li">可发给家人商量</div>
@@ -574,42 +583,100 @@ function yuan(x) { return isFinite(x) ? Math.round(x).toLocaleString('zh-CN') + 
 function pct(x, d) { return isFinite(x) ? (x * 100).toFixed(d == null ? 1 : d) + '%' : '—'; }
 function numOf(v) { var x = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isFinite(x) ? x : NaN; }
 function savedNums(s) {
+  s = s || {};
+  var price = isFinite(s.priceNum) ? s.priceNum : numOf((String(s.name || '').match(/([0-9.]+)\s*万/) || [])[1]);
   return {
-    name: s.name || '未命名房源',
+    name: s.name || '未命名房源', verdict: s.verdict || '—', red: s.redLabel || '—',
+    price: price, unit: isFinite(s.unitNum) ? s.unitNum : NaN,
+    upfront: isFinite(s.upfrontNum) ? s.upfrontNum : NaN,
     monthly: isFinite(s.monthlyNum) ? s.monthlyNum : numOf(s.monthly),
+    fin: s.finSafety || '—',
     annual: isFinite(s.annualNum) ? s.annualNum : numOf(s.annualCost),
     growth: isFinite(s.growthNum) ? s.growthNum : numOf(s.breakevenGrowth),
-    score: numOf(s.score)
+    score: numOf(s.score),
+    breakeven: isFinite(s.breakevenNum) ? s.breakevenNum : NaN,
+    scen: (s.scenNums && s.scenNums.length === 3) ? s.scenNums.map(function (x) { return isFinite(x) ? x : NaN; }) : [NaN, NaN, NaN],
+    downPct: isFinite(s.downPctNum) ? s.downPctNum : NaN,
+    holdYears: isFinite(s.holdYears) ? s.holdYears : NaN,
+    personaIdx: isFinite(s.personaIdx) ? s.personaIdx : NaN
   };
 }
-function pkText(saved) {
-  if (!saved || saved.length < 2) return '';
-  var a = savedNums(saved[0]), b = savedNums(saved[1]);
+function pkRow(label, items, get, fmt, dir, thr, diffFmt, sub) {
+  var vals = items.map(get);
+  var cells = vals.map(function (v, i) {
+    return { v: fmt(v, items[i]), sub: sub ? sub(v, items[i]) : '', best: false };
+  });
+  var win = -1, spread = NaN;
+  if (dir && vals.every(isFinite)) {
+    var bestVal = dir === 'low' ? Math.min.apply(null, vals) : Math.max.apply(null, vals);
+    var worstVal = dir === 'low' ? Math.max.apply(null, vals) : Math.min.apply(null, vals);
+    spread = Math.abs(worstVal - bestVal);
+    if (spread < thr) {
+      cells.forEach(function (c) { c.sub = c.sub ? c.sub + ' · 相近' : '相近'; });
+    } else {
+      win = vals.indexOf(bestVal);
+      var sorted = vals.slice().sort(function (x, y) { return dir === 'low' ? x - y : y - x; });
+      cells[win].best = true;
+      cells[win].sub = (dir === 'low' ? '低' : '高') + diffFmt(Math.abs(sorted[0] - sorted[1]));
+      cells.forEach(function (c, i) {
+        if (i !== win && vals.length > 2) c.sub = (dir === 'low' ? '高' : '低') + diffFmt(Math.abs(vals[i] - bestVal));
+      });
+    }
+  }
+  return { label: label, cells: cells, win: win, spread: spread };
+}
+function pkTable(saved) {
+  if (!saved || saved.length < 2) return null;
+  var items = saved.map(savedNums);
+  function diff(key) {
+    var vs = items.map(function (x) { return x[key]; }).filter(isFinite);
+    return vs.length > 1 && vs.some(function (v) { return v !== vs[0]; });
+  }
+  var warn = (diff('downPct') || diff('holdYears') || diff('personaIdx'))
+    ? '测算条件不同，部分指标不可直接比较' : '';
+  var wan2 = function (v) { return isFinite(v) ? v.toFixed(2) + '万' : '—'; };
+  var rows = [
+    pkRow('结论', items, function (x) { return x.verdict; }, function (v) { return v; }),
+    pkRow('红线', items, function (x) { return x.red; }, function (v) { return v; }),
+    pkRow('总价', items, function (x) { return x.price; }, wan2, null, 0, null,
+      function (v, x) { return isFinite(x.unit) ? Math.round(x.unit).toLocaleString('zh-CN') + '元/㎡' : ''; }),
+    pkRow('首付及税费', items, function (x) { return x.upfront; }, wan2, 'low', 2,
+      function (d) { return d.toFixed(2) + '万'; }),
+    pkRow('月供', items, function (x) { return x.monthly; },
+      function (v) { return isFinite(v) ? Math.round(v).toLocaleString('zh-CN') + '元' : '—'; },
+      'low', 300, function (d) { return Math.round(d).toLocaleString('zh-CN') + '元'; }),
+    pkRow('财务安全', items, function (x) { return x.fin; }, function (v) { return v; }),
+    pkRow('年均真实成本', items, function (x) { return x.annual; },
+      function (v) { return isFinite(v) ? v.toFixed(2) + '万/年' : '—'; },
+      'low', 0.2, function (d) { return d.toFixed(2) + '万'; }),
+    pkRow('成本覆盖所需涨幅', items, function (x) { return x.growth; },
+      function (v) { return isFinite(v) ? v.toFixed(2) + '%' : '—'; },
+      'low', 0.2, function (d) { return d.toFixed(2) + '个百分点'; }),
+    pkRow('五维', items, function (x) { return x.score; },
+      function (v) { return isFinite(v) ? Math.round(v) + '分' : '—'; },
+      'high', 5, function (d) { return Math.round(d) + '分'; })
+  ];
+  var scenFmt = function (v) { return isFinite(v) ? (v > 0 ? '+' : '') + v.toFixed(2) + '万' : '—'; };
+  var moreRows = [
+    pkRow('成本覆盖价', items, function (x) { return x.breakeven; }, wan2),
+    pkRow('跌10%净盈亏', items, function (x) { return x.scen[0]; }, scenFmt),
+    pkRow('持平净盈亏', items, function (x) { return x.scen[1]; }, scenFmt),
+    pkRow('涨20%净盈亏', items, function (x) { return x.scen[2]; }, scenFmt)
+  ];
+  var labels = { '首付及税费': '首付及税费', '月供': '月供', '年均真实成本': '年均真实成本', '成本覆盖所需涨幅': '所需涨幅', '五维': '五维' };
+  var byWin = items.map(function () { return []; });
+  rows.forEach(function (r) {
+    if (r.win >= 0 && labels[r.label]) byWin[r.win].push(labels[r.label] + r.cells[r.win].sub);
+  });
   var parts = [];
-  if (isFinite(a.monthly) && isFinite(b.monthly) && a.monthly !== b.monthly) {
-    var low = a.monthly < b.monthly ? a : b;
-    parts.push(low.name + '月供低' + Math.abs(Math.round(a.monthly - b.monthly)).toLocaleString('zh-CN') + '元');
-  }
-  if (isFinite(a.annual) && isFinite(b.annual) && a.annual !== b.annual) {
-    var la = a.annual < b.annual ? a : b;
-    parts.push(la.name + '年均真实成本低' + Math.abs(a.annual - b.annual).toFixed(2) + '万/年');
-  }
-  if (isFinite(a.growth) && isFinite(b.growth) && a.growth !== b.growth) {
-    var lg = a.growth < b.growth ? a : b;
-    parts.push(lg.name + '成本覆盖所需涨幅要求低' + Math.abs(a.growth - b.growth).toFixed(2) + '个百分点');
-  }
-  if (isFinite(a.score) && isFinite(b.score) && a.score !== b.score) {
-    var hs = a.score > b.score ? a : b;
-    parts.push(hs.name + '五维高' + Math.abs(a.score - b.score) + '分');
-  }
-  if (!parts.length) return '两套关键数接近，结合实地看房与红线核实再定。';
-  var cheap = (isFinite(a.monthly) && isFinite(b.monthly)) ? (a.monthly <= b.monthly ? a : b) : a;
-  var quality = (isFinite(a.score) && isFinite(b.score)) ? (a.score >= b.score ? a : b) : b;
-  var tail = cheap.name === quality.name
-    ? '。' + cheap.name + '在成本与评分上都占优，仍建议核实红线后再定。'
-    : '。' + cheap.name + '适合预算紧、求现金流稳的家庭；' + quality.name + '适合更看重居住品质与学区地段的家庭。不简单断言哪套更好，看你家更看重什么。';
-  var head = saved.length > 2 ? '前两套PK：' : '两套PK：';
-  return head + parts.join('；') + tail;
+  items.forEach(function (x, i) { if (byWin[i].length) parts.push(x.name + '：' + byWin[i].join('、')); });
+  var redBad = items.filter(function (x) { return x.red === '不通过'; }).map(function (x) { return x.name; });
+  var note;
+  if (redBad.length) note = redBad.join('、') + '红线未通过，先核实或排除，再看其余指标。';
+  else if (!parts.length) note = '关键指标接近，结合实地看房与红线核实再定。';
+  else if (parts.length === 1) note = parts[0] + '，其余指标未占优；仍需核实红线后再定。';
+  else note = parts.join('；') + '。取舍看现金与月供空间，还是持有成本与房屋条件。';
+  return { warn: warn, heads: items.map(function (x) { return x.name; }), rows: rows, moreRows: moreRows, note: note };
 }
 // 结论四段动态说明：为什么是这个结论 / 主要风险 / 升级或核实条件 / 下一步建议
 function trimNum(x, d) {
@@ -933,12 +1000,25 @@ function renderDims(){
 function renderPersonas(){
   document.getElementById('personas').innerHTML=PERSONAS.map(function(p,i){return '<button class="'+(state.personaIdx===i?'on':'')+'" onclick="onPersona('+i+')">'+p.label+'</button>';}).join('');
 }
+
+var pkOpen=false;
+function togglePkMore(){pkOpen=!pkOpen;renderSaved();}
+function pkHtml(saved){
+  var pk=pkTable(saved); if(!pk)return '';
+  function rowHtml(r){return '<div class="pkrow"><div class="pklab">'+esc(r.label)+'</div>'+r.cells.map(function(c){
+    return '<div class="pkcell'+(c.best?' pkbest':'')+'"><div>'+esc(c.v)+'</div>'+(c.sub?'<div class="pksub">'+esc(c.sub)+'</div>':'')+'</div>';}).join('')+'</div>';}
+  return (pk.warn?'<div class="pkwarn">'+esc(pk.warn)+'</div>':'')
+    +'<div class="pkhead"><div class="pklab"></div>'+pk.heads.map(function(h){return '<div class="pkcell pkname">'+esc(h)+'</div>';}).join('')+'</div>'
+    +pk.rows.map(rowHtml).join('')
+    +(pkOpen?pk.moreRows.map(rowHtml).join(''):'')
+    +'<button class="pkmore" onclick="togglePkMore()">'+(pkOpen?'收起成本覆盖价与三档净盈亏':'展开成本覆盖价与三档净盈亏')+'</button>'
+    +'<div class="pknote">'+esc(pk.note)+'</div>';
+}
 function renderSaved(){
   var saved=state.saved;
   document.getElementById('savedCard').classList.toggle('hidden',!saved.length);
   document.getElementById('savedTitle').textContent='已保存对比（'+saved.length+' / 3）';
-  var pk=pkText(saved), pkEl=document.getElementById('pkText');
-  pkEl.textContent=pk; pkEl.classList.toggle('hidden',!pk);
+  document.getElementById('pkTable').innerHTML=pkHtml(saved);
   document.getElementById('savedList').innerHTML=saved.map(function(item){
     return '<div class="savedrow"><div><div class="savedname">'+esc(item.name)+'</div><div class="hint">'+esc(item.verdict)+' · 五维'+item.score+'分 · 月供'+esc(item.monthly)+' · 年均真实成本'+esc(item.annualCost)+' · 成本覆盖年均涨'+esc(item.breakevenGrowth)+'</div></div><button class="delbtn" onclick="delSaved('+item.id+')">删除</button></div>';
   }).join('');
@@ -1046,7 +1126,13 @@ function saveResult(){
     monthlyNum:isFinite(c.monthly)?Math.round(c.monthly):null,
     annualNum:isFinite(c.annualCost)?Number(c.annualCost.toFixed(2)):null,
     growthNum:isFinite(c.breakevenGrowth)?Number((c.breakevenGrowth*100).toFixed(2)):null,
-    priceNum:isFinite(c.price)?c.price:null,holdYears:state.holdYears,finSafety:_r.finSafety});
+    priceNum:isFinite(c.price)?c.price:null,holdYears:state.holdYears,finSafety:_r.finSafety,
+    upfrontNum:isFinite(c.upfront)?Number(c.upfront.toFixed(2)):null,
+    unitNum:isFinite(c.price)&&isFinite(c.area)&&c.area>0?Math.round(c.price*10000/c.area):null,
+    redLabel:state.reds.indexOf('fail')>=0?'不通过':state.reds.indexOf('wait')>=0?'待核实':'全通过',
+    breakevenNum:isFinite(c.breakeven)?Number(c.breakeven.toFixed(2)):null,
+    scenNums:c.scen?c.scen.map(function(x){return isFinite(x)?Number(x.toFixed(2)):null;}):null,
+    downPctNum:isFinite(c.downPct)?c.downPct:null,personaIdx:state.personaIdx});
   lsSet('savedResults',state.saved);renderSaved();toast('已保存');
 }
 function delSaved(id){state.saved=state.saved.filter(function(x){return x.id!==id;});lsSet('savedResults',state.saved);renderSaved();}
