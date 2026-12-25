@@ -1202,7 +1202,7 @@ function delSaved(id,confirmFirst){
 function genReportImage(){
   if(!_c||!_r.complete){toast('先填完必填项再生成');return;}
   var canvas=document.getElementById('reportCanvas'),ctx=canvas.getContext('2d');
-  var W=600,H=980;ctx.setTransform(2,0,0,2,0,0);
+  var W=600,H=1180;ctx.setTransform(2,0,0,2,0,0);
   ctx.fillStyle='#1F3864';ctx.fillRect(0,0,W,H);
   ctx.fillStyle='#ffffff';ctx.fillRect(24,24,W-48,H-48);
   ctx.fillStyle='#1F3864';ctx.font='bold 34px sans-serif';
@@ -1245,7 +1245,7 @@ function genReportImage(){
   ctx.fillStyle='#7a8794';ctx.font='20px sans-serif';
   ctx.fillText('口径：(利息+首付及税费机会成本-租金)/年限，',48,annY);
   ctx.fillText('物业费租房也要付，相对测算中抵消。非房价预测。',48,annY+30);
-  ctx.fillStyle='#1F3864';ctx.font='bold 25px sans-serif';ctx.fillText('有房有道 购房决策研究｜——先谈风险，再谈价值',48,H-92);
+  ctx.fillStyle='#1F3864';ctx.font='bold 22px sans-serif';ctx.fillText('有房有道 购房决策研究｜——先谈风险，再谈价值',48,H-92);
   ctx.fillStyle='#7a8794';ctx.font='20px sans-serif';
   ctx.fillText('假设测算，非房价预测；税费贷款以官方及银行审批为准。',48,H-56);
   var a=document.createElement('a');a.download='有房有道购房决策报告.png';a.href=canvas.toDataURL('image/png');a.click();
