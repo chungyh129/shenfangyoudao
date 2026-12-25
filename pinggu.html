@@ -77,7 +77,7 @@ input::placeholder{color:#9AA5B5}
 .contact{text-align:center;color:#1F3864;font-weight:700;margin:12px 0;cursor:pointer}
 .savedrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #eef1f5}
 .savedname{font-weight:700;color:#1F3864}.delbtn{color:#d64545;border:1px solid #f0c9c9;background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
-.floatbar{position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:536px;bottom:12px;z-index:20;background:#1F3864;color:#fff;border-radius:999px;padding:10px 16px;display:flex;justify-content:space-between;font-size:13px;font-weight:700;box-shadow:0 3px 12px rgba(31,56,100,.35)}
+.floatbar{white-space:nowrap;position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:536px;bottom:12px;z-index:20;background:#1F3864;color:#fff;border-radius:999px;padding:10px 16px;display:flex;justify-content:space-between;font-size:13px;font-weight:700;box-shadow:0 3px 12px rgba(31,56,100,.35)}
 .navrow{display:flex;gap:10px;margin:4px 0 12px}
 .navbtn{flex:1;text-align:center;background:#1F3864;color:#fff;font-weight:700;padding:12px 0;border-radius:999px;border:0;cursor:pointer;font-size:14px}
 .navbtn.ghost{background:#fff;color:#1F3864;border:1px solid #1F3864;flex:0 0 30%}
@@ -194,7 +194,7 @@ input::placeholder{color:#9AA5B5}
     <div class="hint">本报告根据用户填写的信息及当前测算参数生成，不构成房价预测、收益保证或交易建议。实际交易条件以核验结果为准。</div>
   </div>
   <div class="card hidden" id="savedCard"><div class="h" id="savedTitle"></div><div class="sum hidden" id="pkText"></div><div id="savedList"></div></div>
-  <div class="floatbar hidden" id="floatbar"><span>评价 <span id="floatVerdict"></span></span><span>月供 <span id="floatMonthly"></span></span><span>成本覆盖价 <span id="floatBreakeven"></span></span></div>
+  <div class="floatbar hidden" id="floatbar"><span>测算预览</span><span>月供 <span id="floatMonthly"></span></span><span>成本覆盖价 <span id="floatBreakeven"></span></span></div>
   <div class="navrow">
     <button class="navbtn ghost hidden" id="prevBtn" onclick="prevStep()">上一步</button>
     <button class="navbtn" id="nextBtn" onclick="nextStep()"></button>
