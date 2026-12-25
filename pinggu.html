@@ -1202,7 +1202,34 @@ function delSaved(id,confirmFirst){
 function genReportImage(){
   if(!_c||!_r.complete){toast('先填完必填项再生成');return;}
   var canvas=document.getElementById('reportCanvas'),ctx=canvas.getContext('2d');
-  var W=600,H=1180;ctx.setTransform(2,0,0,2,0,0);
+  var W=600;
+  // 预排版：先按各段字体量出行数与各段位置，算出内容末端再定画布高度，内容多高图多高，不写死高度
+  function wrap(text,font,maxLines){
+    ctx.font=font;
+    var out=[],cur='';
+    for(var i=0;i<text.length&&out.length<maxLines;i++){
+      if(ctx.measureText(cur+text[i]).width>W-96&&cur){out.push(cur);cur=text[i];}
+      else cur+=text[i];
+    }
+    if(cur&&out.length<maxLines)out.push(cur);
+    return out;
+  }
+  var headText=(state.form.name?state.form.name+' ':'')+(state.form.price||'—')+'万｜月供 '+_r.monthly+'｜成本覆盖价 '+_r.breakeven+'｜'+_r.verdict+'｜五维 '+_r.score+' 分';
+  var headLines=wrap(headText,'bold 23px sans-serif',2);
+  var lines=['五维评分：'+_r.score+' / 100','财务安全：'+_r.finSafety,'每月月供：'+_r.monthly,'年均真实成本：'+_r.annualCost,'成本覆盖价：'+_r.breakeven+'（年均涨 '+_r.breakevenGrowth+'）'];
+  if(_r.hasFund)lines.push('组合贷：公积金 '+_r.fundLoan+'（月供 '+_r.fundMonthly+'）+ 商贷 '+_r.commLoan+'（月供 '+_r.commMonthly+'）');
+  var lineRows=[];
+  lines.forEach(function(t){wrap(t,'25px sans-serif',3).forEach(function(row){lineRows.push(row);});});
+  var sumLines=wrap((_report&&_report.summary)||'','22px sans-serif',3);
+  var riskText=((_report&&_report.risks)||[]).slice(0,2).map(function(x,i){return (i+1)+'. '+x;}).join(' ');
+  var riskLines=wrap(riskText,'22px sans-serif',4);
+  var linesY=164+headLines.length*34+110;
+  var sumY=linesY+lineRows.length*46+8;
+  var riskY=sumY+38+sumLines.length*34+26;
+  var annY=riskY+38+riskLines.length*34+24;
+  var brandY=annY+72,noteY=brandY+34;
+  var H=annY+150;
+  canvas.width=W*2;canvas.height=H*2;ctx.setTransform(2,0,0,2,0,0);
   ctx.fillStyle='#1F3864';ctx.fillRect(0,0,W,H);
   ctx.fillStyle='#ffffff';ctx.fillRect(24,24,W-48,H-48);
   ctx.fillStyle='#1F3864';ctx.font='bold 34px sans-serif';
@@ -1210,44 +1237,27 @@ function genReportImage(){
   ctx.font='24px sans-serif';ctx.fillStyle='#44546a';
   ctx.fillText((state.form.name||'未命名房源')+' · 总价 '+(state.form.price||'—')+' 万 · 持有 '+state.holdYears+' 年',48,126);
   ctx.font='bold 23px sans-serif';ctx.fillStyle='#1F3864';
-  var headText=(state.form.name?state.form.name+' ':'')+(state.form.price||'—')+'万｜月供 '+_r.monthly+'｜成本覆盖价 '+_r.breakeven+'｜'+_r.verdict+'｜五维 '+_r.score+' 分';
-  var headLines=[],headCur='';
-  for(var hi=0;hi<headText.length&&headLines.length<2;hi++){if(ctx.measureText(headCur+headText[hi]).width>W-96&&headCur){headLines.push(headCur);headCur=headText[hi];}else headCur+=headText[hi];}
-  if(headCur&&headLines.length<2)headLines.push(headCur);
   headLines.forEach(function(tx,i){ctx.fillText(tx,48,164+i*34);});
   ctx.fillStyle=_r.verdictKey==='good'?'#2e9e5b':_r.verdictKey==='bad'?'#d64545':'#e8a13a';
   ctx.font='bold 56px sans-serif';ctx.fillText(_r.verdict,48,164+headLines.length*34+58);
-  ctx.fillStyle='#1F3864';
-  var lines=['五维评分：'+_r.score+' / 100','财务安全：'+_r.finSafety,'每月月供：'+_r.monthly,'年均真实成本：'+_r.annualCost,'成本覆盖价：'+_r.breakeven+'（年均涨 '+_r.breakevenGrowth+'）'];
-  if(_r.hasFund)lines.push('组合贷：公积金 '+_r.fundLoan+'（月供 '+_r.fundMonthly+'）+ 商贷 '+_r.commLoan+'（月供 '+_r.commMonthly+'）');
-  ctx.font='25px sans-serif';
-  var linesY=164+headLines.length*34+110;
-  lines.forEach(function(t,i){ctx.fillText(t,48,linesY+i*46);});
-  var sumY=linesY+lines.length*46+8;
-  ctx.fillStyle='#1F3864';ctx.font='bold 26px sans-serif';ctx.fillText('结论说明',48,sumY);
+  ctx.fillStyle='#1F3864';ctx.font='25px sans-serif';
+  lineRows.forEach(function(t,i){ctx.fillText(t,48,linesY+i*46);});
+  ctx.font='bold 26px sans-serif';ctx.fillText('结论说明',48,sumY);
   ctx.fillStyle='#44546a';ctx.font='22px sans-serif';
-  var sumText=(_report&&_report.summary)||'',sumLines=[],cur='';
-  for(var si=0;si<sumText.length&&sumLines.length<3;si++){
-    if(ctx.measureText(cur+sumText[si]).width>W-96&&cur){sumLines.push(cur);cur=sumText[si];}
-    else cur+=sumText[si];
-  }
-  if(cur&&sumLines.length<3)sumLines.push(cur);
   sumLines.forEach(function(t,i){ctx.fillText(t,48,sumY+38+i*34);});
-  var riskY=sumY+38+sumLines.length*34+26;
   ctx.fillStyle='#1F3864';ctx.font='bold 26px sans-serif';ctx.fillText('主要风险',48,riskY);
   ctx.fillStyle='#44546a';ctx.font='22px sans-serif';
-  var riskText=((_report&&_report.risks)||[]).slice(0,2).map(function(x,i){return (i+1)+'. '+x;}).join(' ');
-  var riskLines=[],riskCur='';
-  for(var ri=0;ri<riskText.length&&riskLines.length<4;ri++){if(ctx.measureText(riskCur+riskText[ri]).width>W-96&&riskCur){riskLines.push(riskCur);riskCur=riskText[ri];}else riskCur+=riskText[ri];}
-  if(riskCur&&riskLines.length<4)riskLines.push(riskCur);
   riskLines.forEach(function(tx,i){ctx.fillText(tx,48,riskY+38+i*34);});
-  var annY=riskY+38+riskLines.length*34+24;
   ctx.fillStyle='#7a8794';ctx.font='20px sans-serif';
   ctx.fillText('口径：(利息+首付及税费机会成本-租金)/年限，',48,annY);
   ctx.fillText('物业费租房也要付，相对测算中抵消。非房价预测。',48,annY+30);
-  ctx.fillStyle='#1F3864';ctx.font='bold 22px sans-serif';ctx.fillText('有房有道 购房决策研究｜——先谈风险，再谈价值',48,H-92);
+  ctx.fillStyle='#1F3864';
+  var brandText='有房有道 购房决策研究｜——先谈风险，再谈价值',brandSize=22;
+  ctx.font='bold '+brandSize+'px sans-serif';
+  while(ctx.measureText(brandText).width>W-96&&brandSize>14){brandSize--;ctx.font='bold '+brandSize+'px sans-serif';}
+  ctx.fillText(brandText,48,brandY);
   ctx.fillStyle='#7a8794';ctx.font='20px sans-serif';
-  ctx.fillText('假设测算，非房价预测；税费贷款以官方及银行审批为准。',48,H-56);
+  ctx.fillText('假设测算，非房价预测；税费贷款以官方及银行审批为准。',48,noteY);
   var a=document.createElement('a');a.download='有房有道购房决策报告.png';a.href=canvas.toDataURL('image/png');a.click();
   track('save_image');toast('报告图片已下载');
 }
