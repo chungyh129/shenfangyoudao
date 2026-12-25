@@ -699,47 +699,85 @@ function buildReport(c, v, d) {
       '近3月同小区同户型真实成交价，确认没有买贵。',
       '贷款额度、利率加点和放款时间，以银行审批为准。'
     ];
-  } else if (v.key === 'bad') {
-    condTitle = '什么变化才值得重新考虑';
-    if (redFailNames.length) condItems.push('红线「' + redFailNames.join('、') + '」彻底解决并书面核实后，再重新测算。');
-    if (c.score < 55) condItems.push('五维硬伤（' + (lowDims.map(function (x) { return x.name; }).join('、') || '低分维度') + '）有实质改善，或换一套评分更高的房源。');
-    if (isFinite(c.incomeRatio) && c.incomeRatio > 0.55) condItems.push('提高首付或拉长贷款年限，把月供占比降到40%以内。');
-    if (isFinite(c.breakevenGrowth) && c.breakevenGrowth > 0.035) condItems.push('总价谈下足够多（至少约 ' + cut + ' 万元量级）后重新测算，成本覆盖所需涨幅降到2%以内再谈。');
-    if (!condItems.length) condItems.push('否决项消除后重新测算，结论升级再继续。');
   } else {
-    var mkForm = function (p) { return Object.assign({}, d.form, { price: String(p),
+    condTitle = '什么条件变化后，结论可能改善';
+    var mkForm = function (over) { return Object.assign({}, d.form, {
       suite: d.suiteIdx === 0 ? 'first' : 'second', vat: d.vatIdx === 1 ? 'under2' : 'over2',
-      incomeTax: d.taxIdx === 1 ? 'taxed' : 'exempt', holdYears: d.holdYears }); };
+      incomeTax: d.taxIdx === 1 ? 'taxed' : 'exempt', holdYears: d.holdYears }, over || {}); };
+    var calcAt = function (over) { return calc(mkForm(over), d.personaIdx, d.dimScores, d.reds); };
+    var goodAt = function (over) { return verdictOf(calcAt(over)).key === 'good'; };
     var dimsDone2 = !d.dimChoice || d.dimChoice.every(function (x) { return x >= 0; });
+    var incomeVal = numOf(d.form.income);
+    var incomeFilled = isFinite(incomeVal) && incomeVal > 0;
+    var fundVal = numOf(d.form.fundLoan);
+    // 全部未达标项
+    var gaps = [];
+    if (c.score < 75) gaps.push('五维评分 ' + trimNum(c.score, 1) + ' 分（需≥75分）');
+    if (!isFinite(c.breakevenGrowth) || c.breakevenGrowth > 0.02) gaps.push('成本覆盖所需涨幅 ' + pct(c.breakevenGrowth, 2) + '（需≤2%）');
+    if (incomeFilled && isFinite(c.incomeRatio) && c.incomeRatio > 0.4) gaps.push('月供占家庭月收入 ' + pct(c.incomeRatio, 1) + '（需≤40%）');
+    var ratioOnly = dimsDone2 && !c.missing.length && !redFailNames.length && !redWaitNames.length &&
+      c.score >= 75 && isFinite(c.breakevenGrowth) && c.breakevenGrowth <= 0.02 &&
+      incomeFilled && isFinite(c.incomeRatio) && c.incomeRatio > 0.4;
+    // 谈价路径：15%内二分试算，代入完整判定真达标才展示
     var upgradePrice = NaN;
-    if (isFinite(c.price) && dimsDone2 && !c.missing.length) {
+    if (isFinite(c.price) && dimsDone2 && !c.missing.length && !redFailNames.length && !redWaitNames.length && c.score >= 75) {
       var lo = c.price * 0.85, hi = c.price;
-      if (verdictOf(calc(mkForm(lo), d.personaIdx, d.dimScores, d.reds)).key === 'good') {
+      if (goodAt({ price: String(lo) })) {
         for (var it = 0; it < 40; it++) { var mid = (lo + hi) / 2;
-          if (verdictOf(calc(mkForm(mid), d.personaIdx, d.dimScores, d.reds)).key === 'good') lo = mid; else hi = mid; }
+          if (goodAt({ price: String(mid) })) lo = mid; else hi = mid; }
         upgradePrice = lo;
       }
     }
-    condTitle = isFinite(upgradePrice) ? '什么情况下可以升级为值得优先考虑' : '什么情况下结论会改善';
-    if (isFinite(upgradePrice)) {
-      condItems.push('谈到约 ' + trimNum(upgradePrice) + ' 万元（谈下约 ' + trimNum(c.price - upgradePrice) + ' 万元）可升级为「值得优先考虑」。');
-    } else if (isFinite(c.price)) {
-      var blockers = [];
-      if (c.score < 75) blockers.push('五维评分 ' + trimNum(c.score, 1) + ' 分，距75分差 ' + trimNum(75 - c.score, 1) + ' 分，谈价不改变地段、学区、产品与流动性');
-      if (redWaitNames.length) blockers.push('红线待核实（' + redWaitNames.join('、') + '），核实通过前结论不升级');
-      if (!dimsDone2) blockers.push('五维评分尚未选完');
-      if (c.missing.length) blockers.push('必填项未填完（' + c.missing.join('、') + '）');
-      if (!blockers.length) blockers.push('谈下总价15%以内仍达不到升级门槛（月供占比需≤40%、成本覆盖所需涨幅需≤2%）');
-      condItems.push('谈价不能升级结论：' + blockers.join('；') + '。');
+    var pricePath = isFinite(upgradePrice)
+      ? '谈到约 ' + trimNum(upgradePrice) + ' 万元（谈下约 ' + trimNum(c.price - upgradePrice) + ' 万元，降幅约 ' + pct((c.price - upgradePrice) / c.price, 1) + '）可升级为「值得优先考虑」。' : '';
+    var cutText = '';
+    if (isFinite(c.price) && cut > 0 && c.price - cut > 0 && isFinite(c.monthly)) {
+      var cCut = calcAt({ price: String(c.price - cut) });
+      cutText = '谈下 ' + cut + ' 万元：月供少约 ' + Math.round(c.monthly - cCut.monthly) + ' 元，年均真实成本降约 ' + trimNum(c.annualCost - cCut.annualCost) + ' 万元，成本覆盖价降约 ' + trimNum(c.breakeven - cCut.breakeven) + ' 万元。';
     }
-    if (isFinite(c.price) && cut > 0 && c.price - cut > 0) {
-      var cCut = calc(mkForm(c.price - cut), d.personaIdx, d.dimScores, d.reds);
-      condItems.push('谈下 ' + cut + ' 万元：月供少约 ' + Math.round(c.monthly - cCut.monthly) + ' 元，年均真实成本降约 ' + trimNum(c.annualCost - cCut.annualCost) + ' 万元，成本覆盖价降约 ' + trimNum(c.breakeven - cCut.breakeven) + ' 万元。');
+    var fundHint = !(isFinite(fundVal) && fundVal > 0)
+      ? '公积金可贷额度尚未填写：先查清公积金可贷额再测算组合贷，不要按最高额度假设。' : '';
+    if (redFailNames.length || redWaitNames.length) {
+      // 红线未过/待核实：只写核实事项，不给升级路径
+      if (redFailNames.length) condItems.push('先核实并解决红线「' + redFailNames.join('、') + '」：一票否决项未解决前，结论不会改善，不要交定金。');
+      if (redWaitNames.length) condItems.push('先把待核实红线（' + redWaitNames.join('、') + '）全部核实通过：核实前不能评为「值得优先考虑」，核实不通过则为「不建议考虑」。');
+      if (cutText) condItems.push(cutText);
+    } else if (c.missing.length || !dimsDone2) {
+      if (c.missing.length) condItems.push('先补齐必填项（' + c.missing.join('、') + '），再看完整结论。');
+      if (!dimsDone2) condItems.push('五维评分尚未选完，选完后自动出明确结论。');
+      if (!incomeFilled) condItems.push('家庭月收入未填，月供负担未评估。');
+      if (cutText) condItems.push(cutText);
+    } else if (ratioOnly) {
+      condItems.push('当前只差月供负担一项：月供占家庭月收入 ' + pct(c.incomeRatio, 1) + '，高于40%参考线。以下任一条经重新测算可升级为「值得优先考虑」：');
+      if (pricePath) condItems.push(pricePath);
+      // 首付路径：二分提高首付比例，代入完整判定真达标才展示
+      var curDownPct = numOf(d.form.downPct);
+      if (isFinite(curDownPct) && curDownPct < 95 && calcAt({ downPct: '95' }).monthly <= 0.4 * incomeVal) {
+        // 先二分找月供占比刚达40%的首付比例，再代入完整判定验证（首付过高机会成本上升，涨幅可能反超2%）
+        var dLo = curDownPct, dHi = 95;
+        for (var dit = 0; dit < 40; dit++) { var dMid = (dLo + dHi) / 2;
+          if (calcAt({ downPct: String(dMid) }).monthly <= 0.4 * incomeVal) dHi = dMid; else dLo = dMid; }
+        var downAmt = c.price * dHi / 100;
+        if (isFinite(c.down) && downAmt > c.down && goodAt({ downPct: String(dHi) })) {
+          condItems.push('首付提高到约 ' + trimNum(downAmt) + ' 万元（多拿约 ' + trimNum(downAmt - c.down) + ' 万元）可升级为「值得优先考虑」；提高首付会减少可用现金，须保留至少6个月月供的现金储备。');
+        }
+      }
+      // 收入参考值：只写这套房对收入的要求，不写增加多少可升级
+      var needIncome = Math.ceil(c.monthly / 0.4 / 100) * 100;
+      if (goodAt({ income: String(needIncome) })) {
+        condItems.push('按40%参考线，这套房需可核实的家庭税后稳定月收入约 ' + needIncome.toLocaleString('zh-CN') + ' 元（你填的是 ' + Math.round(incomeVal).toLocaleString('zh-CN') + ' 元）；以可核实稳定收入为准，刚达到40%时财务安全仍为「偏紧」。');
+      }
+      if (fundHint) condItems.push(fundHint);
+      if (cutText) condItems.push(cutText);
+    } else {
+      // 五维或涨幅也卡：列全部缺口，不给收入数字
+      if (gaps.length) condItems.push('距「值得优先考虑」还差：' + gaps.join('；') + '。');
+      if (pricePath) condItems.push(pricePath);
+      condItems.push('只提高收入或首付改变不了结论：五维与成本覆盖门槛不达标时，月供负担降下来也不能升级为「值得优先考虑」，建议对比其他房源。');
+      if (!incomeFilled) condItems.push('家庭月收入未填，月供负担未评估。');
+      if (fundHint) condItems.push(fundHint);
+      if (cutText) condItems.push(cutText);
     }
-    if (lowDims.length) condItems.push('核实' + lowDims.slice(0, 2).map(function (x) { return x.name; }).join('和') + '的真实情况（如学位锁定无误、通勤实测达标、成交价确有折让），评分上调后重新测算。');
-    if (redWaitNames.length) condItems.push('把待核实红线（' + redWaitNames.join('、') + '）全部核实通过。');
-    if (!isFinite(c.incomeRatio)) condItems.push('补填家庭月收入，确认月供占比在40%以内、财务安全评级达标。');
-    if (c.missing.length) condItems.push('补齐必填项（' + c.missing.join('、') + '）后看完整结论。');
     if (!condItems.length) condItems.push('价格或评分有实质改善后重新测算。');
   }
   var next = v.key === 'good'
