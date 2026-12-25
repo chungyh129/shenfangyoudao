@@ -732,7 +732,7 @@ var OPT = [['income','家庭月收入（元）','选填，示例 30000'],['name'
 var OPT2 = [['agentPct','中介费（%）'],['investPct','首付理财年化（%）'],['sellPct','卖出费用（%）']];
 var EMPTY = { name:'', layout:'', area:'', price:'', deals:'', propFee:'', rent:'', income:'', downPct:'30', years:'30', rate:'3.05', agentPct:'2.5', investPct:'3', sellPct:'2.5', fundLoan:'0', fundRate:'2.6' };
 var state = { form:Object.assign({},EMPTY), personaIdx:0, dimScores:[14,10,14,10,14], dimChoice:[1,2,1,2,1],
-  reds:['pass','pass','pass','pass'], suiteIdx:0, vatIdx:0, taxIdx:0, holdYears:10, step:1, isExample:false,
+  reds:['wait','wait','wait','wait'], suiteIdx:0, vatIdx:0, taxIdx:0, holdYears:10, step:1, isExample:false,
   note:'灰色数字是示例，点框直接填你自己的；填完必填4项自动出结论。不用登录、不留手机号、数据只存在你手机里。', saved:[] };
 var _c=null,_v=null,_r={},_report=null;
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -765,7 +765,7 @@ function syncInputs(){['layRoom','layHall','layBath'].forEach(function(id){var e
   document.getElementById('suiteSel').value=String(state.suiteIdx);document.getElementById('vatSel').value=String(state.vatIdx);document.getElementById('taxSel').value=String(state.taxIdx);}
 function refresh(){
   var form=Object.assign({},state.form,{suite:state.suiteIdx===0?'first':'second',vat:state.vatIdx===1?'under2':'over2',incomeTax:state.taxIdx===1?'taxed':'exempt',holdYears:state.holdYears});
-  var c=calc(form,state.personaIdx,state.dimScores,state.reds), v=verdictOf(c);
+  var c=calc(form,state.personaIdx,state.dimScores,state.reds), v=verdictOf(c); var dimsDone=state.dimChoice.every(function(x){return x>=0;}); if(!dimsDone&&c.redFail===0)v={key:'warn',label:'信息不全'};
   var rep=buildReport(c,v,state);
   _c=c;_v=v;_report=rep;
   _r={ verdict:v.label, verdictKey:v.key, verdictNote:v.label==='值得优先考虑'?'当前条件下相对匹配':v.label==='谨慎，先核实风险'?'存在风险，建议进一步核验':v.label==='不建议考虑'?'当前条件下明显不匹配':'', complete:c.missing.length===0, report:rep,
@@ -880,7 +880,7 @@ function showView(name){
 }
 function startCalc(){showView('calc');}
 function loadExample(){
-  Object.assign(state,{form:Object.assign({},EXAMPLE),personaIdx:0,dimScores:[14,10,14,10,14],dimChoice:[1,2,1,2,1],step:4,
+  Object.assign(state,{form:Object.assign({},EXAMPLE),personaIdx:0,dimScores:[0,0,0,0,0],dimChoice:[-1,-1,-1,-1,-1],step:4,
     reds:['pass','pass','pass','pass'],suiteIdx:0,vatIdx:0,taxIdx:0,holdYears:10,isExample:true,
     note:'当前为示例数据（万科城380万），改任意数字即实时重算。'});
   syncInputs();refresh();showView('calc');
@@ -892,7 +892,7 @@ function continueLast(){
   else{var el=document.getElementById('savedCard');if(el)el.scrollIntoView();}
 }
 function clearAll(){
-  Object.assign(state,{form:Object.assign({},EMPTY),dimScores:[10,10,10,10,10],dimChoice:[2,2,2,2,2],step:1,
+  Object.assign(state,{form:Object.assign({},EMPTY),dimScores:[0,0,0,0,0],dimChoice:[-1,-1,-1,-1,-1],step:1,
     reds:['wait','wait','wait','wait'],suiteIdx:0,vatIdx:0,taxIdx:0,holdYears:10,isExample:false,
     note:'已清空：填入房源信息即可实时测算。'});
   lsDel('draftForm');syncInputs();refresh();window.scrollTo(0,0);
