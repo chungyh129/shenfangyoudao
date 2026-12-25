@@ -242,7 +242,7 @@ input::placeholder{color:#9AA5B5}
     <div class="li">月供占收入＞55%</div>
     <div class="li">成本覆盖所需涨幅＞3.5%</div>
     <div class="sub">谨慎，先核实风险</div>
-    <div class="li">不满足首选全部条件，也未触发不建议</div>
+    <div class="li">不满足「值得优先考虑」全部条件，也未触发不建议</div>
     <div class="sub">信息不全</div>
     <div class="li">必填未填完，不出结论</div>
   </div>
@@ -411,7 +411,7 @@ input::placeholder{color:#9AA5B5}
     <div class="li">不能，这是假设测算，不是预测</div>
     <div class="li">利率、租金、理财收益都是输入假设</div>
     <div class="li">帮你看清成本结构和底线</div>
-    <div class="li">最终决策结合实地看房、学位核实与一对一咨询</div>
+    <div class="li">最终决策结合实地看房与学位核实，建议线下核实</div>
   </div>
 
   <div class="btnrow"><button class="backbtn alt" onclick="showView('guide')">使用说明</button><button class="backbtn" onclick="showView('home')">回首页</button></div>
@@ -614,7 +614,7 @@ function trimNum(x, d) {
 function buildReport(c, v, d) {
   var dimIdx = d.dimScores.map(function (s, i) { return { s: s, i: i, name: DIMS[i].name }; });
   var lowDims = dimIdx.filter(function (x) { return x.s <= 10; }).sort(function (a, b) { return a.s - b.s; });
-  var highDims = dimIdx.filter(function (x) { return x.s >= 14; }).sort(function (a, b) { return b.s - a.s; });
+  var highDims = dimIdx.filter(function (x) { return x.s >= 17; }).sort(function (a, b) { return b.s - a.s; });
   var grade = c.score >= 75 ? '优秀' : c.score >= 60 ? '中规中矩' : c.score >= 55 ? '偏弱' : '硬伤明显';
   var redFailNames = REDLINES.filter(function (r, i) { return d.reds[i] === 'fail'; }).map(function (r) { return r.name; });
   var redWaitNames = REDLINES.filter(function (r, i) { return d.reds[i] === 'wait'; }).map(function (r) { return r.name; });
@@ -632,13 +632,17 @@ function buildReport(c, v, d) {
   var cashText = '月供 ' + yuan(c.monthly) + (isFinite(c.incomeRatio)
     ? '，占家庭月收入约 ' + pct(c.incomeRatio, 0) + (c.incomeRatio <= 0.4 ? '，在40%舒适线内' : c.incomeRatio <= 0.55 ? '，高于40%舒适线' : '，已超过55%压力线')
     : '（未填家庭月收入，月供占比待评估）');
+  var tightReasons = [];
+  if (isFinite(c.incomeRatio) && c.incomeRatio > 0.4) tightReasons.push('月供占比 ' + pct(c.incomeRatio, 0) + ' 高于40%舒适线');
+  if (isFinite(c.incomeRatioDown) && c.incomeRatioDown > 0.55) tightReasons.push('收入降30%后月供占比升至 ' + pct(c.incomeRatioDown, 0) + '，超过55%');
+  if (isFinite(c.netAssetDrop) && isFinite(c.down) && c.netAssetDrop < c.down * 0.5) tightReasons.push('房价跌10%后净资产 ' + trimNum(c.netAssetDrop) + ' 万元，低于首付一半（' + trimNum(c.down * 0.5) + ' 万元）');
   var finText = c.finSafety.key === 'safe' ? '财务安全评级「安全」，收入降30%或房价跌10%都不至于伤筋动骨'
-    : c.finSafety.key === 'tight' ? '财务安全评级「偏紧」，收入或房价一有风吹草动，现金流就会吃紧'
+    : c.finSafety.key === 'tight' ? '财务安全评级「偏紧」' + (tightReasons.length ? '：' + tightReasons.join('；') : '，收入或房价一有风吹草动，现金流就会吃紧')
     : c.finSafety.key === 'danger' ? '财务安全评级「危险」，月供压力或跌价后的净资产已经亮红灯'
     : '财务安全待评估（补填家庭月收入后显示）';
   var scoreText = '五维评分 ' + Math.round(c.score) + ' 分（' + grade + '）' + (lowDims.length
     ? '，' + lowDims.slice(0, 2).map(function (x) { return x.name; }).join('和') + '拉低了总分'
-    : highDims.length ? '，' + highDims.slice(0, 2).map(function (x) { return x.name; }).join('和') + '是明显长板，各维度无明显短板' : '');
+    : highDims.length ? '，' + highDims.slice(0, 2).map(function (x) { return x.name; }).join('和') + '是明显长板，各维度无明显短板' : '，各维度无明显长板，也无明显短板');
   var costText = '按' + c.holdYears + '年持有算，年均真实成本 ' + (isFinite(c.annualCost) ? c.annualCost.toFixed(2) : '—') + ' 万元，房价要涨到 ' + (isFinite(c.breakeven) ? c.breakeven.toFixed(2) : '—') + ' 万元、年均涨 ' + pct(c.breakevenGrowth, 2) + ' 才覆盖成本；' + flatText + '。';
   var why = [];
   if (c.missing.length && !redFailNames.length) {
@@ -646,13 +650,13 @@ function buildReport(c, v, d) {
     why.push('补齐必填项后，结论、成本覆盖线和财务安全评级会一次算清，再决定要不要继续谈。');
   } else if (v.key === 'good') {
     why.push('这套房总价 ' + trimNum(c.price) + ' 万元、' + trimNum(c.area, 0) + '㎡，' + cashText + '；' + finText + '。');
-    why.push(scoreText + '。' + costText + '成本覆盖门槛不高、现金流稳、房子本身过关，这是它能进首选的原因。');
+    why.push(scoreText + '。' + costText + '成本覆盖门槛不高、现金流稳、房子本身过关，这是它能评为「值得优先考虑」的原因。');
   } else if (v.key === 'bad') {
     why.push('先说否决项：' + triggers.join('；') + '。触发任意一项，结论就是不建议考虑，价格再便宜也要先解决这一项。');
     why.push('这套房总价 ' + trimNum(c.price) + ' 万元、' + trimNum(c.area, 0) + '㎡，' + cashText + '；' + finText + '。' + scoreText + '。' + costText);
   } else {
     why.push('这套房总价 ' + trimNum(c.price) + ' 万元、' + trimNum(c.area, 0) + '㎡，' + cashText + '；' + finText + '。');
-    var drag = lowDims.length ? '但' + scoreText + '。' : '但' + scoreText + '，离首选的75分还有距离。';
+    var drag = lowDims.length ? '但' + scoreText + '。' : '但' + scoreText + '，离「值得优先考虑」的75分还有距离。';
     why.push(drag + costText + '也就是说，这套房能买，但买入价和房子本身还没有留出足够的安全边际。');
   }
   var DIM_RISK = [
@@ -666,7 +670,7 @@ function buildReport(c, v, d) {
   redFailNames.forEach(function (n) { riskPool.push({ p: 0, t: '红线「' + n + '」未通过：一票否决项没解决前，不要交定金、不要签约。' }); });
   lowDims.forEach(function (x) { riskPool.push({ p: 1, t: DIM_RISK[x.i] }); });
   if (c.finSafety.key === 'danger') riskPool.push({ p: 1, t: '财务安全危险：月供占比 ' + pct(c.incomeRatio, 0) + '，收入降30%后升至 ' + pct(c.incomeRatioDown, 0) + '，房价跌10%后净资产 ' + trimNum(c.netAssetDrop) + ' 万元，抗风险余量不足。' });
-  else if (c.finSafety.key === 'tight') riskPool.push({ p: 2, t: '财务安全偏紧：月供占比 ' + pct(c.incomeRatio, 0) + '，收入降30%后升至 ' + pct(c.incomeRatioDown, 0) + '，建议留足6个月以上月供的现金储备。' });
+  else if (c.finSafety.key === 'tight') riskPool.push({ p: 2, t: '财务安全偏紧：' + (tightReasons.length ? tightReasons.join('；') : '月供占比 ' + pct(c.incomeRatio, 0)) + '，建议留足6个月以上月供的现金储备。' });
   else if (isFinite(c.incomeRatio) && c.incomeRatio > 0.4) riskPool.push({ p: 2, t: '月供占比 ' + pct(c.incomeRatio, 0) + ' 高于40%舒适线，日常开支和应急储备会被压缩。' });
   if (isFinite(c.breakevenGrowth) && c.breakevenGrowth > 0.02) riskPool.push({ p: 2, t: '成本覆盖门槛不低：年均涨 ' + pct(c.breakevenGrowth, 2) + ' 才不亏，不能把上涨当必然，买入价要留安全边际。' });
   else if (isFinite(c.breakevenGrowth) && c.breakevenGrowth > 0.015 && v.key !== 'good') riskPool.push({ p: 3, t: '成本覆盖门槛不低：年均涨 ' + pct(c.breakevenGrowth, 2) + ' 才不亏，深圳二手房价格刚企稳，不能把上涨当必然。' });
@@ -696,8 +700,18 @@ function buildReport(c, v, d) {
     if (isFinite(c.breakevenGrowth) && c.breakevenGrowth > 0.035) condItems.push('总价谈下足够多（至少约 ' + cut + ' 万元量级）后重新测算，成本覆盖所需涨幅降到2%以内再谈。');
     if (!condItems.length) condItems.push('否决项消除后重新测算，结论升级再继续。');
   } else {
-    condTitle = '什么情况下可以升级为首选';
-    if (isFinite(c.price)) condItems.push('谈下 ' + cut + ' 万元以上（总价 ' + trimNum(c.price - cut) + ' 万元以内），买入价留出安全边际，成本覆盖门槛随之降低。');
+    var cutUpgrades = false;
+    if (isFinite(c.price) && cut > 0 && c.price - cut > 0) {
+      var form2 = Object.assign({}, d.form, { price: String(c.price - cut),
+        suite: d.suiteIdx === 0 ? 'first' : 'second', vat: d.vatIdx === 1 ? 'under2' : 'over2',
+        incomeTax: d.taxIdx === 1 ? 'taxed' : 'exempt', holdYears: d.holdYears });
+      var dimsDone2 = !d.dimChoice || d.dimChoice.every(function (x) { return x >= 0; });
+      cutUpgrades = dimsDone2 && verdictOf(calc(form2, d.personaIdx, d.dimScores, d.reds)).key === 'good';
+    }
+    condTitle = cutUpgrades ? '什么情况下可以升级为值得优先考虑' : '什么情况下结论会改善';
+    if (isFinite(c.price)) condItems.push(cutUpgrades
+      ? '谈下 ' + cut + ' 万元以上（总价 ' + trimNum(c.price - cut) + ' 万元以内），按现评分重算可升级为「值得优先考虑」，买入价留出安全边际。'
+      : '谈下 ' + cut + ' 万元（总价 ' + trimNum(c.price - cut) + ' 万元以内）可降低成本覆盖门槛；按现评分重算尚不能升级为「值得优先考虑」，还需评分或核实项同步改善。');
     if (lowDims.length) condItems.push('核实' + lowDims.slice(0, 2).map(function (x) { return x.name; }).join('和') + '的真实情况（如学位锁定无误、通勤实测达标、成交价确有折让），评分上调后重新测算。');
     if (redWaitNames.length) condItems.push('把待核实红线（' + redWaitNames.join('、') + '）全部核实通过。');
     if (!isFinite(c.incomeRatio)) condItems.push('补填家庭月收入，确认月供占比在40%以内、财务安全评级达标。');
@@ -705,10 +719,10 @@ function buildReport(c, v, d) {
     if (!condItems.length) condItems.push('价格或评分有实质改善后重新测算。');
   }
   var next = v.key === 'good'
-    ? '按核实清单逐项确认无误后，可以进入谈价签约；谈价时守住成交价底线。这一项建议和顾问确认，我帮你复核成交价、学位和合同条款。'
+    ? '按核实清单逐项确认无误后，可以进入谈价签约；谈价时守住成交价底线。成交价、学位和合同条款建议线下核实。'
     : v.key === 'bad'
-      ? '先别交定金。把否决项逐个解决或换一套房源，重新测算结论升级后再谈。这一项建议和顾问确认，我帮你判断是解决、谈价还是直接放弃。'
-      : '先核实' + (lowDims.length ? lowDims.slice(0, 2).map(function (x) { return x.name; }).join('和') : '学位与成交价') + '，再谈价；谈不下来，优先看同预算下学区或价格更占优的房源对比。这一项建议和顾问确认，我帮你复核成交价和学位。';
+      ? '先别交定金。把否决项逐个解决或换一套房源，重新测算结论升级后再谈。解决、谈价还是直接放弃，建议线下核实后再定。'
+      : '先核实' + (lowDims.length ? lowDims.slice(0, 2).map(function (x) { return x.name; }).join('和') : '学位与成交价') + '，再谈价；谈不下来，优先看同预算下学区或价格更占优的房源对比。成交价和学位建议线下核实。';
   var summary = v.key === 'good'
     ? '五维 ' + Math.round(c.score) + ' 分' + (isFinite(c.incomeRatio) ? '、月供占比 ' + pct(c.incomeRatio, 0) : '') + '、成本覆盖年均涨 ' + pct(c.breakevenGrowth, 2) + '，现金流稳、成本覆盖门槛不高，核实清单无误可进入谈价。'
     : v.key === 'bad'
@@ -780,7 +794,7 @@ function refresh(){
     scen0:scenText(c.scen[0]),scen1:scenText(c.scen[1]),scen2:scenText(c.scen[2]),
     scen:c.scen.map(scenText),
     incomeRatio:pct(c.incomeRatio),incomeRatioDown:pct(c.incomeRatioDown),monthlyUp:yuan(c.monthlyUp),netAssetDrop:wan(c.netAssetDrop),
-    scoreGrade:(c.score>=75?'优秀':c.score>=60?'中规中矩':c.score>=55?'偏弱':'硬伤明显')+(function(){var idx=state.dimScores.map(function(s,i){return[s,i];}).sort(function(a,b){return a[0]-b[0];}).slice(0,2).filter(function(x){return x[0]<=10;}).map(function(x){return DIMS[x[1]].name;});return idx.length?' · '+idx.join('、')+'拉低总分，这一项建议和顾问确认':' · 各维度无明显短板';})(),
+    scoreGrade:(c.score>=75?'优秀':c.score>=60?'中规中矩':c.score>=55?'偏弱':'硬伤明显')+(function(){var idx=state.dimScores.map(function(s,i){return[s,i];}).sort(function(a,b){return a[0]-b[0];}).slice(0,2).filter(function(x){return x[0]<=10;}).map(function(x){return DIMS[x[1]].name;});return idx.length?' · '+idx.join('、')+'拉低总分，建议线下核实':' · 各维度无明显短板';})(),
     drop5:wan(isFinite(c.price)&&isFinite(c.loan)?c.price*0.95-c.loan:NaN),drop10:wan(c.netAssetDrop),
     drop15:wan(isFinite(c.price)&&isFinite(c.loan)?c.price*0.85-c.loan:NaN),drop20:wan(isFinite(c.price)&&isFinite(c.loan)?c.price*0.80-c.loan:NaN),
     warn:(function(){var f=state.form;
