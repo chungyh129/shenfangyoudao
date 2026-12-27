@@ -121,41 +121,54 @@ input::placeholder{color:#9AA5B5}
 .planconclq{flex:1;font-size:15.5px;font-weight:800}
 .planconcld{font-size:12.5px;opacity:.85;text-align:right}
 .footlink{background:none;border:0;color:#3a7bd5;font-size:14px;font-weight:700;cursor:pointer;padding:8px 12px}
+.brandcity{font-size:13px;font-weight:700;opacity:.85;margin-left:2px}
+.mainsub{letter-spacing:0}
+.lastcard.weak{background:none;color:#3a7bd5;font-size:13px;font-weight:700;text-align:center;padding:8px 0 0;margin:0}
+.previewbody{display:flex;gap:10px;align-items:stretch}.previewmetrics{flex:1;display:flex;flex-direction:column;gap:8px}
+.previewmetrics .previewitem{flex:1;display:flex;flex-direction:column;justify-content:center}
+.radarwrap{flex:0 0 168px;background:#fff;border-radius:6px;padding:4px 2px;text-align:center}
+.radartitle{font-size:12px;color:#667085}.radarv{font-size:16px;font-weight:800;color:#1F3864}
+.previewfoot{text-align:center;color:#3a7bd5;font-size:13.5px;font-weight:700;padding:10px 0 2px}
+.flow{display:flex;align-items:stretch;gap:4px;flex-wrap:wrap}
+.flownode{flex:1 1 20%;min-width:104px;background:#F4F6FA;border-radius:8px;padding:10px 6px;text-align:center;font-size:14px;font-weight:800;color:#1F3864;display:flex;align-items:center;justify-content:center}
+.flownode.concl{background:#1F3864;color:#fff}
+.flowarrow{align-self:center;color:#98A5B8;font-weight:800}
+.footlinks{display:flex;justify-content:center;align-items:center}
 </style>
 </head>
 <body>
 
 <div class="page" id="view-home">
   <div class="hero">
-    <div class="brandrow"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#A9D0C5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-6px;margin-right:6px"><path d="M6 20 L24 6 L42 20"/><path d="M13 26 H35 M13 34 H35 M13 42 H27"/></svg><span class="brandname">有房有道</span><span class="brandtag">深圳政策 · 2026年12月更新</span></div>
+    <div class="brandrow"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#A9D0C5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-6px;margin-right:6px"><path d="M6 20 L24 6 L42 20"/><path d="M13 26 H35 M13 34 H35 M13 42 H27"/></svg><span class="brandname">有房有道</span><span class="brandcity">· 深圳</span></div>
     <div class="maintitle">买房之前，算清三笔账</div>
-    <div class="mainsub">买入·持有·卖出</div>
+    <div class="mainsub">买入成本 · 持有费用 · 卖出盈亏</div>
   </div>
   <div class="card actioncard">
-    <div class="lastcard hidden" id="lastCard" onclick="continueLast()"></div>
     <button class="mainbtn" onclick="startCalc()">开始测算 →</button>
     <div class="btnsub">约3分钟 · 免登录 · 数据仅存本地</div>
+    <div class="lastcard weak hidden" id="lastCard" onclick="continueLast()"></div>
   </div>
   <div class="card">
     <div class="previewcard" onclick="loadExample()">
-      <div class="previewhead"><span class="previewtag">示例</span><span class="previewtitle">购房决策报告长这样</span><span class="previewgo">查看 ›</span></div>
+      <div class="previewhead"><span class="previewtag">示例</span><span class="previewtitle">购房决策报告长这样</span></div>
       <div class="previewpremise">示例房源：总价380万 · 89㎡ · 首付三成 · 贷款30年</div><div class="previewverdict">谨慎，先核实风险</div>
-      <div class="previewgrid">
-        <div class="previewitem"><div class="previewk">月供</div><div class="previewv">11,287元</div></div>
-        <div class="previewitem"><div class="previewk">年均真实成本</div><div class="previewv">4.98万/年</div></div>
-        <div class="previewitem"><div class="previewk">五维评分</div><div class="previewv">62/100</div></div>
+      <div class="previewbody">
+        <div class="previewmetrics">
+          <div class="previewitem"><div class="previewk">月供</div><div class="previewv">11,287元</div></div>
+          <div class="previewitem"><div class="previewk">相对租房多花</div><div class="previewv">4.98万/年</div></div>
+        </div>
+        <div class="radarwrap"><div class="radartitle">五维评分</div><svg width="164" height="150" viewBox="0 0 168 150"><g stroke="#DDE3EC"><line x1="84" y1="76" x2="84.0" y2="28.0"/><line x1="84" y1="76" x2="129.7" y2="61.2"/><line x1="84" y1="76" x2="112.2" y2="114.8"/><line x1="84" y1="76" x2="55.8" y2="114.8"/><line x1="84" y1="76" x2="38.3" y2="61.2"/></g><polygon points="84.0,28.0 129.7,61.2 112.2,114.8 55.8,114.8 38.3,61.2" fill="none" stroke="#C4CEDD"/><polygon points="84.0,42.4 106.8,68.6 103.7,103.2 69.9,95.4 52.0,65.6" fill="rgba(230,126,34,.32)" stroke="#E67E22" stroke-width="1.6"/><circle cx="84" cy="76" r="2.6" fill="#98A5B8"/><g font-size="10.5" fill="#44546a"><text x="84" y="14" text-anchor="middle">地段通勤 14</text><text x="136" y="66">学区 10</text><text x="112" y="146">产品 14</text><text x="30" y="146">价格 10</text><text x="2" y="66">流动性 14</text></g></svg><div class="radarv">62/100</div></div>
       </div>
+      <div class="previewfoot">看完整示例报告 ›</div>
     </div>
-    <div class="hint">测算基于用户输入和模型假设，不构成房价预测、收益保证或购房/投资建议。</div>
+    <div class="hint">模型测算，非房价预测或投资建议。</div>
   </div>
   <div class="card">
     <div class="h">测完你会看到</div>
-    <div class="planrow"><span class="planlab">买入</span><span class="planq">买入要花多少？</span><span class="pland">首付 · 月供 · 税费</span></div>
-    <div class="planrow"><span class="planlab">持有</span><span class="planq">收入扛不扛得住？</span><span class="pland">月供占收入</span></div>
-    <div class="planrow"><span class="planlab">卖出</span><span class="planq">卖多少不亏？</span><span class="pland">要涨多少</span></div>
-    <div class="planconcl"><span class="planconcllab">结论</span><span class="planconclq">值不值得买</span><span class="planconcld">五维打分和结论</span></div>
+    <div class="flow"><div class="flownode">买入要花多少？</div><div class="flowarrow">→</div><div class="flownode">收入扛不扛得住？</div><div class="flowarrow">→</div><div class="flownode">卖多少不亏？</div><div class="flowarrow">→</div><div class="flownode concl">值不值得买？</div></div>
   </div>
-  <div class="footer"><div class="trustline">有房有道｜购房决策研究　——先看风险，再算价值</div><button class="footlink" onclick="showView('help')">使用与测算说明 ›</button></div>
+  <div class="footer"><div class="trustline">有房有道｜购房决策研究　——先看风险，再算价值</div><div class="footlinks"><button class="footlink" onclick="showView('help');setTimeout(function(){scrollToId('use')},50)">测算怎么用</button><span class="linkdot">｜</span><button class="footlink" onclick="showView('help');setTimeout(function(){scrollToId('calc')},50)">算法与数据口径</button></div></div>
 </div>
 
 
@@ -194,8 +207,8 @@ input::placeholder{color:#9AA5B5}
     <div class="row"><span><span class="hy"></span>年贷款利息</span><span data-r="interest10"></span></div>
     <div class="row"><span><span class="hy"></span>年物业费</span><span data-r="prop10"></span></div>
     <div class="row"><span>同等房租<span class="hy"></span>年</span><span>− <span data-r="rent10"></span></span></div>
-    <div class="annualnote">关键指标 · 年均真实成本（越低越划算）</div><div class="big" data-r="annualCost"></div>
-    <div class="hint center">年均真实成本 <span data-r="annualMonth"></span>（相对租房每年多花）</div>
+    <div class="annualnote">关键指标 · 相对租房多花（越低越划算）</div><div class="big" data-r="annualCost"></div>
+    <div class="hint center">相对租房多花 <span data-r="annualMonth"></span></div>
     <div class="hint">口径：（利息+首付及税费机会成本−同等租金）÷持有年限，不含本金与房价涨跌；契税、中介费仅计入机会成本基数。</div>
     <div class="sub">退出账（三档情景+成本覆盖线）</div>
     <div class="row"><span><span class="hy"></span>年已还本金</span><span data-r="principalPaid"></span></div>
@@ -221,7 +234,7 @@ input::placeholder{color:#9AA5B5}
     <div class="hint hidden" id="exHint"></div>
     <div class="keys">
       <div class="key"><div class="k">月供</div><div class="v" data-r="monthly"></div></div>
-      <div class="key"><div class="k">年均真实成本</div><div class="v" data-r="annualCost"></div></div>
+      <div class="key"><div class="k">相对租房多花</div><div class="v" data-r="annualCost"></div></div>
       <div class="key"><div class="k">成本覆盖所需涨幅</div><div class="v" data-r="breakevenGrowth"></div></div>
       <div class="key"><div class="k">五维评分</div><div class="v"><span data-r="score"></span> / 100</div></div>
       <div class="key"><div class="k">财务安全 <span class="q" onclick="tip('finSafety')">?</span></div><div class="v" id="finSafetyVal"></div></div>
@@ -269,6 +282,7 @@ input::placeholder{color:#9AA5B5}
     <div class="h">使用与测算说明</div>
     <div class="p"><span class="b">这个工具做什么？</span></div>
     <div class="p">帮你算清一套房值不值得买：要掏多少钱、每月还多少、持有成本多高、涨多少才覆盖成本，最后给出明确结论。</div>
+    <div class="p"><span class="b">深圳政策口径</span>：2026年12月更新（契税、增值税、公积金等以主管部门、银行与公积金中心核定为准，算法细节见下方「怎么算」）。</div>
     <div class="p"><span class="b">怎么用？四步，约3分钟</span></div>
     <div class="p">1. 点「开始测算」，填3个必填数：总价、面积、同地段月租。物业费选填（仅展示持有期物业支出，租房也要付，相对测算中抵消，不计入年均真实成本），其他有默认值，知道多少填多少。</div>
     <div class="p">2. 回答红线和五维选择题（通勤、学区、产品、价格、流动性）。</div>
