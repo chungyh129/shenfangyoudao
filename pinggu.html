@@ -164,13 +164,29 @@ input::placeholder{color:#9AA5B5}
 .savedhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .savedhead .h{margin-bottom:0}
 .savedhintinline{font-size:12px;color:#7a8794}
+
+/* test26 */
+.brandrow{justify-content:space-between}
+.brandleft{display:flex;align-items:center}
+.brandcity{font-size:13px;font-weight:700;opacity:.9;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:2px 10px;margin-left:0}
+.maintitle{text-align:center}
+.previewcard{padding:8px 10px}
+.previewhead{gap:7px}
+.previewtitle{flex:1}
+.previewgo{font-size:13px;font-weight:700;color:#3a7bd5;white-space:nowrap}
+.previewpremise{margin-top:5px}
+.previewverdict{font-size:16px;margin:3px 0 5px}
+.previewitem{padding:5px 4px}
+.previewv{font-size:15px}
+.radarwrap{flex:0 0 128px}
+.causaldown{display:flex;justify-content:space-around;color:#1F3864;font-size:20px;font-weight:900;line-height:1;margin:4px 0 5px}
 </style>
 </head>
 <body>
 
 <div class="page" id="view-home">
   <div class="hero">
-    <div class="brandrow"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#A9D0C5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-6px;margin-right:6px"><path d="M6 20 L24 6 L42 20"/><path d="M13 26 H35 M13 34 H35 M13 42 H27"/></svg><span class="brandname">有房有道</span><span class="brandcity">· 深圳</span></div>
+    <div class="brandrow"><span class="brandleft"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#A9D0C5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-6px;margin-right:6px"><path d="M6 20 L24 6 L42 20"/><path d="M13 26 H35 M13 34 H35 M13 42 H27"/></svg><span class="brandname">有房有道</span></span><span class="brandcity">深圳版</span></div>
     <div class="maintitle">买房之前，算清三笔账</div>
     <div class="mainsub"><span>买入成本</span><span>持有费用</span><span>卖出盈亏</span></div>
   </div>
@@ -181,22 +197,21 @@ input::placeholder{color:#9AA5B5}
   </div>
   <div class="card">
     <div class="previewcard" onclick="loadExample()">
-      <div class="previewhead"><span class="previewtag">示例</span><span class="previewtitle">购房决策报告长这样</span></div>
+      <div class="previewhead"><span class="previewtag">示例</span><span class="previewtitle">购房决策报告长这样</span><span class="previewgo">看完整示例报告 ›</span></div>
       <div class="previewpremise">示例房源：总价380万 · 89㎡ · 首付三成 · 贷款30年</div><div class="previewverdict">谨慎，先核实风险</div>
       <div class="previewbody">
         <div class="previewmetrics">
           <div class="previewitem"><div class="previewk">月供</div><div class="previewv">11,287元</div></div>
           <div class="previewitem"><div class="previewk">相对租房多花</div><div class="previewv">4.98万/年</div></div>
         </div>
-        <div class="radarwrap"><div class="radartitle">五维评分</div><svg width="138" height="126" viewBox="0 0 168 150"><g stroke="#DDE3EC"><line x1="84" y1="76" x2="84.0" y2="28.0"/><line x1="84" y1="76" x2="129.7" y2="61.2"/><line x1="84" y1="76" x2="112.2" y2="114.8"/><line x1="84" y1="76" x2="55.8" y2="114.8"/><line x1="84" y1="76" x2="38.3" y2="61.2"/></g><polygon points="84.0,28.0 129.7,61.2 112.2,114.8 55.8,114.8 38.3,61.2" fill="none" stroke="#C4CEDD"/><polygon points="84.0,42.4 106.8,68.6 103.7,103.2 69.9,95.4 52.0,65.6" fill="rgba(230,126,34,.32)" stroke="#E67E22" stroke-width="1.6"/><circle cx="84" cy="76" r="2.6" fill="#98A5B8"/><g font-size="10.5" fill="#44546a"><text x="84" y="14" text-anchor="middle">地段通勤 14</text><text x="136" y="66">学区 10</text><text x="112" y="146">产品 14</text><text x="30" y="146">价格 10</text><text x="2" y="66">流动性 14</text></g></svg><div class="radarv">62/100</div></div>
+        <div class="radarwrap"><div class="radartitle">五维评分</div><svg width="124" height="113" viewBox="0 0 168 150"><g stroke="#DDE3EC"><line x1="84" y1="76" x2="84.0" y2="28.0"/><line x1="84" y1="76" x2="129.7" y2="61.2"/><line x1="84" y1="76" x2="112.2" y2="114.8"/><line x1="84" y1="76" x2="55.8" y2="114.8"/><line x1="84" y1="76" x2="38.3" y2="61.2"/></g><polygon points="84.0,28.0 129.7,61.2 112.2,114.8 55.8,114.8 38.3,61.2" fill="none" stroke="#C4CEDD"/><polygon points="84.0,42.4 106.8,68.6 103.7,103.2 69.9,95.4 52.0,65.6" fill="rgba(230,126,34,.32)" stroke="#E67E22" stroke-width="1.6"/><circle cx="84" cy="76" r="2.6" fill="#98A5B8"/><g font-size="10.5" fill="#44546a"><text x="84" y="14" text-anchor="middle">地段通勤 14</text><text x="136" y="66">学区 10</text><text x="112" y="146">产品 14</text><text x="30" y="146">价格 10</text><text x="2" y="66">流动性 14</text></g></svg><div class="radarv">62/100</div></div>
       </div>
-      <div class="previewfoot">看完整示例报告 ›</div>
     </div>
     <div class="hint">模型测算，非房价预测或投资建议。</div>
   </div>
   <div class="card">
     <div class="h">测完你会看到</div>
-    <div class="causal3"><div class="flownode">买入要花多少？</div><div class="flownode">收入扛不扛得住？</div><div class="flownode">卖多少不亏？</div></div><div class="causaldown">↓ &nbsp;三笔账综合&nbsp; ↓</div><div class="causalconcl">值不值得买？<small>五维打分和结论</small></div>
+    <div class="causal3"><div class="flownode">买入要花多少</div><div class="flownode">收入扛得住吗</div><div class="flownode">卖多少不亏</div></div><div class="causaldown"><span>▼</span><span>▼</span><span>▼</span></div><div class="causalconcl">值不值得买？<small>五维打分和结论</small></div>
   </div>
   <div class="footer"><div class="trustline">有房有道｜购房决策研究　——先看风险，再算价值</div><div class="footlinks"><button class="footlink" onclick="showView('help');setTimeout(function(){scrollToId('use')},50)">测算怎么用</button><span class="linkdot">｜</span><button class="footlink" onclick="showView('help');setTimeout(function(){scrollToId('calc')},50)">算法与数据口径</button></div></div>
 </div>
