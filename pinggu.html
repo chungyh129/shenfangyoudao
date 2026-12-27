@@ -10,7 +10,7 @@
 .hero,.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 6px rgba(31,56,100,.08)}
 .hero{background:#1F3864;color:#fff}.brandrow{display:flex;justify-content:space-between;align-items:center}
 .brandname{font-size:17px;font-weight:800}.brandtag{font-size:12px;opacity:.8}
-.maintitle{font-size:26px;font-weight:800;margin:18px 0 8px}.mainsub{font-size:16px;line-height:1.6;opacity:.92;margin-bottom:4px;letter-spacing:3px}
+.maintitle{font-size:26px;font-weight:800;margin:18px 0 8px}.mainsub{font-size:15px;line-height:1.5;opacity:.92;margin-bottom:2px;letter-spacing:1px}
 .lastcard{background:#E8EDF5;color:#1F3864;border-radius:7px;padding:9px 11px;font-weight:700;margin-bottom:10px;cursor:pointer}
 .mainbtn{background:#2e9e5b;color:#fff;font-size:18px;font-weight:800;text-align:center;padding:14px 6px;border-radius:999px;cursor:pointer;border:0;width:100%}
 .mainbtnsub{display:block;font-size:12px;font-weight:400;opacity:.9;margin-top:3px}
@@ -112,31 +112,31 @@ input::placeholder{color:#9AA5B5}
 .previewitem{flex:1;background:#fff;border-radius:6px;padding:9px 4px;text-align:center}
 .previewk{font-size:12px;color:#667085}
 .previewv{font-size:16px;font-weight:800;color:#1F3864;margin-top:3px}
+.planrow{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #E5E9F0}
+.planlab{flex:0 0 36px;font-size:13.5px;font-weight:800;color:#1F3864}
+.planq{flex:1;font-size:15.5px;font-weight:700;color:#1A2233}
+.pland{font-size:12.5px;color:#667085;text-align:right}
+.planconcl{display:flex;align-items:center;gap:10px;background:#1F3864;color:#fff;border-radius:7px;padding:10px;margin-top:10px}
+.planconcllab{flex:0 0 36px;font-size:13.5px;font-weight:800;opacity:.85}
+.planconclq{flex:1;font-size:15.5px;font-weight:800}
+.planconcld{font-size:12.5px;opacity:.85;text-align:right}
+.footlink{background:none;border:0;color:#3a7bd5;font-size:14px;font-weight:700;cursor:pointer;padding:8px 12px}
 </style>
 </head>
 <body>
 
 <div class="page" id="view-home">
   <div class="hero">
-    <div class="brandrow"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#A9D0C5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-6px;margin-right:6px"><path d="M6 20 L24 6 L42 20"/><path d="M13 26 H35 M13 34 H35 M13 42 H27"/></svg><span class="brandname">有房有道</span><span class="brandtag">深圳版</span></div>
+    <div class="brandrow"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#A9D0C5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-6px;margin-right:6px"><path d="M6 20 L24 6 L42 20"/><path d="M13 26 H35 M13 34 H35 M13 42 H27"/></svg><span class="brandname">有房有道</span><span class="brandtag">深圳政策 · 2026年12月更新</span></div>
     <div class="maintitle">买房之前，算清三笔账</div>
-    <div class="mainsub">买入 · 持有 · 卖出</div>
+    <div class="mainsub">买入·持有·卖出</div>
   </div>
   <div class="card actioncard">
     <div class="lastcard hidden" id="lastCard" onclick="continueLast()"></div>
-    <div class="lastcard hidden" id="savedHomeCard" onclick="goSavedHome()"></div>
-    <button class="mainbtn" onclick="startCalc()">开始测算 →</button><div class="btnsub">约3分钟，填写房源与贷款信息，生成专业报告</div>
-    <div class="linkrow"><button class="exlink" onclick="showView('help')">使用与测算说明 ›</button></div>
-    <div class="privacyline">免登录 · 测算数据只存在你手机里</div>
+    <button class="mainbtn" onclick="startCalc()">开始测算 →</button>
+    <div class="btnsub">约3分钟 · 免登录 · 数据仅存本地</div>
   </div>
   <div class="card">
-    <div class="h">我们帮你算清楚四件事</div>
-    <div class="fourgrid">
-      <div class="four"><div class="fourt"><svg class="fouricon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg>买房成本</div><div class="fourd">首付、月供、税费</div></div>
-      <div class="four"><div class="fourt"><svg class="fouricon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>财务安全</div><div class="fourd">收入扛不扛得住月供</div></div>
-      <div class="four"><div class="fourt"><svg class="fouricon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M7 16l4-5 3 3 5-7"/></svg>资产表现</div><div class="fourd">卖多少不亏、要涨多少</div></div>
-      <div class="four"><div class="fourt"><svg class="fouricon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F3864" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12"/><path d="M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.5 3.5 0 0 0 5 0zM19 6l-2.5 6a3.5 3.5 0 0 0 5 0z"/></svg>买房评价</div><div class="fourd">五项打分和结论</div></div>
-    </div>
     <div class="previewcard" onclick="loadExample()">
       <div class="previewhead"><span class="previewtag">示例</span><span class="previewtitle">购房决策报告长这样</span><span class="previewgo">查看 ›</span></div>
       <div class="previewpremise">示例房源：总价380万 · 89㎡ · 首付三成 · 贷款30年</div><div class="previewverdict">谨慎，先核实风险</div>
@@ -148,7 +148,14 @@ input::placeholder{color:#9AA5B5}
     </div>
     <div class="hint">测算基于用户输入和模型假设，不构成房价预测、收益保证或购房/投资建议。</div>
   </div>
-  <div class="footer"><div class="trustline">有房有道｜购房决策研究　——先看风险，再算价值</div><div class="hint">内置深圳税费与公积金组合贷口径（2026年12月）</div></div>
+  <div class="card">
+    <div class="h">测完你会看到</div>
+    <div class="planrow"><span class="planlab">买入</span><span class="planq">买入要花多少？</span><span class="pland">首付 · 月供 · 税费</span></div>
+    <div class="planrow"><span class="planlab">持有</span><span class="planq">收入扛不扛得住？</span><span class="pland">月供占收入</span></div>
+    <div class="planrow"><span class="planlab">卖出</span><span class="planq">卖多少不亏？</span><span class="pland">要涨多少</span></div>
+    <div class="planconcl"><span class="planconcllab">结论</span><span class="planconclq">值不值得买</span><span class="planconcld">五维打分和结论</span></div>
+  </div>
+  <div class="footer"><div class="trustline">有房有道｜购房决策研究　——先看风险，再算价值</div><button class="footlink" onclick="showView('help')">使用与测算说明 ›</button></div>
 </div>
 
 
@@ -919,7 +926,7 @@ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 function lsGet(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
-function saveDraft(){lsSet('draftForm',{form:state.form,personaIdx:state.personaIdx,dimScores:state.dimScores,dimChoice:state.dimChoice,reds:state.reds,suiteIdx:state.suiteIdx,vatIdx:state.vatIdx,taxIdx:state.taxIdx,holdYears:state.holdYears});}
+function saveDraft(){lsSet('draftForm',{form:state.form,personaIdx:state.personaIdx,dimScores:state.dimScores,dimChoice:state.dimChoice,reds:state.reds,suiteIdx:state.suiteIdx,vatIdx:state.vatIdx,taxIdx:state.taxIdx,holdYears:state.holdYears,step:state.step});}
 function fieldHtml(f,req){if(f[0]==='layout'){var sel=function(id,n,def){var o='';for(var i=1;i<=n;i++)o+='<option value="'+i+'"'+(i===def?' selected':'')+'>'+i+'</option>';return '<select class="blue layoutpick" id="'+id+'">'+o+'</select>';};return '<div class="field"><label>户型</label><div class="layoutrow">'+sel('layRoom',7,3)+'<span>房</span>'+sel('layHall',4,2)+'<span>厅</span>'+sel('layBath',6,2)+'<span>卫</span></div></div>';}return '<div class="field"><label>'+f[1]+(req?'<span class="reqtag">（必填）</span>':'')+'</label><input class="'+(req?'green':'blue')+'" inputmode="decimal" data-key="'+f[0]+'" placeholder="'+(f[2]||'')+'" value="'+esc(state.form[f[0]])+'"></div>';}
 function buildFields(){
   document.getElementById('reqFields').innerHTML = REQ.map(function(f){return fieldHtml(f,true);}).join('');
@@ -1099,12 +1106,12 @@ function copyCompare(){copyText(compareSummary(),'已复制，可粘贴到家庭
 function renderLast(){
   var last='', draft=lsGet('draftForm'), saved=lsGet('savedResults')||[];
   if(draft&&draft.form&&parseFloat(draft.form.price)>0){
-    var form=Object.assign({},draft.form,{suite:draft.suiteIdx===1?'second':'first',vat:draft.vatIdx===1?'under2':'over2',incomeTax:draft.taxIdx===1?'taxed':'exempt',holdYears:draft.holdYears||10});
-    var c=calc(form,draft.personaIdx||0,draft.dimScores||[14,10,14,10,14],draft.reds||['pass','pass','pass','pass']);
-    last='上次测算：总价'+draft.form.price+'万 · 查看报告 ›';
+    last='我的测算：总价'+draft.form.price+'万 · 查看报告 ›';
+  }else if(saved.length){
+    var ls=saved[saved.length-1];
+    last='我的测算：'+(ls.priceNum?'总价'+ls.priceNum+'万':ls.name)+' · 查看报告 ›';
   }
   var el=document.getElementById('lastCard'); el.textContent=last; el.classList.toggle('hidden',!last);
-  var se=document.getElementById('savedHomeCard'); se.textContent=saved.length>=2?'我的房源对比（'+saved.length+'套） ›':saved.length===1?'已存1套，再存一套可对比 ›':''; se.classList.toggle('hidden',!saved.length);
 }
 function showView(name){
   if(name==='guide')name='help';
@@ -1121,7 +1128,14 @@ function loadExample(){
   syncInputs();refresh();showView('calc');
 }
 function continueLast(){
-  showView('calc');state.step=4;renderStep();window.scrollTo(0,0);
+  var draft=lsGet('draftForm');
+  if(draft&&draft.form&&parseFloat(draft.form.price)>0){
+    showView('calc');
+    var st=draft.step||state._draftStep||4; st=Math.max(1,Math.min(4,st));
+    state.step=st;renderStep();window.scrollTo(0,0);
+  }else{
+    goSavedHome();
+  }
 }
 function goSavedHome(){
   if(state.saved.length>=2){goCompare();return;}
@@ -1136,11 +1150,11 @@ function clearAll(){
 function nextStep(){
   if(state.step>=4){state.step=1;renderStep();window.scrollTo(0,0);return;}
   if(state.step===1&&_c&&_c.missing.length===0)track('fill_complete');
-  state.step++;if(state.step===4)track('report_generate');renderStep();
+  state.step++;if(state.step===4)track('report_generate');if(!state.isExample)saveDraft();renderStep();
   if(state.step===4)window.scrollTo(0,0);
   else{var el=document.getElementById('step'+state.step+(state.step===2?'a':state.step===3?'a':''));if(el)el.scrollIntoView();}
 }
-function prevStep(){if(state.step>1){state.step--;renderStep();window.scrollTo(0,0);}}
+function prevStep(){if(state.step>1){state.step--;if(!state.isExample)saveDraft();renderStep();window.scrollTo(0,0);}}
 function onRedBtn(i,v){state.reds[i]=v;refresh();saveDraft();}
 function shareTool(){var u=location.href;if(navigator.share){navigator.share({title:'有房有道购房测算',text:'买房之前，算清三笔账',url:u});}else if(navigator.clipboard){navigator.clipboard.writeText(u);alert('链接已复制，发给家人朋友测算');}}
 function onDimSlider(di,v){state.dimScores[di]=Number(v);refresh();saveDraft();}
@@ -1284,7 +1298,7 @@ function genReportImage(){
 (function init(){
   state.saved=lsGet('savedResults')||[];
   var draft=lsGet('draftForm');
-  if(draft&&draft.form){Object.assign(state,draft,{isExample:false,note:'已恢复上次填写（仅存本机），改任意数字即实时重算。'});}
+  if(draft&&draft.form){state._draftStep=draft.step;var dr=Object.assign({},draft);delete dr.step;Object.assign(state,dr,{isExample:false,note:'已恢复上次填写（仅存本机），改任意数字即实时重算。'});}
   buildFields();syncInputs();refresh();
 })();
 
