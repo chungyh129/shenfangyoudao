@@ -134,6 +134,36 @@ input::placeholder{color:#9AA5B5}
 .flownode.concl{background:#1F3864;color:#fff}
 .flowarrow{align-self:center;color:#98A5B8;font-weight:800}
 .footlinks{display:flex;justify-content:center;align-items:center}
+
+/* test25 compact */
+.page{padding:8px 10px 80px}
+.hero,.card{padding:11px 12px;margin-bottom:8px}
+.maintitle{font-size:22px;margin:10px 0 6px}
+.mainsub{display:flex;gap:6px;font-size:13.5px;letter-spacing:0}
+.mainsub span{flex:1;text-align:center;background:rgba(255,255,255,.13);border-radius:999px;padding:5px 2px;white-space:nowrap}
+.mainbtn{padding:12px 6px}
+.btnsub{margin-top:5px}
+.inputexpect{text-align:center;font-size:12.5px;color:#1F3864;font-weight:700;margin-top:6px}
+.previewcard{padding:9px 10px}
+.previewtitle{font-size:14px}
+.previewverdict{font-size:17px;margin:5px 0 6px}
+.previewitem{padding:6px 4px}
+.previewfoot{padding:6px 0 1px}
+.radarwrap{flex:0 0 142px}
+.h{margin-bottom:6px}
+.causal3{display:flex;gap:6px}
+.causal3 .flownode{flex:1;min-width:0;padding:8px 3px;font-size:13.5px}
+.causaldown{text-align:center;color:#98A5B8;font-size:12px;font-weight:700;line-height:1.2;margin:3px 0}
+.causalconcl{background:#1F3864;color:#fff;border-radius:8px;padding:9px 6px;text-align:center;font-size:15px;font-weight:800}
+.causalconcl small{display:block;font-size:12px;font-weight:400;opacity:.85;margin-top:2px}
+.formhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.formhead .h{margin-bottom:0}
+.opthead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px}
+.opthead .sub{margin:0}
+.foldbtn{border:1.5px solid #1F3864;color:#1F3864;background:#E8EDF5;border-radius:999px;padding:6px 16px;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.savedhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.savedhead .h{margin-bottom:0}
+.savedhintinline{font-size:12px;color:#7a8794}
 </style>
 </head>
 <body>
@@ -142,11 +172,11 @@ input::placeholder{color:#9AA5B5}
   <div class="hero">
     <div class="brandrow"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" stroke="#A9D0C5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-6px;margin-right:6px"><path d="M6 20 L24 6 L42 20"/><path d="M13 26 H35 M13 34 H35 M13 42 H27"/></svg><span class="brandname">有房有道</span><span class="brandcity">· 深圳</span></div>
     <div class="maintitle">买房之前，算清三笔账</div>
-    <div class="mainsub">买入成本 · 持有费用 · 卖出盈亏</div>
+    <div class="mainsub"><span>买入成本</span><span>持有费用</span><span>卖出盈亏</span></div>
   </div>
   <div class="card actioncard">
     <button class="mainbtn" onclick="startCalc()">开始测算 →</button>
-    <div class="btnsub">约3分钟 · 免登录 · 数据仅存本地</div>
+    <div class="inputexpect">先填总价 · 面积 · 同地段月租，3步生成报告</div><div class="btnsub">约3分钟 · 免登录 · 数据仅存本地</div>
     <div class="lastcard weak hidden" id="lastCard" onclick="continueLast()"></div>
   </div>
   <div class="card">
@@ -158,7 +188,7 @@ input::placeholder{color:#9AA5B5}
           <div class="previewitem"><div class="previewk">月供</div><div class="previewv">11,287元</div></div>
           <div class="previewitem"><div class="previewk">相对租房多花</div><div class="previewv">4.98万/年</div></div>
         </div>
-        <div class="radarwrap"><div class="radartitle">五维评分</div><svg width="164" height="150" viewBox="0 0 168 150"><g stroke="#DDE3EC"><line x1="84" y1="76" x2="84.0" y2="28.0"/><line x1="84" y1="76" x2="129.7" y2="61.2"/><line x1="84" y1="76" x2="112.2" y2="114.8"/><line x1="84" y1="76" x2="55.8" y2="114.8"/><line x1="84" y1="76" x2="38.3" y2="61.2"/></g><polygon points="84.0,28.0 129.7,61.2 112.2,114.8 55.8,114.8 38.3,61.2" fill="none" stroke="#C4CEDD"/><polygon points="84.0,42.4 106.8,68.6 103.7,103.2 69.9,95.4 52.0,65.6" fill="rgba(230,126,34,.32)" stroke="#E67E22" stroke-width="1.6"/><circle cx="84" cy="76" r="2.6" fill="#98A5B8"/><g font-size="10.5" fill="#44546a"><text x="84" y="14" text-anchor="middle">地段通勤 14</text><text x="136" y="66">学区 10</text><text x="112" y="146">产品 14</text><text x="30" y="146">价格 10</text><text x="2" y="66">流动性 14</text></g></svg><div class="radarv">62/100</div></div>
+        <div class="radarwrap"><div class="radartitle">五维评分</div><svg width="138" height="126" viewBox="0 0 168 150"><g stroke="#DDE3EC"><line x1="84" y1="76" x2="84.0" y2="28.0"/><line x1="84" y1="76" x2="129.7" y2="61.2"/><line x1="84" y1="76" x2="112.2" y2="114.8"/><line x1="84" y1="76" x2="55.8" y2="114.8"/><line x1="84" y1="76" x2="38.3" y2="61.2"/></g><polygon points="84.0,28.0 129.7,61.2 112.2,114.8 55.8,114.8 38.3,61.2" fill="none" stroke="#C4CEDD"/><polygon points="84.0,42.4 106.8,68.6 103.7,103.2 69.9,95.4 52.0,65.6" fill="rgba(230,126,34,.32)" stroke="#E67E22" stroke-width="1.6"/><circle cx="84" cy="76" r="2.6" fill="#98A5B8"/><g font-size="10.5" fill="#44546a"><text x="84" y="14" text-anchor="middle">地段通勤 14</text><text x="136" y="66">学区 10</text><text x="112" y="146">产品 14</text><text x="30" y="146">价格 10</text><text x="2" y="66">流动性 14</text></g></svg><div class="radarv">62/100</div></div>
       </div>
       <div class="previewfoot">看完整示例报告 ›</div>
     </div>
@@ -166,7 +196,7 @@ input::placeholder{color:#9AA5B5}
   </div>
   <div class="card">
     <div class="h">测完你会看到</div>
-    <div class="flow"><div class="flownode">买入要花多少？</div><div class="flowarrow">→</div><div class="flownode">收入扛不扛得住？</div><div class="flowarrow">→</div><div class="flownode">卖多少不亏？</div><div class="flowarrow">→</div><div class="flownode concl">值不值得买？</div></div>
+    <div class="causal3"><div class="flownode">买入要花多少？</div><div class="flownode">收入扛不扛得住？</div><div class="flownode">卖多少不亏？</div></div><div class="causaldown">↓ &nbsp;三笔账综合&nbsp; ↓</div><div class="causalconcl">值不值得买？<small>五维打分和结论</small></div>
   </div>
   <div class="footer"><div class="trustline">有房有道｜购房决策研究　——先看风险，再算价值</div><div class="footlinks"><button class="footlink" onclick="showView('help');setTimeout(function(){scrollToId('use')},50)">测算怎么用</button><span class="linkdot">｜</span><button class="footlink" onclick="showView('help');setTimeout(function(){scrollToId('calc')},50)">算法与数据口径</button></div></div>
 </div>
@@ -176,11 +206,11 @@ input::placeholder{color:#9AA5B5}
   <div class="topbar"><div class="toptitle">购房决策评估</div><button class="homebtn" onclick="showView('home')">回首页</button></div>
   <div class="progress"><div class="pbar"><div class="pfill" id="pfill" style="width:25%"></div></div><div class="ptext" id="ptext"></div></div>
   <div class="card stepcard" id="step1">
-    <div class="h">房源与贷款信息</div>
+    <div class="formhead"><div class="h">房源与贷款信息</div><button class="clearbtn" onclick="clearAll()">清空重填</button></div>
     <div class="fillnote"><span class="g">绿框必填3项</span>，<span class="b">蓝框选填有默认值</span>，填完自动出结论，信息越全面，结论越准确。</div>
     <div class="sub">先填这3个（必填）</div>
     <div id="reqFields"></div>
-    <div class="sub">有默认值，可按实际改（选填）</div>
+    <div class="opthead"><div class="sub">有默认值，可按实际改（选填）</div><button class="foldbtn" id="optFoldBtn" onclick="toggleOpt()">收起选填参数 ▲</button></div>
     <div id="optFields"></div>
     <div class="note" id="note"></div>
     <div class="warnline hidden" id="warnLine"></div>
@@ -252,7 +282,7 @@ input::placeholder{color:#9AA5B5}
     <div class="brandline">有房有道｜购房决策研究　——先看风险，再算价值</div>
     <div class="hint">本报告根据用户填写的信息及当前测算参数生成，不构成房价预测、收益保证或交易建议。实际交易条件以核验结果为准。</div>
   </div>
-  <div class="card hidden" id="savedCard"><div class="h" id="savedTitle"></div><div id="savedHint"></div><div id="savedList"></div></div>
+  <div class="card hidden" id="savedCard"><div class="savedhead"><div class="h" id="savedTitle"></div><span class="savedhintinline" id="savedHint"></span></div><div id="savedPk"></div><div id="savedList"></div></div>
   <div class="floatbar hidden" id="floatbar"><span>测算预览</span><span>月供 <span id="floatMonthly"></span></span><span>成本覆盖价 <span id="floatBreakeven"></span></span></div>
   <div class="navrow">
     <button class="navbtn ghost hidden" id="prevBtn" onclick="prevStep()">上一步</button>
@@ -1073,13 +1103,14 @@ function pkHtml(saved){
     +'<div class="pknote">'+esc(pk.note)+'</div>';
 }
 var justSaved=false, prevView='home';
+var optOpen=true;
+function toggleOpt(){optOpen=!optOpen;document.getElementById('optFields').classList.toggle('hidden',!optOpen);document.getElementById('optFoldBtn').textContent=optOpen?'收起选填参数 ▲':'展开选填参数 ▼';}
 function renderSaved(){
   var saved=state.saved;
   document.getElementById('savedCard').classList.toggle('hidden',!saved.length);
   document.getElementById('savedTitle').textContent='已保存对比（'+saved.length+' / 3）';
-  document.getElementById('savedHint').innerHTML=saved.length===1
-    ? '<div class="hint">再保存一套即可比较。</div>'
-    : saved.length>=2 ? '<button class="pkentry" onclick="goCompare()">对比这'+saved.length+'套房 ›</button>' : '';
+  document.getElementById('savedHint').textContent=saved.length===1?'再保存一套即可比较。':'';
+  document.getElementById('savedPk').innerHTML=saved.length>=2?'<button class="pkentry" onclick="goCompare()">对比这'+saved.length+'套房 ›</button>':'';
   document.getElementById('savedList').innerHTML=saved.map(function(item){
     return '<div class="savedrow"><div><div class="savedname">'+esc(item.name)+'</div><div class="hint">'+esc(item.verdict)+' · 五维'+item.score+'分 · 月供'+esc(item.monthly)+' · 年均真实成本'+esc(item.annualCost)+' · 成本覆盖年均涨'+esc(item.breakevenGrowth)+'</div></div><button class="delbtn" onclick="delSaved('+item.id+')">删除</button></div>';
   }).join('');
